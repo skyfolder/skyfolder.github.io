@@ -153,7 +153,7 @@
     <nav aria-label="About 목차" class="flex flex-wrap gap-2 mb-8">
       <a href="#interests" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">관심 분야</a>
       <a href="#teaching" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">교수 과목</a>
-      <a href="#publications" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">논문 발표</a>
+      <a href="#publications" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">연구 실적</a>
       <a href="#postdoc" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">박사후 연구 기관</a>
       <a href="#activities" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">국외 활동 · 공동연구</a>
       <a href="#press" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">언론 소개</a>
@@ -193,7 +193,7 @@
         </div>
         
       </div>
-      <div class="grid grid-cols-1 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 0ms">
           <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
           <div class="p-5 flex-1">
@@ -244,35 +244,35 @@
         </div>
         
       </div>
-      <div class="space-y-4">
-      <a href="publications.html" class="animate-card link-card group block bg-white rounded-2xl overflow-hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="publications.html" class="animate-card link-card group bg-white rounded-2xl overflow-hidden flex flex-col">
         <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-        <div class="p-5 flex items-center justify-between gap-3">
+        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
           <div>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] group-hover:text-[#0284c7] transition-colors">Publications &amp; Presentations</h3>
+            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug group-hover:text-[#0284c7] transition-colors">Publications &amp; Presentations</h3>
             <p class="mt-1 text-xs sm:text-sm text-slate-500">Selected research papers and articles.</p>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50/80 text-[#0284c7] border border-sky-200/80 group-hover:bg-[#ecfccb] group-hover:text-[#3f6212] group-hover:border-lime-300 transition-all shrink-0">연구실적 보기 →</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50/80 text-[#0284c7] border border-sky-200/80 group-hover:bg-[#ecfccb] group-hover:text-[#3f6212] group-hover:border-lime-300 transition-all shrink-0 self-start">연구실적 보기 →</span>
         </div>
       </a>
-      <a href="grants.html" class="animate-card link-card group block bg-white rounded-2xl overflow-hidden">
+      <a href="grants.html" class="animate-card link-card group bg-white rounded-2xl overflow-hidden flex flex-col">
         <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-        <div class="p-5 flex items-center justify-between gap-3">
+        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
           <div>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] group-hover:text-[#0284c7] transition-colors">주요 연구 프로젝트 (Research Grants)</h3>
+            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug group-hover:text-[#0284c7] transition-colors">주요 연구 프로젝트 (Research Grants)</h3>
             <p class="mt-1 text-xs sm:text-sm text-slate-500">수행한 연구과제와 연구비 지원 실적</p>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50/80 text-[#0284c7] border border-sky-200/80 group-hover:bg-[#ecfccb] group-hover:text-[#3f6212] group-hover:border-lime-300 transition-all shrink-0">연구과제 보기 →</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50/80 text-[#0284c7] border border-sky-200/80 group-hover:bg-[#ecfccb] group-hover:text-[#3f6212] group-hover:border-lime-300 transition-all shrink-0 self-start">연구과제 보기 →</span>
         </div>
       </a>
-      <a href="gifted.html" class="animate-card link-card group block bg-white rounded-2xl overflow-hidden">
+      <a href="gifted.html" class="animate-card link-card group bg-white rounded-2xl overflow-hidden flex flex-col">
         <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-        <div class="p-5 flex items-center justify-between gap-3">
+        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
           <div>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] group-hover:text-[#0284c7] transition-colors">대학부설 중등 영재원 프로젝트</h3>
+            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug group-hover:text-[#0284c7] transition-colors">대학부설 중등 영재원 프로젝트</h3>
             <p class="mt-1 text-xs sm:text-sm text-slate-500">영재원 연구·교육 프로젝트</p>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50/80 text-[#0284c7] border border-sky-200/80 group-hover:bg-[#ecfccb] group-hover:text-[#3f6212] group-hover:border-lime-300 transition-all shrink-0">영재원 보기 →</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50/80 text-[#0284c7] border border-sky-200/80 group-hover:bg-[#ecfccb] group-hover:text-[#3f6212] group-hover:border-lime-300 transition-all shrink-0 self-start">영재원 보기 →</span>
         </div>
       </a>
       </div>
