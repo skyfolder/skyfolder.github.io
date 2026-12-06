@@ -175,9 +175,9 @@
         <div class="min-w-0">
           <p class="text-xs font-semibold text-slate-500">총 연구실적</p>
           <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight tabular-nums">
-            <span id="kpiTotal">47</span><span class="text-base font-semibold text-slate-400 ml-0.5">편</span>
+            <span id="kpiTotal">49</span><span class="text-base font-semibold text-slate-400 ml-0.5">편</span>
           </p>
-          <p id="kpiTotalSub" class="mt-1 text-[11px] font-medium text-slate-500">학술지 24 · 학회·세미나 23</p>
+          <p id="kpiTotalSub" class="mt-1 text-[11px] font-medium text-slate-500">학술지 24 · 학회·세미나 25</p>
         </div>
         <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-[#0284c7] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -207,9 +207,9 @@
         <div class="min-w-0">
           <p class="text-xs font-semibold text-slate-500">학술대회·세미나</p>
           <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f766e] tracking-tight tabular-nums">
-            <span id="kpiConf">23</span><span class="text-base font-semibold text-teal-500 ml-0.5">편</span>
+            <span id="kpiConf">25</span><span class="text-base font-semibold text-teal-500 ml-0.5">편</span>
           </p>
-          <p id="kpiConfSub" class="mt-1 text-[11px] font-medium text-slate-500">대기환경 13 · 기상 8 · 기타 2</p>
+          <p id="kpiConfSub" class="mt-1 text-[11px] font-medium text-slate-500">대기환경 13 · 기상 8 · 기타 4</p>
         </div>
         <div class="w-10 h-10 rounded-xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -360,9 +360,9 @@
   <!-- Application Script -->
   <script>
     /**
-     * Complete Publications & Conference Presentations Dataset (47 Entries)
+     * Complete Publications & Conference Presentations Dataset (49 Entries)
      * - 24 Journal Articles (18 International, 6 Domestic)
-     * - 23 Conference & Seminar Presentations (13 한국대기환경학회, 8 한국기상학회, 1 국제학술대회, 1 초청세미나)
+     * - 25 Conference & Seminar Presentations (13 한국대기환경학회, 8 한국기상학회, 2 국제학술대회, 2 초청세미나)
      */
     const PUBLICATIONS_DATA = [
       // === JOURNAL ARTICLES (24) ===
@@ -751,7 +751,7 @@
         authors: 'Park, C., G.W. Schade*, and I. Boedeker'
       },
 
-      // === CONFERENCE & SEMINAR PRESENTATIONS (23) ===
+      // === CONFERENCE & SEMINAR PRESENTATIONS (25) ===
       {
         id: 15,
         kind: 'conference',
@@ -829,6 +829,22 @@
         firstOrCorr: true,
         tags: ['탄소 플럭스', '미기상학', '도시기후'],
         title: '도시 내 탄소 플럭스 측정 방법에 대한 미기상학적 이론 배경과 실제',
+        koreanTitle: null,
+        authors: '박창현'
+      },
+      {
+        id: 49,
+        kind: 'conference',
+        category: 'seminar',
+        year: 2022,
+        month: 12,
+        dateLabel: '2022.12',
+        venue: '충청북도 탄소중립지원센터 심포지엄 (한국교원대학교)',
+        pages: '초청발표',
+        isNew: false,
+        firstOrCorr: true,
+        tags: ['도시 온실가스', 'CO₂ 모델링', '플럭스 측정'],
+        title: '도시 대기 온실가스(CO2) 모델링과 플럭스 측정',
         koreanTitle: null,
         authors: '박창현'
       },
@@ -1055,6 +1071,22 @@
         title: '대도시 지역에서의 기상-식생 모델을 이용한 이산화탄소 모델링',
         koreanTitle: null,
         authors: '박창현, 이화운, Qinbin Li 외 1명'
+      },
+      {
+        id: 48,
+        kind: 'conference',
+        category: 'intl_conf',
+        year: 2010,
+        month: 12,
+        dateLabel: '2010.12',
+        venue: 'AGU Fall Meeting 2010 (San Francisco, CA, USA)',
+        pages: 'A51D-0139 (Poster)',
+        isNew: false,
+        firstOrCorr: true,
+        tags: ['WRF/Chem-VPRM', 'CO₂ Simulation', 'Los Angeles Basin', 'CalNex 2010'],
+        title: 'High-resolution WRF/Chem-VPRM simulations of CO2 in the Los Angeles Basin',
+        koreanTitle: null,
+        authors: 'Park, C., Q. Li, D. Chen, D. Fu, and S. P. Sander'
       },
       {
         id: 32,
