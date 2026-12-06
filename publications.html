@@ -175,9 +175,9 @@
         <div class="min-w-0">
           <p class="text-xs font-semibold text-slate-500">총 연구실적</p>
           <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight tabular-nums">
-            <span id="kpiTotal">48</span><span class="text-base font-semibold text-slate-400 ml-0.5">편</span>
+            <span id="kpiTotal">49</span><span class="text-base font-semibold text-slate-400 ml-0.5">편</span>
           </p>
-          <p id="kpiTotalSub" class="mt-1 text-[11px] font-medium text-slate-500">학술지 24 · 학회·세미나 24</p>
+          <p id="kpiTotalSub" class="mt-1 text-[11px] font-medium text-slate-500">학술지 25 · 학회·세미나 24</p>
         </div>
         <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-[#0284c7] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -191,9 +191,9 @@
         <div class="min-w-0">
           <p class="text-xs font-semibold text-slate-500">학술지 논문</p>
           <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0369a1] tracking-tight tabular-nums">
-            <span id="kpiJournal">24</span><span class="text-base font-semibold text-sky-400 ml-0.5">편</span>
+            <span id="kpiJournal">25</span><span class="text-base font-semibold text-sky-400 ml-0.5">편</span>
           </p>
-          <p id="kpiJournalSub" class="mt-1 text-[11px] font-medium text-slate-500">국제 18 · 국내 6</p>
+          <p id="kpiJournalSub" class="mt-1 text-[11px] font-medium text-slate-500">국제 18 · 국내 7</p>
         </div>
         <div class="w-10 h-10 rounded-xl bg-[#e0f2fe] text-[#0369a1] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -360,15 +360,16 @@
   <!-- Application Script -->
   <script>
     /**
-     * Complete Publications & Conference Presentations Dataset (48 Entries)
-     * - 24 Journal Articles (18 International, 6 Domestic)
+     * Complete Publications & Conference Presentations Dataset (49 Entries)
+     * - 25 Journal Articles (18 International, 7 Domestic)
      * - 24 Conference & Seminar Presentations (13 한국대기환경학회, 8 한국기상학회, 2 국제학술대회, 1 초청세미나)
      */
     const PUBLICATIONS_DATA = [
-      // === JOURNAL ARTICLES (24) ===
+      // === JOURNAL ARTICLES (25) ===
       {
         id: 1,
         kind: 'journal',
+        url: 'https://doi.org/10.3390/make7030076',
         category: 'intl',
         year: 2025,
         month: 6,
@@ -401,6 +402,7 @@
       {
         id: 3,
         kind: 'journal',
+        url: 'https://koreascience.kr/article/JAKO202317936265443.page',
         category: 'domestic',
         year: 2023,
         month: 8,
@@ -417,6 +419,7 @@
       {
         id: 4,
         kind: 'journal',
+        url: 'https://koreascience.kr/article/JAKO202332657703451.page',
         category: 'domestic',
         year: 2023,
         month: 6,
@@ -433,6 +436,7 @@
       {
         id: 5,
         kind: 'journal',
+        url: 'https://www.sciencedirect.com/science/article/pii/S1352231021001588',
         category: 'intl',
         year: 2021,
         month: 6,
@@ -449,6 +453,7 @@
       {
         id: 6,
         kind: 'journal',
+        url: 'https://doi.org/10.1371/journal.pone.0228106',
         category: 'intl',
         year: 2020,
         month: 7,
@@ -465,6 +470,7 @@
       {
         id: 7,
         kind: 'journal',
+        url: 'https://koreascience.kr/article/JAKO202022449681263.page',
         category: 'domestic',
         year: 2020,
         month: 4,
@@ -497,6 +503,7 @@
       {
         id: 9,
         kind: 'journal',
+        url: 'https://doi.org/10.1175/JAMC-D-17-0358.1',
         category: 'intl',
         year: 2018,
         month: 6,
@@ -529,6 +536,7 @@
       {
         id: 11,
         kind: 'journal',
+        url: 'https://koreascience.kr/article/JAKO201719950757913.page',
         category: 'domestic',
         year: 2017,
         month: 8,
@@ -545,6 +553,7 @@
       {
         id: 12,
         kind: 'journal',
+        url: 'https://koreascience.kr/article/JAKO201719950757916.page',
         category: 'domestic',
         year: 2017,
         month: 5,
@@ -561,6 +570,7 @@
       {
         id: 13,
         kind: 'journal',
+        url: 'https://doi.org/10.1016/j.atmosenv.2015.11.038',
         category: 'intl',
         year: 2016,
         month: 6,
@@ -609,6 +619,7 @@
       {
         id: 37,
         kind: 'journal',
+        url: 'https://koreascience.kr/article/JAKO201418964310320.page',
         category: 'domestic',
         year: 2014,
         month: 6,
@@ -657,6 +668,7 @@
       {
         id: 40,
         kind: 'journal',
+        url: 'https://doi.org/10.5194/acp-12-8009-2012',
         category: 'intl',
         year: 2012,
         month: 9,
@@ -673,6 +685,7 @@
       {
         id: 41,
         kind: 'journal',
+        url: 'https://doi.org/10.1021/es301648z',
         category: 'intl',
         year: 2012,
         month: 8,
@@ -689,6 +702,7 @@
       {
         id: 42,
         kind: 'journal',
+        url: 'https://doi.org/10.5194/acp-12-5773-2012',
         category: 'intl',
         year: 2012,
         month: 7,
@@ -705,6 +719,7 @@
       {
         id: 43,
         kind: 'journal',
+        url: 'https://doi.org/10.1029/2011JD015856',
         category: 'intl',
         year: 2011,
         month: 11,
@@ -749,6 +764,23 @@
         title: 'Flux measurements of volatile organic compounds by the relaxed eddy accumulation method combined with a GC-FID system in urban Houston, Texas',
         koreanTitle: null,
         authors: 'Park, C., G.W. Schade*, and I. Boedeker'
+      },
+      {
+        id: 50,
+        kind: 'journal',
+        url: 'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART000875572',
+        category: 'domestic',
+        year: 2003,
+        month: 12,
+        dateLabel: '2003',
+        venue: 'J. Korean Meteor. Soc. (현 Asia-Pac. J. Atmos. Sci.)',
+        pages: '39(4), 441–458',
+        isNew: false,
+        firstOrCorr: true,
+        tags: ['Heavy Rainfall', 'Low-Level Jet', 'Topography', 'Mt. Jirisan'],
+        title: 'The Effects of Low-Level Jet and Topography on Heavy Rainfall near Mt. Jirisan',
+        koreanTitle: '지리산 부근 집중호우 발생시 하층제트와 지형의 영향',
+        authors: 'Park, C., H.-W. Lee, W.-S. Jung'
       },
 
       // === CONFERENCE & SEMINAR PRESENTATIONS (24) ===
@@ -1504,6 +1536,20 @@
         </span>
       `).join('');
 
+      // Paper link: DOI / publisher page when known, otherwise a Google Scholar title search
+      const paperUrl = pub.kind === 'journal'
+        ? (pub.url || `https://scholar.google.com/scholar?q=${encodeURIComponent('"' + pub.title + '"')}`)
+        : null;
+      const paperLinkHTML = paperUrl
+        ? `<a href="${escapeHTML(paperUrl)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-[#0369a1] border border-sky-200/80 hover:bg-sky-50 hover:border-sky-300 transition-all shrink-0">
+             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+             </svg>
+             <span>${pub.url ? '논문 보기' : '논문 검색'}</span>
+           </a>`
+        : '';
+
       const topAccentStrip = isGrid
         ? `<div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>`
         : '';
@@ -1529,7 +1575,9 @@
 
               <!-- Title -->
               <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">
-                ${escapeHTML(pub.title)}
+                ${paperUrl
+                  ? `<a href="${escapeHTML(paperUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-[#0284c7] hover:underline decoration-sky-300 underline-offset-4 transition-colors">${escapeHTML(pub.title)}</a>`
+                  : escapeHTML(pub.title)}
               </h3>
               ${koreanSubHTML}
 
@@ -1554,6 +1602,8 @@
                 ${tagsHTML}
               </div>
 
+              <div class="flex items-center gap-2 shrink-0">
+              ${paperLinkHTML}
               <button
                 type="button"
                 data-copy-id="${pub.id}"
@@ -1564,6 +1614,7 @@
                 </svg>
                 <span>인용 복사</span>
               </button>
+              </div>
             </div>
           </div>
         </article>
