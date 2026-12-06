@@ -1,356 +1,757 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>대학부설 중등 영재원 프로젝트</title>
-    <style>
-        /* 기본 스타일 설정 */
-        body {
-            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-            margin: 0;
-            padding: 30px;
-            background-color: #f9f9f9;
-            color: #333;
-        }
-        
-        /* 상단 헤더 영역 */
-        .header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #2c3e50;
-        }
-        
-        .home-btn {
-            text-decoration: none;
-            padding: 10px 20px;
-            background-color: #34495e;
-            color: white;
-            font-weight: bold;
-            border-radius: 5px;
-            margin-right: 20px;
-            transition: background-color 0.3s;
-        }
-        
-        .home-btn:hover {
-            background-color: #2c3e50;
-        }
-        
-        .title {
-            font-size: 28px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대학부설 중등 영재원 프로젝트 | Research Portfolio</title>
 
-        /* 탭 메뉴 영역 */
-        .tab-container {
-            display: flex;
-            border-bottom: 2px solid #ddd;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .tab {
-            padding: 12px 24px;
-            cursor: pointer;
-            border: none;
-            background: none;
-            font-size: 16px;
-            font-weight: bold;
-            color: #7f8c8d;
-            outline: none;
-            transition: color 0.3s, border-bottom 0.3s;
-        }
-        
-        .tab:hover {
-            color: #34495e;
-        }
-        
-        .tab.active {
-            border-bottom: 3px solid #3498db;
-            color: #3498db;
-        }
+  <!-- Pretendard & Inter Webfonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
-        /* 탭 내용 영역 */
-        .content {
-            display: none;
-            background-color: white;
-            padding: 30px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2942',
+          },
+          boxShadow: {
+            'sky-soft': '0 8px 24px rgba(14, 116, 144, 0.06)',
+            'sky-hover': '0 14px 32px rgba(2, 132, 199, 0.11)',
+          }
         }
-        
-        .content.active {
-            display: block;
-            animation: fadeIn 0.4s ease-in-out;
-        }
+      }
+    };
+  </script>
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+  <style>
+    /* Bright, airy sky-blue to pastel-lime ambient background */
+    body {
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%);
+      color: #475569;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
 
-        h3 {
-            margin-top: 0;
-            color: #2c3e50;
-            border-bottom: 1px dashed #ccc;
-            padding-bottom: 10px;
-        }
+    /* Subtle atmospheric dot pattern overlay */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
 
-        .abstract {
-            margin-bottom: 20px;
-            line-height: 1.8;
-            font-size: 15px;
-            text-align: justify;
-        }
+    /* Hero pastel sky-blue to light-green gradient */
+    .hero-pastel {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 55%, #ecfccb 100%);
+    }
 
-        /* 이미지 갤러리 영역 - 가로 10cm 고정 */
-        .image-gallery {
-            margin-bottom: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: flex-start;
-        }
+    /* Smooth card entrance animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
-        .image-gallery img {
-            width: 10cm; /* 가로 크기 10cm 고정 */
-            height: auto;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
+    /* Project card styling & hover elevation */
+    .pub-card {
+      border: 1px solid #e0f2fe;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.055);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .pub-card:hover {
+      border-color: #7dd3fc;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.10), 0 4px 12px rgba(132, 204, 22, 0.08);
+    }
 
-        /* 다운로드 버튼 영역 */
-        .downloads {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .downloads a {
-            display: inline-flex;
-            align-items: center;
-            padding: 8px 16px;
-            background-color: #ecf0f1;
-            color: #2c3e50;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 13px;
-            border: 1px solid #bdc3c7;
-            transition: all 0.3s;
-        }
-        
-        .downloads a:hover {
-            background-color: #3498db;
-            color: white;
-            border-color: #3498db;
-        }
+    /* Gallery figure hover */
+    .gallery-item img {
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.025);
+    }
 
-        /* 코딩 자료 전용 버튼 스타일 */
-        .downloads a.code-btn {
-            background-color: #f8f9fa;
-            border-color: #2ecc71;
-            color: #27ae60;
-        }
+    /* Subtle pulse for NEW badge */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .badge-new-pulse {
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
 
-        .downloads a.code-btn:hover {
-            background-color: #2ecc71;
-            color: white;
-        }
-    </style>
+    /* Horizontal scroll for year tabs on small screens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body>
 
-    <div class="header">
-        <a href="https://skyfolder.github.io/index.html" class="home-btn">Home</a>
-        <div class="title">대학부설 중등 영재원 프로젝트</div>
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
+
+  <!-- Soft Translucent Organic Pastel Blurs & Atmospheric Dots -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-dot-pattern" aria-hidden="true">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#bae6fd]/45 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#d9f99d]/40 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#bae6fd]/30 blur-3xl"></div>
+  </div>
+
+  <!-- Sticky Frosted Glass Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Researcher Brand / Title -->
+      <a href="index.html" class="inline-flex items-center gap-2.5 group min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#38bdf8] to-[#a3e635] flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
+          CP
+        </span>
+        <div class="truncate">
+          <p class="text-sm font-extrabold text-[#0f2942] leading-tight truncate group-hover:text-[#0284c7] transition-colors">
+            Changhyoun Park
+          </p>
+          <p class="text-[11px] font-medium text-slate-500 hidden sm:block leading-tight">
+            Atmospheric &amp; Environmental Science
+          </p>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">
+          <span aria-hidden="true" class="text-sky-600">←</span>
+          <span class="hidden sm:inline">메인으로 돌아가기</span>
+          <span class="sm:hidden">Home</span>
+        </a>
+        <a href="publications.html" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#e0f2fe]/70 border border-sky-200/90 text-xs sm:text-sm font-semibold text-[#0369a1] shadow-sm hover:bg-[#e0f2fe] hover:border-sky-300 transition-all">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-sky-600"></span>
+          <span>논문·발표</span>
+        </a>
+        <a href="grants.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ecfccb]/70 border border-lime-200/90 text-xs sm:text-sm font-semibold text-[#3f6212] shadow-sm hover:bg-[#ecfccb] hover:border-lime-300 transition-all">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-lime-500"></span>
+          <span class="hidden sm:inline">연구과제 (Grants)</span>
+          <span class="sm:hidden">Grants</span>
+        </a>
+      </div>
     </div>
+  </nav>
 
-    <div class="tab-container" id="tabs">
-        <button class="tab" onclick="openTab('2018')">2018년</button>
-        <button class="tab" onclick="openTab('2019')">2019년</button>
-        <button class="tab" onclick="openTab('2020')">2020년</button>
-        <button class="tab" onclick="openTab('2021')">2021년</button>
-        <button class="tab" onclick="openTab('2022')">2022년</button>
-        <button class="tab" onclick="openTab('2023')">2023년</button>
-        <button class="tab" onclick="openTab('2024')">2024년</button>
-        <button class="tab" onclick="openTab('2025')">2025년</button>
-        <button class="tab active" onclick="openTab('2026')">2026년</button>
+  <!-- Main Content Container -->
+  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9 pb-14">
+
+    <!-- Airy Pastel Hero Section -->
+    <header class="relative overflow-hidden hero-pastel rounded-3xl border border-white/90 shadow-sky-soft px-6 py-8 sm:px-10 sm:py-11 mb-8">
+      <!-- Subtle decorative atmospheric contour lines -->
+      <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
+        <path d="M-50,235 C180,155 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
+        <path d="M-50,185 C200,105 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
+        <path d="M-50,130 C230,65 440,185 700,85 C880,20 990,95 1080,55" fill="none" stroke="#ffffff" stroke-width="1" />
+      </svg>
+
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-sky-200/70 text-[#0284c7] text-xs font-bold tracking-wider mb-4">
+          <svg class="w-3.5 h-3.5 text-[#65a30d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+          Gifted Education · <span id="heroRange">2018 – 2026</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f2942]">
+          대학부설 중등 영재원 프로젝트
+        </h1>
+        <p class="mt-3 text-base sm:text-lg text-[#334e68] leading-relaxed">
+          연도별 기상·대기 데이터 분석 프로젝트와 발표·논문·코드 자료
+        </p>
+      </div>
+    </header>
+
+    <!-- KPI Summary Bar (4 Cards) -->
+    <section aria-label="영재원 프로젝트 요약" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-9">
+      <!-- KPI 1: Projects -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">프로젝트</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight tabular-nums">
+            <span id="kpiProjects">-</span><span class="text-base font-semibold text-slate-400 ml-0.5">개</span>
+          </p>
+          <p id="kpiProjectsSub" class="mt-1 text-[11px] font-medium text-slate-500">-</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-[#0284c7] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- KPI 2: Presentation & Report Files -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">발표·논문 자료</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0369a1] tracking-tight tabular-nums">
+            <span id="kpiDocs">-</span><span class="text-base font-semibold text-sky-400 ml-0.5">건</span>
+          </p>
+          <p id="kpiDocsSub" class="mt-1 text-[11px] font-medium text-slate-500">-</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-[#e0f2fe] text-[#0369a1] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- KPI 3: Code -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">분석 코드</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f766e] tracking-tight tabular-nums">
+            <span id="kpiCode">-</span><span class="text-base font-semibold text-teal-500 ml-0.5">개</span>
+          </p>
+          <p class="mt-1 text-[11px] font-medium text-slate-500">Python · 데이터 분석</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- KPI 4: Figures -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">결과 그림</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#3f6212] tracking-tight tabular-nums">
+            <span id="kpiImages">-</span><span class="text-base font-semibold text-[#65a30d] ml-0.5">장</span>
+          </p>
+          <p class="mt-1 text-[11px] font-medium text-slate-500">클릭하면 크게 보기</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-[#ecfccb] text-[#3f6212] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Controls Bar -->
+    <section aria-label="연도 선택" class="bg-white/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft mb-8 space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs font-bold text-slate-500 tracking-wider">연도 선택</p>
+        <div id="resultCount" class="text-xs font-semibold text-slate-500 shrink-0 tabular-nums"></div>
+      </div>
+      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div id="yearTabs" class="inline-flex p-1 rounded-xl bg-sky-50/90 border border-sky-100 gap-1 whitespace-nowrap" role="tablist" aria-label="연도별 프로젝트">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Container -->
+    <main id="projectContainer" aria-live="polite">
+      <!-- Populated dynamically by JS -->
+    </main>
+  </div>
+
+  <!-- Minimalist Light Footer -->
+  <footer class="mt-auto border-t border-sky-100/90 bg-white/60 backdrop-blur-sm py-7">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© Research Portfolio · Atmospheric &amp; Environmental Science</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="publications.html" class="font-medium text-[#0369a1] hover:text-[#4d7c0f] transition-colors">
+          논문·발표 (Publications)
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="grants.html" class="font-medium text-[#4d7c0f] hover:text-[#0284c7] transition-colors">
+          연구과제 (Grants)
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="index.html" class="font-medium text-[#0284c7] hover:text-[#4d7c0f] transition-colors">
+          ← 메인으로 돌아가기
+        </a>
+      </div>
     </div>
+  </footer>
 
-    <div id="tab-contents">
-        
-        <div id="content-2018" class="content">
-            <h3>2018년: 기초 기상 데이터 및 대기 환경 분석</h3>
-            <div class="abstract">
-                본 연구는 2018년도 영재원 프로젝트의 기초 과정으로 수행되었다. 공공 기상 데이터를 수집하고 파이썬을 활용하여 기본적인 통계 분석 및 시각화를 진행하였다. 이를 통해 대기 환경의 장기적인 변화 경향을 파악하고 기초적인 데이터 과학의 방법론을 적용하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2018_temp_trend.jpg" alt="2018 온도 변화 추이">
-            </div>
-            <div class="downloads">
-                <a href="./files/2018_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2018_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2018_data_analysis.py" target="_blank" class="code-btn">💻 기상 데이터 분석 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2019" class="content">
-            <h3>2019년: 국지성 집중호우 패턴 분석</h3>
-            <div class="abstract">
-                본 연구는 여름철 국지성 집중호우의 발생 빈도와 지역별 특성을 분석하였다. 강수량 시계열 데이터를 바탕으로 공간적 분포 양상을 확인하고, 주요 발생 원인을 기상학적 관점에서 고찰하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2019_rain_pattern.jpg" alt="2019 강수 패턴 분석">
-            </div>
-            <div class="downloads">
-                <a href="./files/2019_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2019_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2019_precip_plot.py" target="_blank" class="code-btn">💻 강수량 시각화 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2020" class="content">
-            <h3>2020년: 미세기상학 관측 데이터 전처리 및 분석</h3>
-            <div class="abstract">
-                본 연구는 지표 부근의 미세기상학적 특성을 파악하기 위해 플럭스 타워 관측 데이터를 활용하였다. 결측치 보완(Gap-filling) 기술을 적용하여 데이터의 신뢰성을 높이고, 지면과 대기 사이의 에너지 교환 과정을 분석하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2020_flux_tower.jpg" alt="2020 플럭스 타워 분석">
-            </div>
-            <div class="downloads">
-                <a href="./files/2020_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2020_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2020_gap_filling.py" target="_blank" class="code-btn">💻 결측치 보완 코드</a>
-                <a href="./files/2020_energy_flux.py" target="_blank" class="code-btn">💻 에너지 플럭스 계산 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2021" class="content">
-            <h3>2021년: 대기 경계층 내 난류 특성 연구</h3>
-            <div class="abstract">
-                본 연구는 대기 경계층 내에서 발생하는 난류의 구조와 강도를 분석하였다. 고해상도 풍속 데이터를 이용하여 난류 운동 에너지 및 관련 스펙트럼을 도출하고, 대기 안정도에 따른 난류의 발달 양상을 규명하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2021_turbulence_spectrum.jpg" alt="2021 난류 스펙트럼">
-            </div>
-            <div class="downloads">
-                <a href="./files/2021_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2021_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2021_turbulence_calc.py" target="_blank" class="code-btn">💻 난류 에너지 계산 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2022" class="content">
-            <h3>2022년: 머신러닝을 활용한 기상 데이터 분류</h3>
-            <div class="abstract">
-                본 연구는 방대한 기상 데이터를 효율적으로 처리하기 위해 머신러닝 기법을 도입하였다. 기상 레이더 및 위성 자료를 활용하여 특정 기상 현상을 자동 분류하는 모델을 구축하고, 그 예측 정확도를 검증하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2022_ml_classification.jpg" alt="2022 머신러닝 분류 결과">
-            </div>
-            <div class="downloads">
-                <a href="./files/2022_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2022_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2022_data_prep.py" target="_blank" class="code-btn">💻 데이터 전처리 코드</a>
-                <a href="./files/2022_ml_model.py" target="_blank" class="code-btn">💻 머신러닝 학습 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2023" class="content">
-            <h3>2023년: CNN 기반 기상 위성 이미지 분석 모델링</h3>
-            <div class="abstract">
-                본 연구는 합성곱 신경망(CNN) 알고리즘을 활용하여 구름의 형태와 이동 경로를 파악하였다. 영상 이미지 내의 공간적 특징을 추출하여 악기상 발생 가능성을 조기에 탐지하는 딥러닝 모델의 활용 가능성을 확인하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2023_cnn_model.jpg" alt="2023 CNN 모델 구조">
-                <img src="./images/2023_cloud_prediction.jpg" alt="2023 구름 탐지 결과">
-            </div>
-            <div class="downloads">
-                <a href="./files/2023_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2023_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2023_cnn_train.py" target="_blank" class="code-btn">💻 CNN 모델 학습 코드</a>
-                <a href="./files/2023_image_eval.py" target="_blank" class="code-btn">💻 영상 평가 및 출력 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2024" class="content">
-            <h3>2024년: LSTM을 활용한 온실가스 농도 시계열 예측</h3>
-            <div class="abstract">
-                본 연구는 대기 중 CO2 농도 변화의 시간적 의존성을 반영하기 위해 순환 신경망 계열인 LSTM 모델을 적용하였다. 과거 기상 조건과 탄소 배출량 데이터를 기반으로 미래의 농도 변화 추이를 예측하여 유의미한 시계열 모델을 구축하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2024_lstm_prediction.jpg" alt="2024 LSTM 시계열 예측 그래프">
-            </div>
-            <div class="downloads">
-                <a href="./files/2024_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2024_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2024_lstm_model.py" target="_blank" class="code-btn">💻 LSTM 예측 모델 코드</a>
-                <a href="./files/2024_timeseries_plot.py" target="_blank" class="code-btn">💻 시계열 시각화 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2025" class="content">
-            <h3>2025년: 화성이주 타당성 조사를 위한 큐리오시티 관측 데이터 중 기상요소 분석</h3>
-            <div class="abstract">
-                행성 이주를 위한 화성 대기환경 탐사의 사전 연구로서 화성 대기 관측 자료를 분석하였다.
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2025_edr_map.jpg" alt="2025 와동소산율(EDR) 분석 결과">
-                <img src="./images/2025_uam_safety.jpg" alt="2025 UAM 고도별 안전성 분석">
-            </div>
-            <div class="downloads">
-                <a href="./files/2025_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2025_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2025_rems.zip" target="_blank" class="code-btn">💻 PDS 분석 코드</a>
-            </div>
-        </div>
-
-        <div id="content-2026" class="content active">
-            <h3>2026년: ASIA-AQ 항공 관측과 플럭스 타워 연동 분석</h3>
-            <div class="abstract">
-                본 연구는 2024년 ASIA-AQ 캠페인 데이터를 바탕으로 수행되었다. NASA DC-8 항공 관측 트랙과 보성 플럭스 타워의 지상 관측 데이터를 좌표 기반으로 매칭하여, 고도별 대기 질 및 이산화탄소(CO2) 플럭스 변화를 입체적으로 규명하였다. 
-            </div>
-            <div class="image-gallery">
-                <img src="./images/2026_asia_aq_track.jpg" alt="2026 ASIA-AQ 비행 트랙 매칭">
-                <img src="./images/2026_flux_comparison.jpg" alt="2026 지상 및 항공 관측 비교">
-            </div>
-            <div class="downloads">
-                <a href="./files/2026_presentation.pptx" target="_blank">📄 PPT 자료</a>
-                <a href="./files/2026_report.pdf" target="_blank">📑 논문 자료</a>
-                <a href="./files/2026_track_matching.py" target="_blank" class="code-btn">💻 DC-8 궤적 좌표 매칭 코드</a>
-                <a href="./files/2026_flux_analysis.py" target="_blank" class="code-btn">💻 다중 고도 플럭스 분석 코드</a>
-                <a href="./files/2026_flux_analysis.py" target="_blank" class="code-btn">💻 다중 고도 플럭스 분석 코드</a>
-            </div>
-        </div>
-
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0f2942]/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+    <div class="relative max-w-5xl w-full">
+      <button id="lightboxClose" type="button" aria-label="닫기" class="absolute -top-11 right-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/90 text-[#0f2942] text-xs font-bold shadow hover:bg-white transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        닫기
+      </button>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-2xl border border-sky-100">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[78vh] object-contain bg-sky-50/40" />
+        <p id="lightboxCaption" class="px-5 py-3 text-sm font-semibold text-[#0f2942] border-t border-sky-100"></p>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // 탭 전환 기능을 처리하는 자바스크립트 함수
-        function openTab(selectedYear) {
-            // 1. 모든 탭 버튼에서 active 클래스 제거
-            const tabs = document.querySelectorAll('.tab');
-            tabs.forEach(tab => tab.classList.remove('active'));
+  <!-- Application Script -->
+  <script>
+    /**
+     * 자료 폴더 (이 HTML 파일과 같은 위치의 gifted 폴더)
+     * 그림·PPT·PDF·코드 파일을 모두 gifted/ 바로 아래에 두면 됩니다.
+     */
+    const ASSET_DIR = 'gifted/';
 
-            // 2. 모든 콘텐츠 영역에서 active 클래스 제거
-            const contents = document.querySelectorAll('.content');
-            contents.forEach(content => content.classList.remove('active'));
+    /**
+     * 연도별 영재원 프로젝트 데이터
+     * - images: 결과 그림 (파일명, 설명)
+     * - files : type 'ppt' | 'pdf' | 'code'
+     */
+    const PROJECTS = [
+      {
+        year: 2018,
+        title: '기초 기상 데이터 및 대기 환경 분석',
+        abstract: '본 연구는 2018년도 영재원 프로젝트의 기초 과정으로 수행되었다. 공공 기상 데이터를 수집하고 파이썬을 활용하여 기본적인 통계 분석 및 시각화를 진행하였다. 이를 통해 대기 환경의 장기적인 변화 경향을 파악하고 기초적인 데이터 과학의 방법론을 적용하였다.',
+        images: [
+          { src: '2018_temp_trend.jpg', alt: '2018 온도 변화 추이' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2018_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2018_report.pdf' },
+          { type: 'code', label: '기상 데이터 분석 코드', href: '2018_data_analysis.py' }
+        ]
+      },
+      {
+        year: 2019,
+        title: '국지성 집중호우 패턴 분석',
+        abstract: '본 연구는 여름철 국지성 집중호우의 발생 빈도와 지역별 특성을 분석하였다. 강수량 시계열 데이터를 바탕으로 공간적 분포 양상을 확인하고, 주요 발생 원인을 기상학적 관점에서 고찰하였다.',
+        images: [
+          { src: '2019_rain_pattern.jpg', alt: '2019 강수 패턴 분석' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2019_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2019_report.pdf' },
+          { type: 'code', label: '강수량 시각화 코드', href: '2019_precip_plot.py' }
+        ]
+      },
+      {
+        year: 2020,
+        title: '미세기상학 관측 데이터 전처리 및 분석',
+        abstract: '본 연구는 지표 부근의 미세기상학적 특성을 파악하기 위해 플럭스 타워 관측 데이터를 활용하였다. 결측치 보완(Gap-filling) 기술을 적용하여 데이터의 신뢰성을 높이고, 지면과 대기 사이의 에너지 교환 과정을 분석하였다.',
+        images: [
+          { src: '2020_flux_tower.jpg', alt: '2020 플럭스 타워 분석' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2020_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2020_report.pdf' },
+          { type: 'code', label: '결측치 보완 코드', href: '2020_gap_filling.py' },
+          { type: 'code', label: '에너지 플럭스 계산 코드', href: '2020_energy_flux.py' }
+        ]
+      },
+      {
+        year: 2021,
+        title: '대기 경계층 내 난류 특성 연구',
+        abstract: '본 연구는 대기 경계층 내에서 발생하는 난류의 구조와 강도를 분석하였다. 고해상도 풍속 데이터를 이용하여 난류 운동 에너지 및 관련 스펙트럼을 도출하고, 대기 안정도에 따른 난류의 발달 양상을 규명하였다.',
+        images: [
+          { src: '2021_turbulence_spectrum.jpg', alt: '2021 난류 스펙트럼' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2021_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2021_report.pdf' },
+          { type: 'code', label: '난류 에너지 계산 코드', href: '2021_turbulence_calc.py' }
+        ]
+      },
+      {
+        year: 2022,
+        title: '머신러닝을 활용한 기상 데이터 분류',
+        abstract: '본 연구는 방대한 기상 데이터를 효율적으로 처리하기 위해 머신러닝 기법을 도입하였다. 기상 레이더 및 위성 자료를 활용하여 특정 기상 현상을 자동 분류하는 모델을 구축하고, 그 예측 정확도를 검증하였다.',
+        images: [
+          { src: '2022_ml_classification.jpg', alt: '2022 머신러닝 분류 결과' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2022_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2022_report.pdf' },
+          { type: 'code', label: '데이터 전처리 코드', href: '2022_data_prep.py' },
+          { type: 'code', label: '머신러닝 학습 코드', href: '2022_ml_model.py' }
+        ]
+      },
+      {
+        year: 2023,
+        title: 'CNN 기반 기상 위성 이미지 분석 모델링',
+        abstract: '본 연구는 합성곱 신경망(CNN) 알고리즘을 활용하여 구름의 형태와 이동 경로를 파악하였다. 영상 이미지 내의 공간적 특징을 추출하여 악기상 발생 가능성을 조기에 탐지하는 딥러닝 모델의 활용 가능성을 확인하였다.',
+        images: [
+          { src: '2023_cnn_model.jpg', alt: '2023 CNN 모델 구조' },
+          { src: '2023_cloud_prediction.jpg', alt: '2023 구름 탐지 결과' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2023_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2023_report.pdf' },
+          { type: 'code', label: 'CNN 모델 학습 코드', href: '2023_cnn_train.py' },
+          { type: 'code', label: '영상 평가 및 출력 코드', href: '2023_image_eval.py' }
+        ]
+      },
+      {
+        year: 2024,
+        title: 'LSTM을 활용한 온실가스 농도 시계열 예측',
+        abstract: '본 연구는 대기 중 CO2 농도 변화의 시간적 의존성을 반영하기 위해 순환 신경망 계열인 LSTM 모델을 적용하였다. 과거 기상 조건과 탄소 배출량 데이터를 기반으로 미래의 농도 변화 추이를 예측하여 유의미한 시계열 모델을 구축하였다.',
+        images: [
+          { src: '2024_lstm_prediction.jpg', alt: '2024 LSTM 시계열 예측 그래프' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2024_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2024_report.pdf' },
+          { type: 'code', label: 'LSTM 예측 모델 코드', href: '2024_lstm_model.py' },
+          { type: 'code', label: '시계열 시각화 코드', href: '2024_timeseries_plot.py' }
+        ]
+      },
+      {
+        year: 2025,
+        title: '화성이주 타당성 조사를 위한 큐리오시티 관측 데이터 중 기상요소 분석',
+        abstract: '행성 이주를 위한 화성 대기환경 탐사의 사전 연구로서 화성 대기 관측 자료를 분석하였다.',
+        images: [
+          { src: '2025_edr_map.jpg', alt: '2025 와동소산율(EDR) 분석 결과' },
+          { src: '2025_uam_safety.jpg', alt: '2025 UAM 고도별 안전성 분석' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2025_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2025_report.pdf' },
+          { type: 'code', label: 'PDS 분석 코드', href: '2025_rems.zip' }
+        ]
+      },
+      {
+        year: 2026,
+        isNew: true,
+        title: 'ASIA-AQ 항공 관측과 플럭스 타워 연동 분석',
+        abstract: '본 연구는 2024년 ASIA-AQ 캠페인 데이터를 바탕으로 수행되었다. NASA DC-8 항공 관측 트랙과 보성 플럭스 타워의 지상 관측 데이터를 좌표 기반으로 매칭하여, 고도별 대기 질 및 이산화탄소(CO2) 플럭스 변화를 입체적으로 규명하였다.',
+        images: [
+          { src: '2026_asia_aq_track.jpg', alt: '2026 ASIA-AQ 비행 트랙 매칭' },
+          { src: '2026_flux_comparison.jpg', alt: '2026 지상 및 항공 관측 비교' }
+        ],
+        files: [
+          { type: 'ppt', label: 'PPT 자료', href: '2026_presentation.pptx' },
+          { type: 'pdf', label: '논문 자료', href: '2026_report.pdf' },
+          { type: 'code', label: 'DC-8 궤적 좌표 매칭 코드', href: '2026_track_matching.py' },
+          { type: 'code', label: '다중 고도 플럭스 분석 코드', href: '2026_flux_analysis.py' }
+        ]
+      }
+    ];
 
-            // 3. 클릭한 연도의 탭 버튼을 찾아 active 클래스 추가
-            // Array.from을 사용하여 일치하는 텍스트를 가진 버튼을 찾음
-            const activeTab = Array.from(tabs).find(tab => tab.innerText === selectedYear + '년');
-            if(activeTab) activeTab.classList.add('active');
+    // File button styles & icons by type
+    const FILE_META = {
+      ppt: {
+        badge: 'PPT',
+        btnClass: 'bg-sky-50/80 text-[#0284c7] border-sky-200/80 hover:bg-[#e0f2fe] hover:border-sky-300',
+        iconClass: 'bg-white text-[#0284c7] border-sky-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />'
+      },
+      pdf: {
+        badge: 'PDF',
+        btnClass: 'bg-[#ccfbf1]/60 text-[#0f766e] border-teal-200/80 hover:bg-[#ccfbf1] hover:border-teal-300',
+        iconClass: 'bg-white text-[#0f766e] border-teal-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />'
+      },
+      code: {
+        badge: 'CODE',
+        btnClass: 'bg-[#ecfccb]/60 text-[#3f6212] border-lime-200/90 hover:bg-[#ecfccb] hover:border-lime-300',
+        iconClass: 'bg-white text-[#4d7c0f] border-lime-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />'
+      }
+    };
 
-            // 4. 해당 연도의 콘텐츠 영역에 active 클래스 추가
-            document.getElementById(`content-${selectedYear}`).classList.add('active');
+    // Application State: 'all' or a year number
+    const latestYear = Math.max(...PROJECTS.map((p) => p.year));
+    const state = { year: latestYear };
+
+    // DOM References
+    const yearTabsEl = document.getElementById('yearTabs');
+    const resultCountEl = document.getElementById('resultCount');
+    const projectContainerEl = document.getElementById('projectContainer');
+    const lightboxEl = document.getElementById('lightbox');
+    const lightboxImgEl = document.getElementById('lightboxImg');
+    const lightboxCaptionEl = document.getElementById('lightboxCaption');
+    const lightboxCloseEl = document.getElementById('lightboxClose');
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function assetPath(name) {
+      return ASSET_DIR + name;
+    }
+
+    /**
+     * KPI Summary computed from PROJECTS
+     */
+    function updateKPIs() {
+      const years = PROJECTS.map((p) => p.year);
+      const allFiles = PROJECTS.flatMap((p) => p.files);
+      const pptCount = allFiles.filter((f) => f.type === 'ppt').length;
+      const pdfCount = allFiles.filter((f) => f.type === 'pdf').length;
+      const codeCount = allFiles.filter((f) => f.type === 'code').length;
+      const imageCount = PROJECTS.reduce((n, p) => n + p.images.length, 0);
+      const range = `${Math.min(...years)} – ${Math.max(...years)}`;
+
+      document.getElementById('kpiProjects').textContent = PROJECTS.length;
+      document.getElementById('kpiProjectsSub').textContent = range;
+      document.getElementById('heroRange').textContent = range;
+      document.getElementById('kpiDocs').textContent = pptCount + pdfCount;
+      document.getElementById('kpiDocsSub').textContent = `PPT ${pptCount} · 논문 ${pdfCount}`;
+      document.getElementById('kpiCode').textContent = codeCount;
+      document.getElementById('kpiImages').textContent = imageCount;
+    }
+
+    /**
+     * Year Tabs (전체 + each year, newest first)
+     */
+    function renderYearTabs() {
+      const keys = ['all', ...PROJECTS.map((p) => p.year).sort((a, b) => b - a)];
+
+      yearTabsEl.innerHTML = keys.map((key) => {
+        const isActive = String(state.year) === String(key);
+        const label = key === 'all' ? '전체' : `${key}`;
+        const activeStyle = isActive
+          ? 'bg-white text-[#0284c7] shadow-sm'
+          : 'text-slate-600 hover:text-[#0f2942]';
+        const proj = PROJECTS.find((p) => p.year === key);
+        const dot = proj && proj.isNew
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#84cc16]"></span>'
+          : '';
+
+        return `
+          <button type="button" role="tab" data-year="${key}" aria-selected="${isActive}"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer tabular-nums ${activeStyle}">
+            ${dot}<span>${label}</span>
+          </button>
+        `;
+      }).join('');
+
+      yearTabsEl.querySelectorAll('button[data-year]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-year');
+          selectYear(v === 'all' ? 'all' : Number(v));
+        });
+      });
+    }
+
+    function selectYear(year, scroll) {
+      if (state.year === year) return;
+      state.year = year;
+      renderYearTabs();
+      renderProjects();
+      if (scroll) {
+        projectContainerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /**
+     * Single Project Card
+     */
+    function createProjectCard(proj, index, showNav) {
+      const newBadge = proj.isNew
+        ? `<span class="badge-new-pulse inline-flex items-center px-2 py-0.5 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#84cc16] text-white text-[10px] font-extrabold tracking-wider">NEW</span>`
+        : '';
+
+      const galleryCols = proj.images.length > 1 ? 'sm:grid-cols-2' : 'sm:grid-cols-1 max-w-2xl';
+      const galleryHTML = proj.images.length
+        ? `
+          <div class="mt-5 grid grid-cols-1 ${galleryCols} gap-4">
+            ${proj.images.map((img) => `
+              <figure class="gallery-item group rounded-2xl overflow-hidden border border-sky-100 bg-sky-50/40">
+                <button type="button" data-lightbox-src="${escapeHTML(assetPath(img.src))}" data-lightbox-alt="${escapeHTML(img.alt)}"
+                  class="block w-full overflow-hidden cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-sky-300/60" aria-label="${escapeHTML(img.alt)} 크게 보기">
+                  <img src="${escapeHTML(assetPath(img.src))}" alt="${escapeHTML(img.alt)}" loading="lazy" class="w-full h-auto" />
+                </button>
+                <figcaption class="px-3.5 py-2.5 text-xs font-medium text-slate-500 border-t border-sky-100 bg-white">
+                  ${escapeHTML(img.alt)}
+                </figcaption>
+              </figure>
+            `).join('')}
+          </div>`
+        : '';
+
+      const filesHTML = proj.files.map((f) => {
+        const meta = FILE_META[f.type] || FILE_META.pdf;
+        const isPdf = f.type === 'pdf';
+        const linkAttrs = isPdf ? 'target="_blank" rel="noopener"' : 'download';
+        return `
+          <a href="${escapeHTML(assetPath(f.href))}" ${linkAttrs}
+            class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${meta.btnClass}">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg border ${meta.iconClass}">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${meta.icon}</svg>
+            </span>
+            <span>${escapeHTML(f.label)}</span>
+            <span class="text-[10px] font-extrabold tracking-wider opacity-60">${meta.badge}</span>
+          </a>
+        `;
+      }).join('');
+
+      // Previous / next year navigation (single-year view only)
+      let navHTML = '';
+      if (showNav) {
+        const sorted = PROJECTS.map((p) => p.year).sort((a, b) => a - b);
+        const pos = sorted.indexOf(proj.year);
+        const prev = pos > 0 ? sorted[pos - 1] : null;
+        const next = pos < sorted.length - 1 ? sorted[pos + 1] : null;
+        const navBtn = (y, dir) => y === null
+          ? '<span></span>'
+          : `<button type="button" data-goto-year="${y}"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-sky-100 hover:bg-sky-50 hover:text-[#0284c7] hover:border-sky-200 transition-all cursor-pointer tabular-nums">
+               ${dir === 'prev' ? '<span aria-hidden="true">←</span>' : ''}
+               <span>${y}년</span>
+               ${dir === 'next' ? '<span aria-hidden="true">→</span>' : ''}
+             </button>`;
+        navHTML = `
+          <div class="mt-5 pt-4 border-t border-sky-100/75 flex items-center justify-between gap-2">
+            ${navBtn(prev, 'prev')}
+            ${navBtn(next, 'next')}
+          </div>`;
+      }
+
+      return `
+        <article class="animate-card pub-card bg-white rounded-2xl overflow-hidden" style="animation-delay: ${Math.min(index * 40, 320)}ms">
+          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
+          <div class="p-5 sm:p-7">
+            <!-- Top Metadata Row -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-[#0284c7] border border-sky-100 tabular-nums">
+                ${proj.year}
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">
+                영재원 프로젝트
+              </span>
+              ${newBadge}
+            </div>
+
+            <!-- Title -->
+            <h2 class="text-lg sm:text-xl font-bold text-[#0f2942] leading-snug">
+              ${escapeHTML(proj.title)}
+            </h2>
+
+            <!-- Abstract -->
+            <div class="mt-4 rounded-xl bg-sky-50/50 border border-sky-100/80 px-4 py-3.5">
+              <p class="text-[11px] font-bold text-[#0284c7] tracking-wider mb-1.5">ABSTRACT</p>
+              <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">${escapeHTML(proj.abstract)}</p>
+            </div>
+
+            ${galleryHTML}
+
+            <!-- Downloads -->
+            <div class="mt-5 pt-4 border-t border-sky-100/75">
+              <p class="text-[11px] font-bold text-slate-500 tracking-wider mb-2.5">자료 내려받기</p>
+              <div class="flex flex-wrap gap-2">
+                ${filesHTML}
+              </div>
+            </div>
+
+            ${navHTML}
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Render single year or full timeline
+     */
+    function renderProjects() {
+      if (state.year === 'all') {
+        const items = [...PROJECTS].sort((a, b) => b.year - a.year);
+        resultCountEl.textContent = `총 ${items.length}개 프로젝트 표시 중`;
+
+        projectContainerEl.innerHTML = `
+          <div class="relative pl-7 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-4 before:bottom-4 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-[#38bdf8] before:via-[#7dd3fc] before:to-[#a3e635]">
+            ${items.map((proj, idx) => `
+              <div class="relative">
+                <span class="absolute -left-7 sm:-left-10 top-6 flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full ${proj.isNew ? 'bg-lime-200/75' : 'bg-sky-100/90'} shadow-sm">
+                  <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${proj.isNew ? 'bg-gradient-to-tr from-[#0284c7] to-[#84cc16] ring-4 ring-lime-200/70' : 'bg-[#38bdf8] ring-4 ring-sky-100'}"></span>
+                </span>
+                ${createProjectCard(proj, idx, false)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const proj = PROJECTS.find((p) => p.year === state.year);
+        resultCountEl.textContent = `${state.year}년 프로젝트`;
+        projectContainerEl.innerHTML = proj ? createProjectCard(proj, 0, true) : '';
+      }
+
+      bindCardEvents();
+    }
+
+    /**
+     * Image fallback, lightbox and prev/next buttons
+     */
+    function bindCardEvents() {
+      projectContainerEl.querySelectorAll('figure img').forEach((img) => {
+        const showPlaceholder = () => {
+          const btn = img.closest('button');
+          if (!btn) return;
+          btn.removeAttribute('data-lightbox-src');
+          btn.classList.remove('cursor-zoom-in');
+          btn.classList.add('cursor-default');
+          btn.innerHTML = `
+            <div class="aspect-[4/3] w-full flex flex-col items-center justify-center gap-2 text-sky-400 bg-gradient-to-br from-[#e0f2fe]/70 to-[#ecfccb]/60">
+              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="text-xs font-semibold text-slate-400">이미지 준비 중</span>
+            </div>`;
+        };
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+          showPlaceholder();
+        } else {
+          img.addEventListener('error', showPlaceholder, { once: true });
         }
-    </script>
+      });
 
+      projectContainerEl.querySelectorAll('button[data-lightbox-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-lightbox-src');
+          if (src) openLightbox(src, btn.getAttribute('data-lightbox-alt'));
+        });
+      });
+
+      projectContainerEl.querySelectorAll('button[data-goto-year]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectYear(Number(btn.getAttribute('data-goto-year')), true);
+        });
+      });
+    }
+
+    function openLightbox(src, caption) {
+      lightboxImgEl.src = src;
+      lightboxImgEl.alt = caption || '';
+      lightboxCaptionEl.textContent = caption || '';
+      lightboxEl.classList.remove('hidden');
+      lightboxEl.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lightboxCloseEl.focus();
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.add('hidden');
+      lightboxEl.classList.remove('flex');
+      lightboxImgEl.src = '';
+      document.body.style.overflow = '';
+    }
+
+    lightboxCloseEl.addEventListener('click', closeLightbox);
+    lightboxEl.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxEl.classList.contains('hidden')) closeLightbox();
+    });
+
+    // Initialize Application
+    updateKPIs();
+    renderYearTabs();
+    renderProjects();
+  </script>
 </body>
 </html>
