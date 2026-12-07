@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>기후변화 현장 다큐멘터리 | Skyfolder</title>
   <!-- SEO -->
-  <meta name="description" content="폭염, 산불, 홍수, 해수면 상승, 빙하 소실까지 기후변화가 만든 재난 현장을 기록한 다큐멘터리를 골라 모았습니다. KBS·EBS·DW 등 공식 채널 영상으로 연결됩니다." />
+  <meta name="description" content="폭염, 산불, 홍수, 해수면 상승, 빙하 소실까지 기후변화가 만든 재난 현장을 기록한 다큐멘터리를 골라 모았습니다. KBS·EBS·MBC·SBS·BBC·DW·National Geographic 공식 채널 영상으로 연결됩니다." />
   <link rel="canonical" href="https://skyfolder.github.io/news.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skyfolder" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="기후변화 현장 다큐멘터리" />
-  <meta property="og:description" content="폭염, 산불, 홍수, 해수면 상승, 빙하 소실까지 기후변화가 만든 재난 현장을 기록한 다큐멘터리를 골라 모았습니다. KBS·EBS·DW 등 공식 채널 영상으로 연결됩니다." />
+  <meta property="og:description" content="폭염, 산불, 홍수, 해수면 상승, 빙하 소실까지 기후변화가 만든 재난 현장을 기록한 다큐멘터리를 골라 모았습니다. KBS·EBS·MBC·SBS·BBC·DW·National Geographic 공식 채널 영상으로 연결됩니다." />
   <meta property="og:url" content="https://skyfolder.github.io/news.html" />
   <meta name="twitter:card" content="summary" />
 
@@ -109,13 +109,15 @@
     .doc-inner { position: relative; height: 100%; border-radius: 1.25rem; overflow: hidden; transform-style: preserve-3d;
       transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; box-shadow: 0 8px 24px rgba(14,116,144,.08); background: #0f2942; }
     .doc-photo { position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(.6) blur(3px) brightness(.55);
-      transform: scale(1.12); transition: filter .5s, transform .6s; }
+      transform: scale(1.4); transition: filter .5s, transform .6s; }
     .doc-veil { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.97) 0%, rgba(240,249,255,.95) 55%, rgba(236,252,203,.93) 100%);
       transition: opacity .5s, transform .5s; }
     .doc-card:hover .doc-inner, .doc-card:focus-within .doc-inner { box-shadow: 0 22px 44px rgba(2,132,199,.22); }
-    .doc-card:hover .doc-photo, .doc-card:focus-within .doc-photo { filter: none; transform: scale(1.02); }
-    .doc-card:hover .doc-veil, .doc-card:focus-within .doc-veil { opacity: .18; transform: translateY(58%); }
-    .doc-body { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: 1.25rem; transition: color .4s; }
+    .doc-card:hover .doc-photo, .doc-card:focus-within .doc-photo { filter: none; transform: scale(1.32); }
+    .doc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,41,66,.15) 0%, rgba(15,41,66,.35) 45%, rgba(15,41,66,.85) 100%); opacity: 0; transition: opacity .5s; }
+    .doc-card:hover .doc-shade, .doc-card:focus-within .doc-shade { opacity: 1; }
+    .doc-card:hover .doc-veil, .doc-card:focus-within .doc-veil { opacity: 0; transform: translateY(100%); }
+    .doc-body { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: 1rem 1.1rem; transition: color .4s; }
     .doc-card:hover .doc-body h3, .doc-card:hover .doc-body p.sum { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
     .doc-card:hover .doc-meta { color: #e0f2fe; }
     .doc-play { opacity: 0; transform: scale(.7); transition: all .4s; }
@@ -203,36 +205,46 @@
      *   youtube : 유튜브 주소 watch?v= 뒤의 11자리 영상 ID (썸네일도 자동으로 불러옴)
      *   title   : 카드 제목
      *   channel : 방송사·채널 이름          year : 방송(공개) 연도
-     *   minutes : 상영 시간(분, 모르면 null)  tags : 주제 (예: '폭염·산불', '홍수·해수면', '빙하·극지', '바다', '기후위기 종합')
+     *   minutes : 상영 시간(분, 모르면 null)  tags : 주제 (예: '폭염·가뭄', '홍수·해수면', '빙하·극지', '바다', '극한 기상', '기후위기 종합')
      *   summary : 2~3줄 소개                  added : 추가한 날짜 (YYYY-MM-DD, 최신순 정렬에 사용)
      * ===================================================================== */
     const DOCS = [
-      { youtube: '9izXpOmT7rw', title: '날씨의 아이들', channel: 'KBS 다큐 인사이트', year: 2026, minutes: 49, tags: ['기후위기 종합'], added: '2026-12-07',
-        summary: '극한 날씨가 일상이 된 시대, 아이들이 살아갈 날씨는 어떤 모습일까. 달라진 계절의 신호를 보고 듣고 만지며 기후위기에 대처하는 삶을 따라갑니다.' },
-      { youtube: 'ZuxPYXxCm38', title: '기후 위기 인간 1부 · 성난 물과 불', channel: 'KBS 다큐 인사이트', year: 2025, minutes: 47, tags: ['홍수·해수면', '폭염·산불'], added: '2026-12-07',
-        summary: '“미래의 경고가 아닌 현실.” 극한 호우와 대형 산불이 사람들의 삶을 덮치는 현장을 기록했습니다.' },
-      { youtube: 'I0AYFItCZLo', title: '기후 위기 인간 2부 · 사라진 계절', channel: 'KBS 다큐 인사이트', year: 2025, minutes: 47, tags: ['바다', '기후위기 종합'], added: '2026-12-07',
-        summary: '산업화 이후 1.5 ℃ 임계선이 흔들리며 가장 먼저 무너진 것은 계절의 약속입니다. 동해에 나타난 대형 참치가 보내는 경고를 따라갑니다.' },
-      { youtube: 'JHum3v5wTtY', title: '붉은 지구 4부작 FULL', channel: 'KBS 다큐 인사이트', year: 2021, minutes: 185, tags: ['폭염·산불', '바다'], added: '2026-12-07',
-        summary: '전 세계를 휩쓰는 폭염과 가뭄, 산불, 뜨거워진 바다. 기후변화 특별기획 4부작을 한 번에 볼 수 있습니다.' },
-      { youtube: 'Z9F_o51B6Rs', title: '붉은 지구 2부 · 침묵의 바다', channel: 'KBS 다큐 인사이트', year: 2021, minutes: null, tags: ['바다'], added: '2026-12-07',
-        summary: '수온 상승으로 제주 바다가 죽어 가고 있습니다. 해조류 숲이 사라진 바닷속 현장을 4K로 기록했습니다.' },
-      { youtube: 'R8D64WD02DQ', title: '지구의 경고 · 위대한 전환', channel: 'KBS 환경스페셜', year: 2021, minutes: 50, tags: ['홍수·해수면', '폭염·산불', '기후위기 종합'], added: '2026-12-07',
-        summary: '홍수, 가뭄, 화재. 기후변화 특집 「지구의 경고」의 마지막 편으로, 멸종을 경고하는 과학자들과 위기를 넘어설 전환을 이야기합니다.' },
-      { youtube: '37jjSktvo5s', title: '인류의 한계 온도 1.5 ℃', channel: '기상청 (KBS 다큐세상)', year: null, minutes: null, tags: ['기후위기 종합'], added: '2026-12-07',
-        summary: '왜 1.5 ℃가 인류의 한계선일까. 지구 평균기온 상승이 불러올 변화를 과학자들의 목소리로 짚어 봅니다.' },
-      { youtube: 'F52M03CWRO4', title: '북극곰이 아닌 인류의 이야기 · 기후변화, 돌이킬 수 없는 재앙인가', channel: 'EBS', year: null, minutes: null, tags: ['빙하·극지', '기후위기 종합'], added: '2026-12-07',
-        summary: '기후변화는 먼 북극의 이야기가 아니라 우리 삶의 문제입니다. 돌이킬 수 없는 지점에 다가선 지구의 현재를 살펴봅니다.' },
-      { youtube: '2Z-afuzXY-0', title: '전 세계에서 벌어지는 충격적인 기후변화', channel: 'EBS 다큐 (골라듄다큐)', year: null, minutes: null, tags: ['기후위기 종합'], added: '2026-12-07',
-        summary: '지구 곳곳에서 동시에 벌어지는 기후변화의 현장을 모아 본 EBS 특집 다큐멘터리입니다.' },
-      { youtube: 'iQuwhR99YdA', title: 'Extreme weather, rising sea levels, devastating floods', channel: 'DW Documentary', year: 2021, minutes: 28, tags: ['홍수·해수면'], added: '2026-12-07',
-        summary: '해수면 상승과 폭우가 만든 파괴적 홍수가 세계 곳곳에서 잦아지고 있습니다. 극한 기상의 원인과 대응을 다룹니다(영어).' },
-      { youtube: 'K9MaGf-Su9I', title: "Climate change: Europe's melting glaciers", channel: 'DW Documentary', year: 2019, minutes: 42, tags: ['빙하·극지'], added: '2026-12-07',
-        summary: '알프스 빙하는 이미 되살리기 어렵습니다. 녹아내리는 얼음이 산사태와 홍수 위험을 키우는 현장을 따라갑니다(영어).' },
-      { youtube: 'PjyX5dnhaMw', title: 'Drought and floods — the climate exodus', channel: 'DW Documentary', year: 2020, minutes: 54, tags: ['홍수·해수면', '폭염·산불'], added: '2026-12-07',
-        summary: '전쟁보다 기후변화 때문에 집을 떠나는 사람이 더 많아지고 있습니다. 가뭄과 홍수가 만든 기후 난민의 현실을 기록했습니다(영어).' },
-      { youtube: 'Gl8ldcroIkY', title: 'Extreme Weather Events — The New Normal?', channel: 'ENDEVR', year: null, minutes: null, tags: ['기후위기 종합'], added: '2026-12-07',
-        summary: '폭염, 폭우, 가뭄이 “새로운 일상”이 된 것일까. 극한 기상 현상과 기후변화의 관계를 짚는 다큐멘터리입니다(영어).' },
+      { youtube: 'NJHXL1iQ-3c', title: '올겨울 슈퍼엘니뇨, 무엇이 다른가', channel: 'EBS 다큐', year: 2026, minutes: 23, tags: ['바다', '극한 기상'], added: '2026-12-03',
+        summary: '12월에 기온이 18도까지 오르는 겨울. 역대 엘니뇨가 남긴 피해를 되짚으며 이번 슈퍼엘니뇨가 왜 위험한지 설명합니다.' },
+      { youtube: 'h8VQeuRSsYI', title: '물 오르고 땅 꺼지면', channel: 'KBS 시사기획 창', year: 2026, minutes: 48, tags: ['홍수·해수면'], added: '2026-12-01',
+        summary: '비 한 방울 없던 여름밤, 부산 대변항 앞 4차선 도로가 바닷물에 잠겼습니다. 해수면 상승과 지반 침하가 겹친 해안 도시의 위험을 추적합니다.' },
+      { youtube: 'kOmcypLhqkQ', title: '언제 멸망해도 이상하지 않은 지구의 현실', channel: 'EBS 다큐', year: 2026, minutes: 36, tags: ['기후위기 종합'], added: '2026-11-24',
+        summary: '폭염, 홍수, 가뭄이 세계 곳곳에서 동시에 터지는 지금. 기후변화가 불러온 재앙의 현장을 한데 모아 보여 주는 특집 다큐입니다.' },
+      { youtube: 'Tn7MOeuo9bg', title: '지구의 경고 1편 · 온난화의 시계', channel: 'KBS 환경스페셜', year: 2021, minutes: 49, tags: ['기후위기 종합'], added: '2026-11-21',
+        summary: '100명이 함께 읽어 내려가는 지구 온도 상승의 시나리오. 1.5도와 2도의 차이가 인류에게 어떤 의미인지 짚습니다. (2021년 방송, 2026년 공개)' },
+      { youtube: '9izXpOmT7rw', title: '날씨의 아이들', channel: 'KBS 다큐 인사이트', year: 2026, minutes: 49, tags: ['기후위기 종합'], added: '2026-10-09',
+        summary: '극한 날씨가 일상이 된 시대, 아이들이 살아갈 날씨는 어떤 모습일까. 달라진 계절의 신호를 감각으로 느끼고 실천으로 이어 갑니다.' },
+      { youtube: '2HUor5EOFeI', title: '폭염과의 싸움, 이미 진 걸까?', channel: 'BBC World Service', year: 2026, minutes: 26, tags: ['폭염·가뭄'], added: '2026-09-28',
+        summary: 'BBC The Climate Question. 해마다 기록을 갈아치우는 더위 속에서 도시와 사람들이 열에 어떻게 맞서고 있는지 살펴봅니다. (영어)' },
+      { youtube: 'Mndb31mcO8o', title: '녹는 빙하는 네팔을 어떻게 바꿀까', channel: 'BBC World Service', year: 2026, minutes: 24, tags: ['빙하·극지'], added: '2026-09-07',
+        summary: '히말라야 빙하가 빠르게 줄면서 빙하호 붕괴와 물 부족이 동시에 다가옵니다. 네팔 산간 마을이 마주한 변화를 따라갑니다. (영어)' },
+      { youtube: 'HtwNF--p0so', title: '멈춰버린 해류와 폭주하는 바다', channel: 'KBS 다큐 인사이트', year: 2023, minutes: 45, tags: ['바다', '홍수·해수면'], added: '2026-08-31',
+        summary: '지구에 쌓인 열의 90% 이상을 흡수해 온 바다가 한계에 다다랐습니다. 최고 기록의 해수면 온도와 약해지는 해류가 그리는 시나리오. (2023년 방송)' },
+      { youtube: '7I1oOou4kB8', title: '가뭄, 물이 바닥나면 벌어지는 일', channel: 'BBC World Service', year: 2026, minutes: 25, tags: ['폭염·가뭄'], added: '2026-08-31',
+        summary: '강과 저수지가 마르면 농업, 도시, 에너지가 함께 흔들립니다. 세계 곳곳의 가뭄 현장과 대응 방법을 짚어 봅니다. (영어)' },
+      { youtube: '_NjahN-Y8js', title: '빙하 하나만 녹아도 서울이 잠긴다', channel: 'EBS 다큐', year: 2026, minutes: 32, tags: ['빙하·극지', '홍수·해수면'], added: '2026-08-27',
+        summary: '해마다 2,700억 톤씩 녹아내리는 빙하. 거대 빙하 하나가 무너질 때 해수면과 우리 도시에 무슨 일이 생기는지 설명합니다.' },
+      { youtube: 'SMfjl2kadn8', title: '지구가 보내는 종말의 신호', channel: 'EBS · 환경부 공동제작', year: 2016, minutes: 80, tags: ['기후위기 종합'], added: '2026-08-27',
+        summary: 'NASA가 경고한 기상이변과 그 원인을 따라가는 특별기획 「기후변화, 돌이킬 수 없는 재앙인가」. (2016년 방송, 2026년 공개)' },
+      { youtube: 'MLgZEncOngQ', title: '빙하가 녹자 마을이 통째로 사라졌다', channel: 'KBS 다큐', year: 2024, minutes: 48, tags: ['빙하·극지'], added: '2026-08-26',
+        summary: '극지연구소가 세계 최초로 무인잠수정을 스웨이츠 빙붕 아래에 보내 관측합니다. 빙하 붕괴가 부른 참사의 현장도 함께 찾아갑니다. (2024년 방송)' },
+      { youtube: 'hE2cpcefDI4', title: '기후변화와 강제 이주', channel: 'DW Documentary', year: 2026, minutes: 52, tags: ['기후위기 종합', '홍수·해수면'], added: '2026-08-22',
+        summary: '바닷물과 가뭄, 홍수에 밀려 살던 곳을 떠나야 하는 사람들. 기후 난민이 생겨나는 현장을 여러 대륙에서 기록했습니다. (영어)' },
+      { youtube: '9bPCNxl1bQo', title: '폭우 뒤 폭염, 이상한 날씨의 원인', channel: 'EBS 다큐', year: 2026, minutes: 59, tags: ['극한 기상', '폭염·가뭄'], added: '2026-08-08',
+        summary: '물폭탄 같은 비가 그치자마자 찾아오는 찜통더위. 요즘 날씨가 왜 이렇게 극단으로 치닫는지 전 세계 기후 재앙과 함께 살펴봅니다.' },
+      { youtube: 'hDSs2Mlbt6I', title: '무더위가 걱정되는 진짜 이유', channel: 'SBS 뉴스', year: 2026, minutes: 27, tags: ['폭염·가뭄'], added: '2026-07-17',
+        summary: '조천호 전 국립기상과학원장과 함께 길어지는 폭염이 몸과 사회에 주는 부담을 짚는 심층 대담입니다. (다큐가 아닌 기획 인터뷰)' },
+      { youtube: 'yZQdan6rYF0', title: 'Hostile Planet · 극한 기후에서 살아남기', channel: 'National Geographic', year: 2026, minutes: 94, tags: ['극한 기상'], added: '2026-06-21',
+        summary: '혹한과 폭염, 메마른 사막과 거친 바다. 지구에서 가장 가혹한 환경에서 살아가는 생명들의 생존기를 담은 풀 에피소드입니다. (영어)' },
+      { youtube: 'FxW5T41yJHw', title: 'Witness to Disaster · 세계의 재난 현장', channel: 'National Geographic', year: 2026, minutes: 132, tags: ['극한 기상'], added: '2026-03-21',
+        summary: '토네이도, 홍수, 산불 같은 극한 기상을 직접 겪은 사람들의 영상과 증언으로 재난의 순간을 재구성합니다. (영어)' },
+      { youtube: 'eDJY5IguJYE', title: '사건번호 2026지구, 기후위기 법정에 서다', channel: 'MBC 신년특집', year: 2026, minutes: 49, tags: ['기후위기 종합'], added: '2025-12-31',
+        summary: '기후위기를 하나의 사건으로 법정에 세운 신년특집 다큐. 피해자와 증인, 증거를 따라가며 책임을 묻습니다.' },
     ];
 
     const TAGS = ['전체', ...Array.from(new Set(DOCS.flatMap((d) => d.tags)))];
@@ -249,17 +261,18 @@
       const list = DOCS.filter((d) => current === '전체' || d.tags.includes(current)).sort((a, b) => (b.added || '').localeCompare(a.added || ''));
       document.getElementById('docCount').textContent = `${list.length}편`;
       document.getElementById('docGrid').innerHTML = list.map((d) => `
-        <a href="https://www.youtube.com/watch?v=${esc(d.youtube)}" target="_blank" rel="noopener noreferrer" class="doc-card block h-80 focus:outline-none" aria-label="${esc(d.title)} 보기 (새 탭)">
+        <a href="https://www.youtube.com/watch?v=${esc(d.youtube)}" target="_blank" rel="noopener noreferrer" class="doc-card block h-[13.5rem] focus:outline-none" aria-label="${esc(d.title)} 보기 (새 탭)">
           <div class="doc-inner">
             <div class="doc-photo" style="background-image:url('https://i.ytimg.com/vi/${esc(d.youtube)}/hqdefault.jpg')"></div>
             <div class="doc-veil"></div>
+            <div class="doc-shade"></div>
             <div class="doc-body">
               <div class="flex flex-wrap gap-1.5">${d.tags.map((t) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#ccfbf1] text-[#0f766e]">${esc(t)}</span>`).join('')}</div>
-              <h3 class="mt-3 text-base sm:text-[17px] font-extrabold text-[#0f2942] leading-snug">${esc(d.title)}</h3>
-              <p class="sum mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-4">${esc(d.summary)}</p>
+              <h3 class="mt-2 text-[15px] font-extrabold text-[#0f2942] leading-snug line-clamp-2">${esc(d.title)}</h3>
+              <p class="sum mt-1.5 text-xs text-slate-600 leading-relaxed line-clamp-2">${esc(d.summary)}</p>
               <div class="mt-auto flex items-end justify-between gap-2">
                 <p class="doc-meta text-[11px] font-semibold text-slate-500">${esc([d.channel, d.year, d.minutes ? d.minutes + '분' : null].filter(Boolean).join(' · '))}</p>
-                <span class="doc-play w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg shrink-0"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="doc-play w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg shrink-0"><svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
               </div>
             </div>
           </div>
