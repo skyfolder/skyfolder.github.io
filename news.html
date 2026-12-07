@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기후변화 현장 다큐멘터리 | Skyfolder</title>
+  <!-- SEO -->
+  <meta name="description" content="폭염, 산불, 홍수, 해수면 상승, 빙하 소실까지 기후변화가 만든 재난 현장을 기록한 다큐멘터리를 골라 모았습니다. KBS·EBS·DW 등 공식 채널 영상으로 연결됩니다." />
+  <link rel="canonical" href="https://skyfolder.github.io/news.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Skyfolder" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="기후변화 현장 다큐멘터리" />
+  <meta property="og:description" content="폭염, 산불, 홍수, 해수면 상승, 빙하 소실까지 기후변화가 만든 재난 현장을 기록한 다큐멘터리를 골라 모았습니다. KBS·EBS·DW 등 공식 채널 영상으로 연결됩니다." />
+  <meta property="og:url" content="https://skyfolder.github.io/news.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Pretendard & Inter Webfonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2942',
+          },
+          boxShadow: {
+            'sky-soft': '0 8px 24px rgba(14, 116, 144, 0.06)',
+            'sky-hover': '0 14px 32px rgba(2, 132, 199, 0.11)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Bright, airy sky-blue to pastel-lime ambient background */
+    body {
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%);
+      color: #475569;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* Subtle atmospheric dot pattern overlay */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Hero pastel sky-blue to light-green gradient */
+    .hero-pastel {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 55%, #ecfccb 100%);
+    }
+
+    /* Smooth card entrance animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Project card styling & hover elevation */
+    .pub-card {
+      border: 1px solid #e0f2fe;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.055);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .pub-card:hover {
+      border-color: #7dd3fc;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.10), 0 4px 12px rgba(132, 204, 22, 0.08);
+    }
+
+    /* Gallery figure hover */
+    .gallery-item img {
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.025);
+    }
+
+    /* Subtle pulse for NEW badge */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .badge-new-pulse {
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    /* Horizontal scroll for year tabs on small screens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+
+  <style>
+    .doc-card { perspective: 1000px; }
+    .doc-inner { position: relative; height: 100%; border-radius: 1.25rem; overflow: hidden; transform-style: preserve-3d;
+      transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; box-shadow: 0 8px 24px rgba(14,116,144,.08); background: #0f2942; }
+    .doc-photo { position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(.6) blur(3px) brightness(.55);
+      transform: scale(1.12); transition: filter .5s, transform .6s; }
+    .doc-veil { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.97) 0%, rgba(240,249,255,.95) 55%, rgba(236,252,203,.93) 100%);
+      transition: opacity .5s, transform .5s; }
+    .doc-card:hover .doc-inner, .doc-card:focus-within .doc-inner { box-shadow: 0 22px 44px rgba(2,132,199,.22); }
+    .doc-card:hover .doc-photo, .doc-card:focus-within .doc-photo { filter: none; transform: scale(1.02); }
+    .doc-card:hover .doc-veil, .doc-card:focus-within .doc-veil { opacity: .18; transform: translateY(58%); }
+    .doc-body { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: 1.25rem; transition: color .4s; }
+    .doc-card:hover .doc-body h3, .doc-card:hover .doc-body p.sum { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+    .doc-card:hover .doc-meta { color: #e0f2fe; }
+    .doc-play { opacity: 0; transform: scale(.7); transition: all .4s; }
+    .doc-card:hover .doc-play { opacity: 1; transform: scale(1); }
+    @media (prefers-reduced-motion: reduce) { .doc-inner, .doc-photo, .doc-veil { transition: none; } }
+  </style>
+</head>
+
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
+
+  <!-- Soft Translucent Organic Pastel Blurs & Atmospheric Dots -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-dot-pattern" aria-hidden="true">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#bae6fd]/45 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#d9f99d]/40 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#bae6fd]/30 blur-3xl"></div>
+  </div>
+
+  <!-- Sticky Frosted Glass Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Researcher Brand / Title -->
+      <a href="index.html" class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#38bdf8] to-[#a3e635] text-white flex items-center justify-center shadow-sm shrink-0"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 01-.42-8.98 6 6 0 0111.64-1.46A4.75 4.75 0 0117.75 19H6.5z" /></svg></span>
+        <span class="leading-tight min-w-0">
+          <span class="block font-bold text-lg tracking-tight text-slate-800 leading-tight">Skyfolder</span>
+          <span class="block text-[11px] font-medium text-slate-500 leading-tight truncate">Meteorology, Climate, AI Interactive</span>
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">
+          <span aria-hidden="true" class="text-sky-600">←</span>
+          <span>홈</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9 pb-14">
+    <header class="relative overflow-hidden hero-pastel rounded-3xl border border-white/90 shadow-sky-soft px-6 py-4 sm:px-10 sm:py-6 mb-8">
+      <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
+        <path d="M-50,235 C180,155 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
+        <path d="M-50,185 C200,105 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
+      </svg>
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-sky-200/70 text-[#0284c7] text-xs font-bold tracking-wider mb-2.5">Climate Documentaries</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f2942]">기후변화 현장 다큐멘터리</h1>
+        <p class="mt-2 text-base sm:text-lg text-[#334e68] leading-relaxed">폭염과 산불, 홍수와 해수면 상승, 사라지는 빙하. 기후변화가 만든 현장을 기록한 다큐멘터리입니다. 카드에 마우스를 올려 보세요.</p>
+      </div>
+    </header>
+
+    <section aria-label="주제 선택" class="bg-white/90 backdrop-blur-md rounded-2xl p-4 border border-[#e0f2fe] shadow-sky-soft mb-6 flex flex-wrap items-center gap-2">
+      <div id="tagTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="주제별 다큐멘터리"></div>
+      <span id="docCount" class="ml-auto text-xs font-semibold text-slate-500"></span>
+    </section>
+
+    <main id="docGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></main>
+    <p class="mt-6 text-[11px] text-slate-400">영상과 썸네일의 저작권은 각 방송사·채널에 있으며, 카드를 누르면 공식 유튜브 영상으로 이동합니다.</p>
+  </div>
+
+  <footer class="mt-auto border-t border-sky-100/90 bg-white/60 backdrop-blur-sm py-7">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© Skyfolder · 기상 기후 AI 인터랙티브 · Meteorology, Climate, AI Interactive</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="publications.html" class="font-medium text-[#0369a1] hover:text-[#4d7c0f] transition-colors">
+          논문·발표 (Publications)
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="grants.html" class="font-medium text-[#4d7c0f] hover:text-[#0284c7] transition-colors">
+          연구과제 (Grants)
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="index.html" class="font-medium text-[#0284c7] hover:text-[#4d7c0f] transition-colors">
+          ← 홈
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+     * 기후변화 현장 다큐멘터리 목록 (DOCS)
+     * 새 다큐를 추가하려면 아래 형식의 항목 하나를 배열 맨 위에 복사해 넣으세요.
+     *   youtube : 유튜브 주소 watch?v= 뒤의 11자리 영상 ID (썸네일도 자동으로 불러옴)
+     *   title   : 카드 제목
+     *   channel : 방송사·채널 이름          year : 방송(공개) 연도
+     *   minutes : 상영 시간(분, 모르면 null)  tags : 주제 (예: '폭염·산불', '홍수·해수면', '빙하·극지', '바다', '기후위기 종합')
+     *   summary : 2~3줄 소개                  added : 추가한 날짜 (YYYY-MM-DD, 최신순 정렬에 사용)
+     * ===================================================================== */
+    const DOCS = [
+      { youtube: '9izXpOmT7rw', title: '날씨의 아이들', channel: 'KBS 다큐 인사이트', year: 2026, minutes: 49, tags: ['기후위기 종합'], added: '2026-12-07',
+        summary: '극한 날씨가 일상이 된 시대, 아이들이 살아갈 날씨는 어떤 모습일까. 달라진 계절의 신호를 보고 듣고 만지며 기후위기에 대처하는 삶을 따라갑니다.' },
+      { youtube: 'ZuxPYXxCm38', title: '기후 위기 인간 1부 · 성난 물과 불', channel: 'KBS 다큐 인사이트', year: 2025, minutes: 47, tags: ['홍수·해수면', '폭염·산불'], added: '2026-12-07',
+        summary: '“미래의 경고가 아닌 현실.” 극한 호우와 대형 산불이 사람들의 삶을 덮치는 현장을 기록했습니다.' },
+      { youtube: 'I0AYFItCZLo', title: '기후 위기 인간 2부 · 사라진 계절', channel: 'KBS 다큐 인사이트', year: 2025, minutes: 47, tags: ['바다', '기후위기 종합'], added: '2026-12-07',
+        summary: '산업화 이후 1.5 ℃ 임계선이 흔들리며 가장 먼저 무너진 것은 계절의 약속입니다. 동해에 나타난 대형 참치가 보내는 경고를 따라갑니다.' },
+      { youtube: 'JHum3v5wTtY', title: '붉은 지구 4부작 FULL', channel: 'KBS 다큐 인사이트', year: 2021, minutes: 185, tags: ['폭염·산불', '바다'], added: '2026-12-07',
+        summary: '전 세계를 휩쓰는 폭염과 가뭄, 산불, 뜨거워진 바다. 기후변화 특별기획 4부작을 한 번에 볼 수 있습니다.' },
+      { youtube: 'Z9F_o51B6Rs', title: '붉은 지구 2부 · 침묵의 바다', channel: 'KBS 다큐 인사이트', year: 2021, minutes: null, tags: ['바다'], added: '2026-12-07',
+        summary: '수온 상승으로 제주 바다가 죽어 가고 있습니다. 해조류 숲이 사라진 바닷속 현장을 4K로 기록했습니다.' },
+      { youtube: 'R8D64WD02DQ', title: '지구의 경고 · 위대한 전환', channel: 'KBS 환경스페셜', year: 2021, minutes: 50, tags: ['홍수·해수면', '폭염·산불', '기후위기 종합'], added: '2026-12-07',
+        summary: '홍수, 가뭄, 화재. 기후변화 특집 「지구의 경고」의 마지막 편으로, 멸종을 경고하는 과학자들과 위기를 넘어설 전환을 이야기합니다.' },
+      { youtube: '37jjSktvo5s', title: '인류의 한계 온도 1.5 ℃', channel: '기상청 (KBS 다큐세상)', year: null, minutes: null, tags: ['기후위기 종합'], added: '2026-12-07',
+        summary: '왜 1.5 ℃가 인류의 한계선일까. 지구 평균기온 상승이 불러올 변화를 과학자들의 목소리로 짚어 봅니다.' },
+      { youtube: 'F52M03CWRO4', title: '북극곰이 아닌 인류의 이야기 · 기후변화, 돌이킬 수 없는 재앙인가', channel: 'EBS', year: null, minutes: null, tags: ['빙하·극지', '기후위기 종합'], added: '2026-12-07',
+        summary: '기후변화는 먼 북극의 이야기가 아니라 우리 삶의 문제입니다. 돌이킬 수 없는 지점에 다가선 지구의 현재를 살펴봅니다.' },
+      { youtube: '2Z-afuzXY-0', title: '전 세계에서 벌어지는 충격적인 기후변화', channel: 'EBS 다큐 (골라듄다큐)', year: null, minutes: null, tags: ['기후위기 종합'], added: '2026-12-07',
+        summary: '지구 곳곳에서 동시에 벌어지는 기후변화의 현장을 모아 본 EBS 특집 다큐멘터리입니다.' },
+      { youtube: 'iQuwhR99YdA', title: 'Extreme weather, rising sea levels, devastating floods', channel: 'DW Documentary', year: 2021, minutes: 28, tags: ['홍수·해수면'], added: '2026-12-07',
+        summary: '해수면 상승과 폭우가 만든 파괴적 홍수가 세계 곳곳에서 잦아지고 있습니다. 극한 기상의 원인과 대응을 다룹니다(영어).' },
+      { youtube: 'K9MaGf-Su9I', title: "Climate change: Europe's melting glaciers", channel: 'DW Documentary', year: 2019, minutes: 42, tags: ['빙하·극지'], added: '2026-12-07',
+        summary: '알프스 빙하는 이미 되살리기 어렵습니다. 녹아내리는 얼음이 산사태와 홍수 위험을 키우는 현장을 따라갑니다(영어).' },
+      { youtube: 'PjyX5dnhaMw', title: 'Drought and floods — the climate exodus', channel: 'DW Documentary', year: 2020, minutes: 54, tags: ['홍수·해수면', '폭염·산불'], added: '2026-12-07',
+        summary: '전쟁보다 기후변화 때문에 집을 떠나는 사람이 더 많아지고 있습니다. 가뭄과 홍수가 만든 기후 난민의 현실을 기록했습니다(영어).' },
+      { youtube: 'Gl8ldcroIkY', title: 'Extreme Weather Events — The New Normal?', channel: 'ENDEVR', year: null, minutes: null, tags: ['기후위기 종합'], added: '2026-12-07',
+        summary: '폭염, 폭우, 가뭄이 “새로운 일상”이 된 것일까. 극한 기상 현상과 기후변화의 관계를 짚는 다큐멘터리입니다(영어).' },
+    ];
+
+    const TAGS = ['전체', ...Array.from(new Set(DOCS.flatMap((d) => d.tags)))];
+    let current = '전체';
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function renderTabs() {
+      document.getElementById('tagTabs').innerHTML = TAGS.map((t) => {
+        const on = t === current;
+        return `<button type="button" role="tab" aria-selected="${on}" data-tag="${esc(t)}" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${on ? 'bg-[#0284c7] text-white border-[#0284c7]' : 'bg-sky-50/80 text-[#0369a1] border-sky-100 hover:bg-sky-100'}">${esc(t)}</button>`;
+      }).join('');
+      document.querySelectorAll('#tagTabs button').forEach((b) => b.addEventListener('click', () => { current = b.dataset.tag; renderTabs(); renderGrid(); }));
+    }
+    function renderGrid() {
+      const list = DOCS.filter((d) => current === '전체' || d.tags.includes(current)).sort((a, b) => (b.added || '').localeCompare(a.added || ''));
+      document.getElementById('docCount').textContent = `${list.length}편`;
+      document.getElementById('docGrid').innerHTML = list.map((d) => `
+        <a href="https://www.youtube.com/watch?v=${esc(d.youtube)}" target="_blank" rel="noopener noreferrer" class="doc-card block h-80 focus:outline-none" aria-label="${esc(d.title)} 보기 (새 탭)">
+          <div class="doc-inner">
+            <div class="doc-photo" style="background-image:url('https://i.ytimg.com/vi/${esc(d.youtube)}/hqdefault.jpg')"></div>
+            <div class="doc-veil"></div>
+            <div class="doc-body">
+              <div class="flex flex-wrap gap-1.5">${d.tags.map((t) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#ccfbf1] text-[#0f766e]">${esc(t)}</span>`).join('')}</div>
+              <h3 class="mt-3 text-base sm:text-[17px] font-extrabold text-[#0f2942] leading-snug">${esc(d.title)}</h3>
+              <p class="sum mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-4">${esc(d.summary)}</p>
+              <div class="mt-auto flex items-end justify-between gap-2">
+                <p class="doc-meta text-[11px] font-semibold text-slate-500">${esc([d.channel, d.year, d.minutes ? d.minutes + '분' : null].filter(Boolean).join(' · '))}</p>
+                <span class="doc-play w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg shrink-0"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </a>`).join('');
+      document.querySelectorAll('.doc-card').forEach((card) => {
+        const inner = card.querySelector('.doc-inner');
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          inner.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg) translateZ(6px)`;
+        });
+        card.addEventListener('mouseleave', () => { inner.style.transform = ''; });
+      });
+    }
+    renderTabs(); renderGrid();
+  </script>
+</body>
+</html>
