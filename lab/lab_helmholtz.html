@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: Hermann von Helmholtz | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">Shear instability</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">헤르만 폰 헬름홀츠 <span class="text-slate-400 font-semibold text-lg sm:text-xl">Hermann von Helmholtz</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1821–1894 · 켈빈–헬름홀츠 불안정</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">위아래 공기층이 서로 다른 속도로 미끄러지면 경계면의 작은 물결이 커지며 말려 올라갑니다. 하늘에서 파도처럼 보이는 켈빈–헬름홀츠 구름이 그 모습입니다.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">시어(속도 차)를 키우고 안정도를 낮추면 물결이 자라 말립니다.</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="du">층 사이 속도 차</label><span><span id="du_v" class="text-[#0284c7] tabular-nums">8</span> m/s</span></div>
+            <input type="range" id="du" min="0" max="20" step="0.5" value="8" data-dec="1" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="N">성층 안정도 (밀도 차)</label><span><span id="N_v" class="text-[#0284c7] tabular-nums">3</span> </span></div>
+            <input type="range" id="N" min="0" max="10" step="0.5" value="3" data-dec="1" />
+          </div>
+          <div class="flex flex-wrap gap-2"><button type="button" class="btn" id="reset">다시 시작</button></div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">리처드슨 수</dt><dd id="o_ri" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">상태</dt><dd id="o_st" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">물결 진폭</dt><dd id="o_amp" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>헬름홀츠(1868)와 켈빈(1871)은 속도가 다른 두 유체 층의 경계가 불안정해지는 조건을 풀었습니다. 시어가 만드는 운동 에너지가 무거운 공기를 들어 올리는 데 드는 에너지보다 크면 물결이 자랍니다.</p><p>대기에서는 경도 리처드슨 수 <span class="formula">Ri = N² / (∂U/∂z)²</span>가 <b>0.25보다 작을 때</b> 불안정해집니다. 이 과정은 항공기 청천 난류의 주요 원인입니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+let A=2, ph=0; $('reset').onclick=()=>{A=2;};
+loop(dt=>{
+  const S=V.du/100, N2=V.N*V.N*1e-4; const Ri=S>0?N2/(S*S):99; const grow= Ri<0.25? (0.25-Ri)*4*V.du/8 : -0.6;
+  A=Math.max(1,Math.min(70,A*Math.exp(grow*dt))); ph+=dt*V.du*0.05;
+  clear(); const yc=200;
+  ctx.fillStyle='#bfdbfe'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#1e3a8a';
+  const k=2*Math.PI/160; const roll=Math.min(1,A/60);
+  ctx.beginPath(); ctx.moveTo(0,H);
+  for(let s=0;s<=W+160;s+=2){ const th=k*s-ph; const x=s+roll*A*0.9*Math.sin(th)*-1; const y=yc-A*Math.cos(th)*0.8; ctx.lineTo(x,y); }
+  ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+  if(roll>0.5) for(let s=0;s<W+160;s+=160){ const cx=s+80-((ph/k)%160); ctx.strokeStyle='rgba(255,255,255,.7)'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(cx,yc-A*0.3,A*0.45*roll,Math.PI,Math.PI*2.6); ctx.stroke(); }
+  for(let i=0;i<5;i++){ arrow(40+i*130,70,40+i*130+V.du*3+5,70,'#1e40af',2); arrow(40+i*130,330,40+i*130-V.du*3-5,330,'#e0f2fe',2); }
+  text('위층: 가볍고 빠른 공기',10,30,'#1e3a8a',12,'left',1); text('아래층: 무겁고 느린 공기',10,385,'#e0f2fe',12,'left',1);
+  out('o_ri',Ri>50?'∞':Ri.toFixed(2)); out('o_st',Ri<0.25?'불안정 (물결 성장)':'안정 (물결 감쇠)'); out('o_amp',(A/10).toFixed(1)+' (상대값)');
+});
+</script>
+</body>
+</html>

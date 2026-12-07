@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: Francis Beaufort | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">Beaufort scale</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">프랜시스 보퍼트 <span class="text-slate-400 font-semibold text-lg sm:text-xl">Francis Beaufort</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1774–1857 · 보퍼트 풍력 계급</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">풍속계가 없던 시절, 보퍼트는 바다와 돛의 모습으로 바람 세기를 0부터 12까지 나눴습니다. 풍속을 올려 깃발, 나무, 물결이 어떻게 변하는지 보세요.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">풍속에 따라 계급과 지상·해상 모습 설명이 바뀝니다.</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="v">풍속</label><span><span id="v_v" class="text-[#0284c7] tabular-nums">5</span> m/s</span></div>
+            <input type="range" id="v" min="0" max="40" step="0.5" value="5" data-dec="1" />
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">보퍼트 계급</dt><dd id="o_b" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">이름</dt><dd id="o_n" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">시속</dt><dd id="o_kmh" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">육지 모습</dt><dd id="o_land" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">바다 모습</dt><dd id="o_sea" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>1805년 보퍼트가 군함 돛의 상태로 만든 계급은 1946년 풍속과 연결되었습니다. <span class="formula">v ≈ 0.836 · B<sup>3/2</sup></span> (m/s, 지상 10 m).</p><p>계급이 1 오를 때마다 풍속은 점점 크게 늘어나고, 바람이 미는 힘은 풍속의 제곱에 비례해 훨씬 빠르게 커집니다. 오늘날 기상특보와 해상 예보에도 이 계급이 쓰입니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+const B=[['고요','연기가 곧게 오름','거울 같은 바다'],['실바람','연기가 흩날림','잔물결'],['남실바람','나뭇잎이 흔들림','작은 물결'],['산들바람','작은 가지가 흔들림','물결 끝이 부서짐'],['건들바람','먼지, 종이가 날림','흰 물결이 보임'],['흔들바람','작은 나무가 흔들림','흰 물결이 많음'],['된바람','큰 가지가 흔들림, 우산 쓰기 힘듦','큰 물결, 물보라'],['센바람','나무 전체가 흔들림','물결이 쌓여 거품이 줄무늬로'],['큰바람','잔가지가 꺾임','높은 물결, 거품 띠'],['큰센바람','기와가 날아감','높은 파도, 시야 감소'],['노대바람','나무가 뽑힘','매우 높은 파도'],['왕바람','광범위한 피해','산 같은 파도'],['싹쓸바람','심각한 파괴','공기가 거품과 물보라로 가득']];
+let ph=0;
+loop((dt)=>{
+  const v=V.v; let b=Math.round(Math.pow(v/0.836,2/3)); b=Math.min(12,b); ph+=dt*(1+v*0.3);
+  clear(); const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,v>24?'#475569':'#7dd3fc'); g.addColorStop(1,'#e0f2fe'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#65a30d'; ctx.fillRect(0,300,300,100);
+  const bend=Math.min(1,v/30); ctx.strokeStyle='#78350f'; ctx.lineWidth=8; ctx.beginPath(); ctx.moveTo(120,300); ctx.quadraticCurveTo(120+bend*20,240,120+bend*45+Math.sin(ph*3)*bend*6,190); ctx.stroke();
+  circle(120+bend*55+Math.sin(ph*3)*bend*8,175,40,'#16a34a');
+  line(230,300,230,170,'#334155',3); const fl=Math.min(1,0.1+v/12); ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.moveTo(230,172); for(let i=0;i<=10;i++){ const x=230+i*6*fl+ (1-fl)*0, y=172+ i*6*(1-fl)+Math.sin(ph*5+i)*(v>1?3:0); ctx.lineTo(x,y);} for(let i=10;i>=0;i--){ const x=230+i*6*fl; const y=192+i*6*(1-fl)+Math.sin(ph*5+i)*(v>1?3:0); ctx.lineTo(x,y);} ctx.fill();
+  ctx.fillStyle='#0369a1'; ctx.fillRect(300,300,340,100); const amp=Math.min(30,0.06*v*v);
+  ctx.fillStyle='#0ea5e9'; ctx.beginPath(); ctx.moveTo(300,400); for(let x=300;x<=W;x+=4) ctx.lineTo(x,300-amp+amp*Math.sin((x-ph*40)/(20+v))); ctx.lineTo(W,400); ctx.fill();
+  if(b>=4) for(let x=310;x<W;x+=60-b*3) circle(x+((ph*40)%30),300-amp+amp*Math.sin((x-ph*40)/(20+v))-2,3+b*0.3,'rgba(255,255,255,.8)');
+  for(let i=0;i<Math.min(40,v*1.5);i++){ const x=((i*73+ph*v*30)%W), y=40+(i*41)%220; line(x,y,x-10-v,y,'rgba(255,255,255,.6)',1); }
+  ctx.fillStyle='rgba(255,255,255,.85)'; ctx.fillRect(420,30,190,70); text('보퍼트 '+b,515,62,'#0f2942',22,'center',1); text(B[b][0],515,86,'#0369a1',14,'center',1);
+  out('o_b',b+' 등급'); out('o_n',B[b][0]); out('o_kmh',(v*3.6).toFixed(0)+' km/h'); out('o_land',B[b][1]); out('o_sea',B[b][2]);
+});
+</script>
+</body>
+</html>

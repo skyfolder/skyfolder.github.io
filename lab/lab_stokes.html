@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: George Gabriel Stokes | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">Terminal velocity</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">조지 가브리얼 스토크스 <span class="text-slate-400 font-semibold text-lg sm:text-xl">George Gabriel Stokes</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1819–1903 · 스토크스 낙하 법칙</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">구름 속 물방울은 왜 떨어지지 않고 떠 있을까요? 스토크스는 작은 구가 점성 유체 속에서 받는 저항을 계산했습니다. 작은 구름방울은 아주 천천히 떨어져 공기의 작은 상승 기류에도 떠 있습니다.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">세 가지 크기의 물방울이 같은 높이에서 동시에 출발합니다.</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="r">내가 고른 물방울 반지름</label><span><span id="r_v" class="text-[#0284c7] tabular-nums">10</span> μm</span></div>
+            <input type="range" id="r" min="1" max="100" step="1" value="10" data-dec="0" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="w">상승 기류</label><span><span id="w_v" class="text-[#0284c7] tabular-nums">0</span> cm/s</span></div>
+            <input type="range" id="w" min="0" max="50" step="1" value="0" data-dec="0" />
+          </div>
+          <div class="flex flex-wrap gap-2"><button type="button" class="btn" id="drop">다시 떨어뜨리기</button></div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">종단 속도</dt><dd id="o_v" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">1 km 낙하 시간</dt><dd id="o_t1" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">상승 기류 고려 순속도</dt><dd id="o_net" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>중력과 점성 저항(<span class="formula">F = 6πμrv</span>)이 같아지면 종단 속도 <span class="formula">v = 2(ρ<sub>w</sub> − ρ<sub>a</sub>) g r² / (9μ)</span>로 일정하게 떨어집니다. 속도가 반지름의 제곱에 비례해, 10 μm 구름방울은 약 1 cm/s, 100 μm 이슬비 방울은 약 1 m/s로 떨어집니다(큰 방울은 스토크스 식이 과대 추정).</p><p>구름 속 상승 기류는 보통 수십 cm/s여서 작은 구름방울은 떠 있고, 충돌·병합으로 충분히 커져야 비가 됩니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+const mu=1.8e-5, vt=r=>2*(1000-1.2)*9.81*Math.pow(r*1e-6,2)/(9*mu);
+let drops=[]; function reset(){ drops=[{r:10,y:0,c:'#93c5fd'},{r:50,y:0,c:'#3b82f6'},{r:V.r,y:0,c:'#dc2626',me:1}]; } reset(); $('drop').onclick=reset; window.onChange=()=>{ drops[2].r=V.r; };
+let T=0; loop(dt=>{
+  const ts=60; T+=dt; clear('#f0f9ff'); const top=40,bot=360;
+  for(let k=0;k<=10;k++){ const y=top+k*(bot-top)/10; line(40,y,50,y,'#94a3b8',1); text(k*10+' m',36,y+4,'#94a3b8',10,'right'); }
+  text('시간 배속 ×60',W-10,24,'#64748b',11,'right');
+  drops.forEach((d,i)=>{ const v=Math.min(vt(d.r),9)-V.w/100; d.y=Math.max(0,d.y+v*dt*ts); const x=150+i*170; const Y=top+Math.min(d.y,100)/100*(bot-top);
+    circle(x,Y,3+Math.sqrt(d.r)*1.2,d.c); text(d.r+' μm'+(d.me?' (선택)':''),x,bot+22,'#0f2942',12,'center',1); text((Math.min(vt(d.r),9)*100).toFixed(1)+' cm/s',x,bot+36,'#64748b',10,'center'); });
+  const v=vt(V.r); out('o_v',v<1?(v*100).toFixed(2)+' cm/s':v.toFixed(2)+' m/s'); const t=1000/v; out('o_t1',t>3600?(t/3600).toFixed(1)+' 시간':(t/60).toFixed(1)+' 분'); const n=v-V.w/100; out('o_net',(n>0?'하강 ':'상승 ')+Math.abs(n*100).toFixed(1)+' cm/s');
+});
+</script>
+</body>
+</html>

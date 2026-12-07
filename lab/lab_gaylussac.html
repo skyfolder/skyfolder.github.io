@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: Joseph Louis Gay-Lussac | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">7,016 m · 1804</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">조제프 루이 게이뤼삭 <span class="text-slate-400 font-semibold text-lg sm:text-xl">Joseph Louis Gay-Lussac</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1778–1850 · 기구 관측</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">1804년 게이뤼삭은 혼자 수소 기구를 타고 약 7 km까지 올라가 기온·습도를 재고 공기 표본을 받아 왔습니다. 높은 곳에서도 공기의 성분 비율이 거의 같다는 것을 보였습니다.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">기구 고도를 올리며 기온, 기압, 산소 비율을 읽어 보세요.</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="z">기구 고도</label><span><span id="z_v" class="text-[#0284c7] tabular-nums">0</span> m</span></div>
+            <input type="range" id="z" min="0" max="7016" step="10" value="0" data-dec="0" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="T0">지상 기온</label><span><span id="T0_v" class="text-[#0284c7] tabular-nums">28</span> °C</span></div>
+            <input type="range" id="T0" min="0" max="35" step="1" value="28" data-dec="0" />
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">기온</dt><dd id="o_T" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">기압</dt><dd id="o_p" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">산소 비율</dt><dd id="o_o2" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">산소 분압</dt><dd id="o_o2p" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">기구 부피 (지상 대비)</dt><dd id="o_vol" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>대류권에서 기온은 고도 1 km마다 평균 약 6.5 °C씩 떨어집니다. 기압은 지수적으로 줄어 7 km에서는 지상의 약 40%입니다.</p><p>게이뤼삭이 가져온 공기는 산소 비율이 지상과 같았습니다(약 21%). 산소 <b>비율</b>은 같아도 <b>분압</b>이 낮아 숨이 가빠집니다. 기구는 바깥 기압이 낮아지며 부풀어 오르는데, 이는 그의 기체 법칙(<span class="formula">P/T</span>, <span class="formula">V/T</span>)으로 설명됩니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+loop((dt,t)=>{
+  const z=V.z, T=V.T0-6.5*z/1000, Tk=T+273.15, T0k=V.T0+273.15; const P=1013.25*Math.pow(Tk/T0k,9.81/(287*0.0065));
+  clear(); const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1e40af'); g.addColorStop(1,'#bae6fd'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  const Y=zz=>370-zz/7500*340; ctx.fillStyle='#4d7c0f'; ctx.fillRect(0,370,W,30);
+  for(let k=0;k<=7;k++){ line(40,Y(k*1000),48,Y(k*1000),'#e0f2fe',1); text(k+' km',36,Y(k*1000)+4,'#e0f2fe',10,'right'); }
+  const vol=(1013.25/P)*(Tk/T0k); const r=22*Math.cbrt(vol); const bx=200+Math.sin(t*0.6)*6, by=Y(z)-r-26;
+  ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.arc(bx,by,r,0,6.28); ctx.fill(); line(bx-r*0.7,by+r*0.6,bx-8,Y(z)-8,'#78350f',1); line(bx+r*0.7,by+r*0.6,bx+8,Y(z)-8,'#78350f',1); ctx.fillStyle='#78350f'; ctx.fillRect(bx-9,Y(z)-10,18,10);
+  const px=420; line(px,Y(0),px,Y(7016),'rgba(255,255,255,.4)',1);
+  ctx.strokeStyle='#fca5a5'; ctx.lineWidth=2; ctx.beginPath(); for(let zz=0;zz<=7016;zz+=100){ const tt=V.T0-6.5*zz/1000; const x=px+tt*4; zz?ctx.lineTo(x,Y(zz)):ctx.moveTo(x,Y(zz)); } ctx.stroke(); text('기온',px+V.T0*4,Y(0)-6,'#fecaca',11,'center',1);
+  line(px,Y(0),px,Y(0),'#fff',1); line(px-60,Y(0),px+180,Y(0),'#fff',0.5); text('0 °C',px,Y(0)+14,'#fff',10,'center');
+  circle(px+T*4,Y(z),5,'#fff'); line(0,Y(z),W,Y(z),'rgba(255,255,255,.3)',1);
+  out('o_T',T.toFixed(1)+' °C'); out('o_p',P.toFixed(0)+' hPa'); out('o_o2','20.9 %'); out('o_o2p',(P*0.209).toFixed(0)+' hPa'); out('o_vol','× '+vol.toFixed(2));
+});
+</script>
+</body>
+</html>

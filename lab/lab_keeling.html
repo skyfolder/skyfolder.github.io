@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: Charles David Keeling | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">Mauna Loa 1958–</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">찰스 데이비드 킬링 <span class="text-slate-400 font-semibold text-lg sm:text-xl">Charles David Keeling</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1928–2005 · 킬링 곡선</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">킬링은 1958년부터 하와이 마우나로아 관측소에서 CO₂를 정밀하게 쟀습니다. 곡선은 매년 꾸준히 오르면서, 봄·여름에는 북반구 식물이 광합성으로 CO₂를 흡수해 내려가고 가을·겨울에는 다시 오르는 톱니 모양을 보입니다.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">실제 관측값을 따라 만든 근사 곡선입니다. 계절 변동만 따로 볼 수도 있습니다.</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="y0">시작 연도</label><span><span id="y0_v" class="text-[#0284c7] tabular-nums">1958</span> </span></div>
+            <input type="range" id="y0" min="1958" max="2015" step="1" value="1958" data-dec="0" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="y1">끝 연도</label><span><span id="y1_v" class="text-[#0284c7] tabular-nums">2025</span> </span></div>
+            <input type="range" id="y1" min="1965" max="2025" step="1" value="2025" data-dec="0" />
+          </div>
+          <div>
+            <label for="mode" class="block text-xs font-semibold text-slate-600 mb-1">표시</label>
+            <select id="mode"><option value="full">관측 곡선 (추세 + 계절)</option><option value="trend">장기 추세만</option><option value="season">계절 변동만 (1년)</option></select>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">시작 연도 농도</dt><dd id="o_c0" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">끝 연도 농도</dt><dd id="o_c1" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">최근 증가율</dt><dd id="o_rate" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">계절 진폭</dt><dd id="o_amp" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>근사식 <span class="formula">C(t) ≈ 315 + 0.78(t − 1958) + 0.0124(t − 1958)² + 3 sin(2π(t − 0.125))</span> ppm으로 그렸습니다(마우나로아 관측의 추세와 계절 변동을 흉내 낸 교육용 곡선). 증가율은 1960년대 연 약 0.8 ppm에서 최근 연 약 2.4 ppm으로 빨라졌습니다.</p><p>5월에 가장 높고 9~10월에 가장 낮은 계절 진동은 “지구가 숨 쉬는” 모습으로 불립니다. 킬링 곡선은 인간 활동으로 CO₂가 늘고 있다는 가장 직접적인 증거입니다. 정확한 값은 NOAA·Scripps 공식 자료를 참고하세요.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+const C=t=>315+0.78*(t-1958)+0.0124*Math.pow(t-1958,2)+3*Math.sin(2*Math.PI*(t-0.125-Math.floor(t)) );
+const Ct=t=>315+0.78*(t-1958)+0.0124*Math.pow(t-1958,2);
+loop(()=>{
+  let y0=V.y0, y1=Math.max(V.y1,y0+3); const md=V.mode;
+  clear('#f8fafc'); const gx=60,gy=340,gw=540,gh=290;
+  if(md=='season'){ axes(gx,gy,gx+gw,gy-gh,'월','CO₂ 편차 (ppm)'); const X=m=>gx+m/12*gw, Y=v=>gy-gh/2-v/4*gh/2;
+    line(gx,gy-gh/2,gx+gw,gy-gh/2,'#cbd5e1',1); ctx.strokeStyle='#16a34a'; ctx.lineWidth=3; ctx.beginPath(); for(let m=0;m<=12;m+=0.1){ const v=3*Math.sin(2*Math.PI*(m/12-0.125)); m?ctx.lineTo(X(m),Y(v)):ctx.moveTo(X(m),Y(v)); } ctx.stroke();
+    ['1','3','5','7','9','11'].forEach(m=>text(m+'월',X(+m-0.5),gy+14,'#64748b',10,'center')); text('5월 최고 · 광합성 시작 전',X(4.5),Y(3)-10,'#166534',11,'center',1); text('9–10월 최저',X(9.5),Y(-3)+18,'#166534',11,'center',1);
+  } else {
+    axes(gx,gy,gx+gw,gy-gh,'연도','CO₂ (ppm)'); const cmin=Ct(y0)-5, cmax=Ct(y1)+5; const X=t=>gx+(t-y0)/(y1-y0)*gw, Y=c=>gy-(c-cmin)/(cmax-cmin)*gh;
+    for(let c=Math.ceil(cmin/20)*20;c<=cmax;c+=20){ line(gx,Y(c),gx+gw,Y(c),'#eef2f7',1); text(c,gx-6,Y(c)+4,'#94a3b8',10,'right'); }
+    const step=Math.max(1,Math.round((y1-y0)/8)); for(let t=y0;t<=y1;t+=step) text(t,X(t),gy+14,'#94a3b8',10,'center');
+    ctx.strokeStyle=md=='trend'?'#0284c7':'#dc2626'; ctx.lineWidth=md=='trend'?2.5:1.3; ctx.beginPath(); for(let t=y0;t<=y1;t+=1/24){ const c=md=='trend'?Ct(t):C(t); t==y0?ctx.moveTo(X(t),Y(c)):ctx.lineTo(X(t),Y(c)); } ctx.stroke();
+    if(y1>=2015) { line(gx,Y(400),gx+gw,Y(400),'rgba(220,38,38,.3)',1); text('400 ppm',gx+gw,Y(400)-4,'#dc2626',10,'right'); }
+  }
+  out('o_c0',Ct(V.y0).toFixed(1)+' ppm'); out('o_c1',Ct(y1).toFixed(1)+' ppm'); out('o_rate',(0.78+0.0248*(y1-1958)).toFixed(2)+' ppm/년'); out('o_amp','약 6 ppm (최고–최저)');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: Edmond Halley | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">Trade winds 1686</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">에드먼드 핼리 <span class="text-slate-400 font-semibold text-lg sm:text-xl">Edmond Halley</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1656–1742 · 무역풍</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">핼리는 항해 기록을 모아 무역풍 지도를 그리고, 적도의 강한 햇볕이 공기를 데워 올리면 양쪽에서 공기가 몰려든다고 설명했습니다. 계절에 따라 태양이 비추는 위도가 바뀌면 바람이 모이는 곳도 따라 움직입니다.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">바람이 모이는 띠(열대 수렴대)가 계절에 따라 남북으로 움직입니다.</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="mon">달</label><span><span id="mon_v" class="text-[#0284c7] tabular-nums">1</span> 월</span></div>
+            <input type="range" id="mon" min="1" max="12" step="1" value="1" data-dec="0" />
+          </div>
+          <div>
+            <label for="rot" class="block text-xs font-semibold text-slate-600 mb-1">지구 자전 효과</label>
+            <select id="rot"><option value="1">포함 (실제)</option><option value="0">제외 (핼리의 설명)</option></select>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">수렴대 위도</dt><dd id="o_itcz" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">북반구 무역풍</dt><dd id="o_ne" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">남반구 무역풍</dt><dd id="o_se" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>핼리(1686)는 태양 가열로 생긴 상승 기류를 메우러 공기가 적도 쪽으로 흐른다고 보았습니다. 다만 바람이 왜 <b>동쪽에서</b> 부는지는 제대로 설명하지 못했고, 1735년 해들리가 지구 자전을 더해 북동·남동 무역풍을 설명했습니다.</p><p>‘자전 효과 제외’를 고르면 핼리의 생각대로 바람이 곧장 적도로 향하고, ‘포함’을 고르면 실제처럼 서쪽으로 휘어집니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+const ps=[]; for(let i=0;i<220;i++) ps.push({x:Math.random()*640,y:40+Math.random()*320});
+loop(dt=>{
+  const lat0=8*Math.cos((V.mon-7.5)/12*2*Math.PI)*-1; // north in Jul ~ +8, Jan ~ -8 (shifted)
+  const itcz = -8*Math.cos((V.mon-1)/12*2*Math.PI)+3; // Jan ~ -5, Jul ~ +11
+  const y=lat=>200-lat*4.5; const rot=V.rot=='1';
+  clear('#e0f2fe'); ctx.fillStyle='#bae6fd'; ctx.fillRect(0,y(30),W,y(-30)-y(30));
+  const sunLat=23.44*Math.sin((V.mon-3.7)/12*2*Math.PI); ctx.fillStyle='rgba(250,204,21,.25)'; ctx.fillRect(0,y(sunLat)-14,W,28);
+  line(0,y(0),W,y(0),'#64748b',1); text('적도',6,y(0)-4,'#475569',11); text('30°N',6,y(30)-4,'#475569',11); text('30°S',6,y(-30)+12,'#475569',11);
+  line(0,y(itcz),W,y(itcz),'#dc2626',2); text('열대 수렴대',W-6,y(itcz)-6,'#dc2626',12,'right',1);
+  text('☀ 태양 고도 최대 위도',W-6,y(sunLat)+20,'#a16207',11,'right');
+  for(const p of ps){ const lat=(200-p.y)/4.5; const d=lat-itcz; const s=10+Math.min(Math.abs(d),20)/20*30;
+    const vy=Math.sign(d)*s; const u= rot? -(10+Math.min(Math.abs(d),25)/25*45) : 0; p.x+=u*dt; p.y+=vy*dt;
+    if(p.x<0)p.x+=W; if(Math.abs((200-p.y)/4.5-itcz)<0.8||p.y<y(32)||p.y>y(-32)){ p.x=Math.random()*W; p.y=Math.random()<.5?y(30)+Math.random()*25:y(-30)-Math.random()*25; }
+    line(p.x,p.y,p.x-u*0.15,p.y-vy*0.15,'rgba(2,132,199,.75)',1.5); circle(p.x,p.y,1.6,'#0369a1'); }
+  out('o_itcz',(itcz>=0?itcz.toFixed(1)+'°N':(-itcz).toFixed(1)+'°S')); out('o_ne',rot?'북동풍':'북풍'); out('o_se',rot?'남동풍':'남풍');
+});
+</script>
+</body>
+</html>

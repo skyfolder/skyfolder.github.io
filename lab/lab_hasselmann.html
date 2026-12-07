@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: Klaus Hasselmann | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">2021 노벨 물리학상</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">클라우스 하셀만 <span class="text-slate-400 font-semibold text-lg sm:text-xl">Klaus Hasselmann</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1931– · 확률 기후 모델</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">매일매일의 날씨는 무작위처럼 요동치지만, 바다처럼 열을 오래 저장하는 부분은 그 요동을 쌓아 느리고 큰 기후 변동을 만듭니다. 하셀만은 1976년 이를 간단한 확률 모델로 설명했습니다.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">위: 무작위 날씨 강제력 · 아래: 바다가 쌓아 만든 기후 변동(빨강)과 온난화 신호(점선).</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="tau">바다 기억 시간</label><span><span id="tau_v" class="text-[#0284c7] tabular-nums">10</span> 년</span></div>
+            <input type="range" id="tau" min="1" max="50" step="1" value="10" data-dec="0" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="sig">날씨 요동 세기</label><span><span id="sig_v" class="text-[#0284c7] tabular-nums">1</span> </span></div>
+            <input type="range" id="sig" min="0.1" max="2" step="0.1" value="1" data-dec="1" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="trend">외부 강제 (온난화)</label><span><span id="trend_v" class="text-[#0284c7] tabular-nums">0</span> °C/100년</span></div>
+            <input type="range" id="trend" min="0" max="3" step="0.1" value="0" data-dec="1" />
+          </div>
+          <div class="flex flex-wrap gap-2"><button type="button" class="btn" id="reset">다시 시작</button></div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">기후 변동 표준편차</dt><dd id="o_sd" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">붉은 잡음 정도</dt><dd id="o_red" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">신호 / 잡음</dt><dd id="o_det" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>하셀만 모델: <span class="formula">dT/dt = −T/τ + F(t) + 외부 강제</span>. F(t)는 평균 0인 무작위 날씨(백색 잡음)이고, 바다가 열을 저장하는 시간 τ가 길수록 기후 변동은 더 크고 느려집니다(붉은 잡음).</p><p>그는 이 모델로 자연 변동과 인간이 만든 온난화 신호를 구별하는 “지문(fingerprint)” 방법을 만들었고, 2021년 마나베와 함께 노벨 물리학상을 받았습니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+let F=[], T=[], Ttr=[], x=0, yr=0; function reset(){ F=[]; T=[]; Ttr=[]; x=0; yr=0; } $('reset').onclick=reset;
+function rn(){ let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+let acc=0;
+loop(dt=>{
+  acc+=dt; while(acc>0.02){ acc-=0.02; const f=V.sig*rn(); const tr=V.trend/100*yr; x+=(-x/V.tau)+f*0.3; F.push(f); T.push(x*0.3+tr); Ttr.push(tr); yr+=1; if(F.length>300){F.shift();T.shift();Ttr.shift();} }
+  clear('#f8fafc'); const gx=40,gw=580;
+  line(gx,100,gx+gw,100,'#e2e8f0',1); ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1; ctx.beginPath(); F.forEach((v,i)=>{ const X=gx+i/300*gw, Y=100-v*25; i?ctx.lineTo(X,Y):ctx.moveTo(X,Y); }); ctx.stroke(); text('날씨 강제력 F(t) (해마다 무작위)',gx,24,'#64748b',11,'left',1);
+  line(gx,280,gx+gw,280,'#e2e8f0',1); ctx.strokeStyle='#dc2626'; ctx.lineWidth=2; ctx.beginPath(); T.forEach((v,i)=>{ const X=gx+i/300*gw, Y=280-v*90; i?ctx.lineTo(X,Math.max(150,Math.min(390,Y))):ctx.moveTo(X,Math.max(150,Math.min(390,Y))); }); ctx.stroke();
+  ctx.setLineDash([5,4]); ctx.strokeStyle='#0f2942'; ctx.beginPath(); Ttr.forEach((v,i)=>{ const X=gx+i/300*gw, Y=280-v*90; i?ctx.lineTo(X,Math.max(150,Y)):ctx.moveTo(X,Math.max(150,Y)); }); ctx.stroke(); ctx.setLineDash([]);
+  text('기후 (바다 수온) 편차 T(t)',gx,160,'#dc2626',11,'left',1); text('최근 300년',gx+gw,396,'#94a3b8',10,'right');
+  if(T.length>20){ const m=T.reduce((a,b)=>a+b,0)/T.length; const sd=Math.sqrt(T.reduce((a,b)=>a+(b-m)*(b-m),0)/T.length); out('o_sd',sd.toFixed(2)+' °C'); const s=Ttr[Ttr.length-1]; out('o_det',sd>0?(s/sd).toFixed(2):'–'); }
+  out('o_red',V.tau<3?'약함 (백색에 가까움)':(V.tau<15?'중간':'강함 (느린 큰 변동)'));
+});
+</script>
+</body>
+</html>

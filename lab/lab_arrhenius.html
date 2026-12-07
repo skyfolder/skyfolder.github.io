@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab: Svante Arrhenius | 역사 속 기상학자들</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%); color: #475569; word-break: keep-all; }
+    input[type=range] { width: 100%; accent-color: #0284c7; }
+    canvas { width: 100%; height: auto; display: block; touch-action: none; }
+    .formula { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.05rem; color: #0f2942; }
+    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .9rem; border-radius:.75rem; font-size:.8rem; font-weight:600;
+      background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; transition: all .15s; cursor:pointer; }
+    .btn:hover { background:#bae6fd; }
+    .btn.on { background:#0284c7; color:#fff; border-color:#0284c7; }
+    select { width:100%; padding:.4rem .6rem; border-radius:.6rem; border:1px solid #bae6fd; background:#fff; font-size:.85rem; color:#0f2942; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="../meteorologists.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0f2942] hover:text-[#0284c7]">
+        <span class="text-sky-600">←</span> 역사 속 기상학자들
+      </a>
+      <a href="lab_masters.html" class="text-xs font-semibold text-[#0f766e] hover:underline">랩 마스터 →</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <header class="mb-6">
+      <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide bg-[#ccfbf1] text-[#0f766e]">1896 첫 온난화 계산</span>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight">스반테 아레니우스 <span class="text-slate-400 font-semibold text-lg sm:text-xl">Svante Arrhenius</span></h1>
+      <p class="mt-1 text-xs font-semibold text-sky-700">1859–1927 · CO₂와 기후 민감도</p>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">1896년 아레니우스는 손으로 수만 번 계산해 대기 중 CO₂가 두 배가 되면 지구 기온이 약 5~6 °C 오른다고 추정했습니다. 오늘날 최선 추정치(약 3 °C)와 비교해 보세요.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-sky-100 shadow-sm p-3 sm:p-4">
+        <canvas id="cv" width="640" height="400" class="rounded-xl bg-slate-50"></canvas>
+        <p class="mt-2 text-[11px] text-slate-400">CO₂ 농도를 바꾸면 두 추정에 따른 지구 평균 기온 변화가 함께 그려집니다.</p>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-[#0f2942]">실험 조절</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="c">대기 중 CO₂</label><span><span id="c_v" class="text-[#0284c7] tabular-nums">420</span> ppm</span></div>
+            <input type="range" id="c" min="140" max="1120" step="10" value="420" data-dec="0" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><label for="s">기후 민감도 (2배당)</label><span><span id="s_v" class="text-[#0284c7] tabular-nums">3</span> °C</span></div>
+            <input type="range" id="s" min="1.5" max="6" step="0.1" value="3" data-dec="1" />
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-lime-50 rounded-2xl border border-sky-100 p-4">
+          <h2 class="text-sm font-bold text-[#0f2942] mb-2">결과</h2>
+          <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+            <dt class="text-slate-500 text-xs self-center">산업화 이전 대비 배수</dt><dd id="o_x" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">내가 고른 민감도</dt><dd id="o_dt" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">아레니우스(1896) 추정</dt><dd id="o_arr" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+            <dt class="text-slate-500 text-xs self-center">IPCC 범위 (2.5–4 °C)</dt><dd id="o_ipcc" class="font-bold text-[#0f2942] tabular-nums text-right">–</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5 bg-white rounded-2xl border border-sky-100 shadow-sm p-5">
+      <h2 class="text-sm font-bold text-[#0f2942] mb-2">원리</h2>
+      <div class="text-sm leading-relaxed text-slate-600 space-y-2"><p>CO₂ 증가에 따른 복사 강제력은 농도의 로그에 비례합니다: <span class="formula">ΔT = S · log₂(C / C₀)</span>, 여기서 C₀ = 280 ppm(산업화 이전), S는 CO₂가 두 배일 때의 평형 온난화(기후 민감도)입니다.</p><p>아레니우스는 CO₂가 절반이 되면 빙하기가 올 수 있다는 질문에서 출발했습니다. 그의 민감도(약 5.5 °C)는 높았지만, 로그 관계와 수증기 되먹임이라는 핵심은 지금도 그대로입니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-[11px] text-slate-400">Skyfolder · Meteorology, Climate, AI Foundation · 교육용 단순화 모형</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 640, H = 400;
+(function(){ const d = Math.min(window.devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; ctx.scale(d, d); })();
+const V = {};
+function fmt(x, dec) { return Number(x).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+function out(id, txt) { const e = $(id); if (e) e.textContent = txt; }
+document.querySelectorAll('input[type=range]').forEach(r => {
+  const dec = +(r.dataset.dec || 0);
+  const f = () => { V[r.id] = parseFloat(r.value); const o = $(r.id + '_v'); if (o) o.textContent = fmt(r.value, dec); };
+  r.addEventListener('input', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+document.querySelectorAll('select').forEach(s => {
+  const f = () => { V[s.id] = s.value; };
+  s.addEventListener('change', () => { f(); if (window.onChange) onChange(); });
+  f();
+});
+function line(x1,y1,x2,y2,c,w){ ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function text(t,x,y,c,s,a,b){ ctx.fillStyle=c||'#0f2942'; ctx.font=(b?'700 ':'500 ')+(s||12)+'px Pretendard, sans-serif'; ctx.textAlign=a||'left'; ctx.fillText(t,x,y); }
+function circle(x,y,r,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+function arrow(x1,y1,x2,y2,c,w){ line(x1,y1,x2,y2,c,w); const a=Math.atan2(y2-y1,x2-x1), h=6+(w||1)*1.5; ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)); ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill(); }
+function clear(c){ ctx.fillStyle=c||'#f8fafc'; ctx.fillRect(0,0,W,H); }
+function axes(x0,y0,x1,y1,xl,yl){ line(x0,y0,x1,y0,'#94a3b8',1); line(x0,y0,x0,y1,'#94a3b8',1); text(xl,x1,y0+16,'#64748b',11,'right'); ctx.save(); ctx.translate(x0-10,y1); ctx.rotate(-Math.PI/2); text(yl,0,0,'#64748b',11,'right'); ctx.restore(); }
+function loop(fn){ let last=performance.now(); function f(t){ const dt=Math.min((t-last)/1000,0.05); last=t; fn(dt,t/1000); requestAnimationFrame(f); } requestAnimationFrame(f); }
+</script>
+<script>
+loop(()=>{
+  const f=c=>Math.log2(c/280); const dT=V.s*f(V.c);
+  clear('#f8fafc'); const gx=60,gy=330,gw=540,gh=280; axes(gx,gy,gx+gw,gy-gh,'CO₂ (ppm)','ΔT (°C)');
+  const X=c=>gx+(c-140)/980*gw, Y=t=>gy-(t+6)/18*gh;
+  for(let t=-6;t<=12;t+=3){ line(gx,Y(t),gx+gw,Y(t),'#eef2f7',1); text(t,gx-6,Y(t)+4,'#94a3b8',10,'right'); }
+  for(const c of [140,280,420,560,840,1120]){ text(c,X(c),gy+14,'#94a3b8',10,'center'); }
+  line(X(280),gy,X(280),gy-gh,'#cbd5e1',1); text('산업화 이전',X(280)+4,gy-gh+12,'#64748b',10);
+  line(X(560),gy,X(560),gy-gh,'#cbd5e1',1); text('2배',X(560)+4,gy-gh+12,'#64748b',10);
+  ctx.fillStyle='rgba(2,132,199,.12)'; ctx.beginPath(); for(let c=140;c<=1120;c+=10) ctx.lineTo(X(c),Y(4*f(c))); for(let c=1120;c>=140;c-=10) ctx.lineTo(X(c),Y(2.5*f(c))); ctx.fill();
+  const curve=(S,col,w,dash)=>{ ctx.setLineDash(dash||[]); ctx.strokeStyle=col; ctx.lineWidth=w; ctx.beginPath(); for(let c=140;c<=1120;c+=10){ c==140?ctx.moveTo(X(c),Y(S*f(c))):ctx.lineTo(X(c),Y(S*f(c))); } ctx.stroke(); ctx.setLineDash([]); };
+  curve(5.5,'#a16207',2,[6,4]); curve(V.s,'#dc2626',2.5);
+  text('아레니우스 1896 (≈5.5 °C)',X(1100),Y(5.5*f(1100))-8,'#a16207',11,'right',1); text('IPCC 가능성 높은 범위',X(1100),Y(2.5*f(1100))+16,'#0369a1',10,'right');
+  circle(X(V.c),Y(dT),6,'#dc2626');
+  out('o_x','× '+(V.c/280).toFixed(2)); out('o_dt',(dT>=0?'+':'')+dT.toFixed(2)+' °C'); out('o_arr',(5.5*f(V.c)>=0?'+':'')+(5.5*f(V.c)).toFixed(2)+' °C'); out('o_ipcc',(2.5*f(V.c)).toFixed(1)+' ~ '+(4*f(V.c)).toFixed(1)+' °C');
+});
+</script>
+</body>
+</html>
