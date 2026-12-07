@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>역사 속 기상학자들 | Research Portfolio</title>
+
+  <!-- Pretendard & Inter Webfonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2942',
+          },
+          boxShadow: {
+            'sky-soft': '0 8px 24px rgba(14, 116, 144, 0.06)',
+            'sky-hover': '0 14px 32px rgba(2, 132, 199, 0.11)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Bright, airy sky-blue to pastel-lime ambient background */
+    body {
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%);
+      color: #475569;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* Subtle atmospheric dot pattern overlay */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Hero pastel sky-blue to light-green gradient */
+    .hero-pastel {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 55%, #ecfccb 100%);
+    }
+
+    /* Smooth card entrance animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Project card styling & hover elevation */
+    .pub-card {
+      border: 1px solid #e0f2fe;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.055);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .pub-card:hover {
+      border-color: #7dd3fc;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.10), 0 4px 12px rgba(132, 204, 22, 0.08);
+    }
+
+    /* Gallery figure hover */
+    .gallery-item img {
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.025);
+    }
+
+    /* Subtle pulse for NEW badge */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .badge-new-pulse {
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    /* Horizontal scroll for year tabs on small screens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
+
+  <!-- Soft Translucent Organic Pastel Blurs & Atmospheric Dots -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-dot-pattern" aria-hidden="true">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#bae6fd]/45 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#d9f99d]/40 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#bae6fd]/30 blur-3xl"></div>
+  </div>
+
+  <!-- Sticky Frosted Glass Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Researcher Brand / Title -->
+      <a href="index.html" class="inline-flex items-center gap-2.5 group min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#38bdf8] to-[#a3e635] flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 01-.42-8.98 6 6 0 0111.64-1.46A4.75 4.75 0 0117.75 19H6.5z" /></svg>
+        </span>
+        <div class="truncate">
+          <p class="text-sm font-extrabold text-[#0f2942] leading-tight truncate group-hover:text-[#0284c7] transition-colors">
+            Skyfolder
+          </p>
+          <p class="text-[11px] font-medium text-slate-500 hidden sm:block leading-tight">
+            Atmospheric AI Foundation
+          </p>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">
+          <span aria-hidden="true" class="text-sky-600">←</span>
+          <span class="hidden sm:inline">메인으로 돌아가기</span>
+          <span class="sm:hidden">Home</span>
+        </a>
+        <a href="publications.html" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#e0f2fe]/70 border border-sky-200/90 text-xs sm:text-sm font-semibold text-[#0369a1] shadow-sm hover:bg-[#e0f2fe] hover:border-sky-300 transition-all">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-sky-600"></span>
+          <span>논문·발표</span>
+        </a>
+        <a href="grants.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ecfccb]/70 border border-lime-200/90 text-xs sm:text-sm font-semibold text-[#3f6212] shadow-sm hover:bg-[#ecfccb] hover:border-lime-300 transition-all">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-lime-500"></span>
+          <span class="hidden sm:inline">연구과제 (Grants)</span>
+          <span class="sm:hidden">Grants</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9 pb-14">
+
+    <!-- Airy Pastel Hero Section -->
+    <header class="relative overflow-hidden hero-pastel rounded-3xl border border-white/90 shadow-sky-soft px-6 py-4 sm:px-10 sm:py-6 mb-8">
+      <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
+        <path d="M-50,235 C180,155 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
+        <path d="M-50,185 C200,105 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
+        <path d="M-50,130 C230,65 440,185 700,85 C880,20 990,95 1080,55" fill="none" stroke="#ffffff" stroke-width="1" />
+      </svg>
+
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-sky-200/70 text-[#0284c7] text-xs font-bold tracking-wider mb-2.5">
+          <svg class="w-3.5 h-3.5 text-[#65a30d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          History of Atmospheric Science
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f2942]">
+          역사 속 기상학자들
+        </h1>
+        <p class="mt-2 text-base sm:text-lg text-[#334e68] leading-relaxed">
+          기압계에서 기후 모델까지, 대기를 이해해 온 사람들의 이야기와 인터랙티브 랩
+        </p>
+      </div>
+    </header>
+    <section aria-label="역사 속 기상학자 요약" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-9">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">인물</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight tabular-nums">
+            <span>48</span><span class="text-base font-semibold text-slate-400 ml-0.5">명</span>
+          </p>
+          <p class="mt-1 text-[11px] font-medium text-slate-500">고대부터 현대까지</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-[#0284c7] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">시대 구분</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0369a1] tracking-tight tabular-nums">
+            <span>4</span><span class="text-base font-semibold text-sky-400 ml-0.5">개</span>
+          </p>
+          <p class="mt-1 text-[11px] font-medium text-slate-500">BC 4세기 – 21세기</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-[#e0f2fe] text-[#0369a1] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">인터랙티브 랩</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f766e] tracking-tight tabular-nums">
+            <span>15</span><span class="text-base font-semibold text-teal-500 ml-0.5">개</span>
+          </p>
+          <p class="mt-1 text-[11px] font-medium text-slate-500">직접 실험하는 시뮬레이션</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">위키백과 링크</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#3f6212] tracking-tight tabular-nums">
+            <span>48</span><span class="text-base font-semibold text-[#65a30d] ml-0.5">건</span>
+          </p>
+          <p class="mt-1 text-[11px] font-medium text-slate-500">인물별 원문 자료</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-[#ecfccb] text-[#3f6212] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Controls Bar -->
+    <section aria-label="시대 선택" class="bg-white/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft mb-8 space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs font-bold text-slate-500 tracking-wider">시대 선택</p>
+        <div id="resultCount" class="text-xs font-semibold text-slate-500 shrink-0 tabular-nums"></div>
+      </div>
+      <div class="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <div id="eraTabs" class="inline-flex p-1 rounded-xl bg-sky-50/90 border border-sky-100 gap-1 whitespace-nowrap" role="tablist" aria-label="시대별 인물"></div>
+      </div>
+      <div class="relative">
+        <label for="searchInput" class="sr-only">인물 검색</label>
+        <svg class="w-4 h-4 text-sky-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        <input id="searchInput" type="text" placeholder="이름, 업적, 키워드 검색 (예: 난류, 로렌츠, ENSO)" class="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm bg-sky-50/55 text-[#0f172a] placeholder:text-slate-400 border border-sky-100 focus:bg-white focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-300/40 transition-all" />
+      </div>
+    </section>
+
+    <!-- Interactive Lab Banner -->
+    <a href="lab/lab_masters.html" class="animate-card pub-card group mb-8 flex items-center justify-between gap-4 bg-white rounded-2xl overflow-hidden p-5 sm:p-6">
+      <div>
+        <p class="text-[11px] font-bold text-[#0f766e] tracking-wider">INTERACTIVE LAB</p>
+        <p class="mt-1 text-base sm:text-lg font-bold text-[#0f2942] group-hover:text-[#0284c7] transition-colors">거장들의 인터랙티브 랩 모아보기</p>
+        <p class="mt-1 text-xs sm:text-sm text-slate-500">저기압 생애, 로스비 파, ENSO, 예보 공장, 경압 불안정, 대기 대순환을 한 화면에서 실험합니다.</p>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#ccfbf1]/60 text-[#0f766e] border border-teal-200/80 group-hover:bg-[#ccfbf1] transition-all shrink-0">입장 →</span>
+    </a>
+
+    <main id="peopleContainer" aria-live="polite"></main>
+  </div>
+
+  <footer class="mt-auto border-t border-sky-100/90 bg-white/60 backdrop-blur-sm py-7">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© Research Portfolio · Atmospheric &amp; Environmental Science</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="publications.html" class="font-medium text-[#0369a1] hover:text-[#4d7c0f] transition-colors">
+          논문·발표 (Publications)
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="grants.html" class="font-medium text-[#4d7c0f] hover:text-[#0284c7] transition-colors">
+          연구과제 (Grants)
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="index.html" class="font-medium text-[#0284c7] hover:text-[#4d7c0f] transition-colors">
+          ← 메인으로 돌아가기
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    const ERAS = [
+  {
+    "key": "classic",
+    "label": "고대 · 과학혁명",
+    "period": "~17세기",
+    "desc": "관측 도구와 기체·운동 법칙의 탄생"
+  },
+  {
+    "key": "modern18",
+    "label": "고전 물리와 대기",
+    "period": "18–19세기",
+    "desc": "유체역학·열역학이 대기에 적용되다"
+  },
+  {
+    "key": "early20",
+    "label": "근대 기상학의 성립",
+    "period": "20세기 전반",
+    "desc": "전선·파동·난류와 경계층 이론"
+  },
+  {
+    "key": "numerical",
+    "label": "수치 예보와 기후 과학",
+    "period": "20세기 후반–",
+    "desc": "컴퓨터·위성·기후 모델의 시대"
+  }
+];
+    const PEOPLE = [
+  {
+    "id": "aristotle",
+    "era": "classic",
+    "ko": "아리스토텔레스",
+    "en": "Aristotle",
+    "years": "BC 384–322",
+    "tags": [
+      "기상학의 어원",
+      "물의 순환"
+    ],
+    "desc": "기원전 340년경 『기상학(Meteorologica)』을 써서 구름, 비, 바람, 번개 같은 하늘의 현상을 하나의 학문으로 묶었습니다. ‘meteorology’라는 말이 바로 이 책에서 나왔습니다. 증발한 수증기가 식어 다시 비가 된다는 순환의 생각을 담았고, 이후 2천 년 가까이 기상 지식의 기준이 되었습니다.",
+    "contrib": "『기상학』 저술, 대기 현상을 하나의 학문 분야로 정립",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%A6%AC%EC%8A%A4%ED%86%A0%ED%85%94%EB%A0%88%EC%8A%A4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "galileo",
+    "era": "classic",
+    "ko": "갈릴레오 갈릴레이",
+    "en": "Galileo Galilei",
+    "years": "1564–1642",
+    "tags": [
+      "온도계",
+      "관측 과학"
+    ],
+    "desc": "1590년대에 공기의 팽창을 이용한 온도 측정 장치(서모스코프)를 만들어, 차갑고 뜨거움을 숫자로 비교할 수 있는 길을 열었습니다. 실험과 측정으로 자연을 이해한다는 그의 태도는 기상 관측의 출발점이 되었고, 제자 토리첼리가 기압계를 발명하는 바탕이 되었습니다.",
+    "contrib": "공기 온도계(서모스코프) 고안, 실험·측정 중심 과학 방법",
+    "wiki": "https://ko.wikipedia.org/wiki/%EA%B0%88%EB%A6%B4%EB%A0%88%EC%98%A4_%EA%B0%88%EB%A6%B4%EB%A0%88%EC%9D%B4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "torricelli",
+    "era": "classic",
+    "ko": "에반젤리스타 토리첼리",
+    "en": "Evangelista Torricelli",
+    "years": "1608–1647",
+    "tags": [
+      "기압계",
+      "대기압"
+    ],
+    "desc": "1643년 수은을 채운 유리관을 거꾸로 세워 수은 기둥이 약 76 cm에서 멈추는 것을 보여주었습니다. 공기에도 무게가 있고 그 무게가 수은 기둥을 떠받친다는 사실을 밝힌 이 실험이 수은 기압계의 시작입니다. 기압이 날씨에 따라 변한다는 관찰은 이후 일기 예측의 핵심 단서가 되었습니다.",
+    "contrib": "수은 기압계 발명, 대기압의 존재 증명",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%97%90%EB%B0%98%EC%A0%A4%EB%A6%AC%EC%8A%A4%ED%83%80_%ED%86%A0%EB%A6%AC%EC%B2%BC%EB%A6%AC",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "pascal",
+    "era": "classic",
+    "ko": "블레즈 파스칼",
+    "en": "Blaise Pascal",
+    "years": "1623–1662",
+    "tags": [
+      "기압과 고도",
+      "유체 정역학"
+    ],
+    "desc": "1648년 매형 페리에에게 퓌드돔 산 아래와 정상에서 기압계를 읽게 하여, 높이 올라갈수록 수은 기둥이 낮아진다는 것을 확인했습니다. 대기압이 위쪽 공기의 무게라는 것을 결정적으로 보여준 실험입니다. 오늘날 기압의 단위 파스칼(Pa)이 그의 이름에서 왔습니다.",
+    "contrib": "고도에 따른 기압 감소 실증, 유체 압력 원리",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%B8%94%EB%A0%88%EC%A6%88_%ED%8C%8C%EC%8A%A4%EC%B9%BC",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "boyle",
+    "era": "classic",
+    "ko": "로버트 보일",
+    "en": "Robert Boyle",
+    "years": "1627–1691",
+    "tags": [
+      "보일 법칙",
+      "기체 법칙"
+    ],
+    "desc": "1662년 온도가 일정할 때 기체의 압력과 부피가 반비례한다는 보일 법칙을 발표했습니다. 공기 펌프로 진공 실험을 거듭하며 공기의 탄성을 정량적으로 다뤘습니다. 이 법칙은 샤를·게이뤼삭의 법칙과 함께 대기를 다루는 이상기체 상태방정식의 한 축이 됩니다.",
+    "contrib": "보일 법칙(PV = 일정), 공기 펌프 실험",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%B2%84%ED%8A%B8_%EB%B3%B4%EC%9D%BC",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "newton",
+    "era": "classic",
+    "ko": "아이작 뉴턴",
+    "en": "Isaac Newton",
+    "years": "1643–1727",
+    "tags": [
+      "운동 법칙",
+      "대기 역학의 토대"
+    ],
+    "desc": "1687년 『프린키피아』에서 운동의 세 법칙과 만유인력을 정립했습니다. 대기 역학의 운동방정식은 결국 공기 덩어리에 뉴턴의 제2법칙(F = ma)을 적용한 것이고, 기압경도력·전향력·마찰력의 균형으로 바람을 설명합니다. 점성 유체의 개념(뉴턴 유체)도 그에게서 나왔습니다.",
+    "contrib": "운동 법칙과 만유인력, 대기 운동방정식의 출발점",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%B4%EC%9E%91_%EB%89%B4%ED%84%B4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "halley",
+    "era": "classic",
+    "ko": "에드먼드 핼리",
+    "en": "Edmond Halley",
+    "years": "1656–1742",
+    "tags": [
+      "무역풍",
+      "최초의 기상 지도"
+    ],
+    "desc": "1686년 열대 해양의 무역풍과 계절풍을 정리한 지도를 발표했습니다. 이는 최초의 기상 지도로 꼽히며, 적도의 강한 태양 가열이 바람을 일으킨다는 설명을 처음 내놓았습니다. 같은 해 고도에 따른 기압 변화를 수학적으로 다루기도 했습니다. 핼리 혜성으로 더 유명합니다.",
+    "contrib": "무역풍 지도(1686), 태양 가열에 의한 바람 설명",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%97%90%EB%93%9C%EB%A8%BC%EB%93%9C_%ED%95%BC%EB%A6%AC",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "hadley",
+    "era": "modern18",
+    "ko": "조지 해들리",
+    "en": "George Hadley",
+    "years": "1685–1768",
+    "tags": [
+      "대기 대순환",
+      "해들리 순환"
+    ],
+    "desc": "1735년 핼리의 설명에 지구 자전 효과를 더해, 적도로 불어오는 바람이 왜 동쪽에서 부는 무역풍이 되는지를 설명했습니다. 적도에서 데워진 공기가 올라가 극 쪽으로 이동하고 다시 내려오는 열대의 거대한 순환은 그의 이름을 따 해들리 순환이라 부릅니다.",
+    "contrib": "지구 자전을 고려한 무역풍 이론, 해들리 순환",
+    "wiki": "https://en.wikipedia.org/wiki/George_Hadley",
+    "wikiLang": "en",
+    "lab": "lab/lab_hadley.html"
+  },
+  {
+    "id": "bernoulli",
+    "era": "modern18",
+    "ko": "다니엘 베르누이",
+    "en": "Daniel Bernoulli",
+    "years": "1700–1782",
+    "tags": [
+      "유체역학",
+      "베르누이 정리"
+    ],
+    "desc": "1738년 『유체역학(Hydrodynamica)』에서 흐르는 유체의 속도가 빨라지면 압력이 낮아진다는 베르누이 정리를 발표했습니다. 같은 책에서 기체 압력을 분자 운동으로 설명하는 기체 분자 운동론의 초기 형태도 제시했습니다. 대기 흐름과 압력의 관계를 이해하는 기본 도구입니다.",
+    "contrib": "베르누이 정리, 기체 분자 운동론의 선구",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%8B%88%EC%97%98_%EB%B2%A0%EB%A5%B4%EB%88%84%EC%9D%B4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "euler",
+    "era": "modern18",
+    "ko": "레온하르트 오일러",
+    "en": "Leonhard Euler",
+    "years": "1707–1783",
+    "tags": [
+      "오일러 방정식",
+      "유체 운동"
+    ],
+    "desc": "1757년 점성을 무시한 유체의 운동을 기술하는 오일러 방정식을 세웠습니다. 유체를 연속체로 보고 각 지점의 속도와 압력을 미분방정식으로 다룬 첫 시도로, 이후 나비에–스토크스 방정식과 대기 원시방정식의 직접적인 조상입니다.",
+    "contrib": "오일러 유체 방정식, 연속체 유체역학의 기초",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%A0%88%EC%98%A8%ED%95%98%EB%A5%B4%ED%8A%B8_%EC%98%A4%EC%9D%BC%EB%9F%AC",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "charles",
+    "era": "modern18",
+    "ko": "자크 샤를",
+    "en": "Jacques Charles",
+    "years": "1746–1823",
+    "tags": [
+      "샤를 법칙",
+      "수소 기구"
+    ],
+    "desc": "1783년 수소 기구를 타고 약 3,000 m까지 올라가 기압과 온도를 직접 잰 최초의 인물 중 하나입니다. 압력이 일정할 때 기체의 부피가 온도에 비례한다는 샤를 법칙을 발견했지만 발표하지 않았고, 1802년 게이뤼삭이 실험으로 정리해 세상에 알렸습니다.",
+    "contrib": "샤를 법칙(V ∝ T), 기구를 이용한 상층 관측",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%9E%90%ED%81%AC_%EC%83%A4%EB%A5%BC",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "gaylussac",
+    "era": "modern18",
+    "ko": "조제프 루이 게이뤼삭",
+    "en": "Joseph Louis Gay-Lussac",
+    "years": "1778–1850",
+    "tags": [
+      "기체 법칙",
+      "기구 관측"
+    ],
+    "desc": "1802년 기체의 열팽창 법칙을 정량적으로 발표했고, 1804년에는 기구를 타고 약 7,000 m까지 올라가 고도별 온도, 습도, 공기 조성을 측정했습니다. 높은 곳에서도 공기의 성분 비율이 거의 같다는 사실을 확인했습니다.",
+    "contrib": "샤를·게이뤼삭 법칙, 고고도 대기 직접 관측",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A0%9C%ED%94%84_%EB%A3%A8%EC%9D%B4_%EA%B2%8C%EC%9D%B4%EB%A4%BC%EC%82%AD",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "dalton",
+    "era": "modern18",
+    "ko": "존 돌턴",
+    "en": "John Dalton",
+    "years": "1766–1844",
+    "tags": [
+      "분압 법칙",
+      "이슬점"
+    ],
+    "desc": "원자설로 유명하지만 평생 57년간 매일 날씨를 기록한 기상 관측자였습니다. 1793년 『기상 관측과 에세이』를 냈고, 1801년 혼합 기체의 전체 압력은 각 성분 압력의 합이라는 분압 법칙을 발표했습니다. 수증기압과 이슬점을 이해하는 데 핵심적인 법칙입니다.",
+    "contrib": "돌턴의 분압 법칙, 장기 기상 관측",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%A1%B4_%EB%8F%8C%ED%84%B4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "howard",
+    "era": "modern18",
+    "ko": "루크 하워드",
+    "en": "Luke Howard",
+    "years": "1772–1864",
+    "tags": [
+      "구름 분류",
+      "도시 기후"
+    ],
+    "desc": "1802년 구름을 권운(cirrus), 적운(cumulus), 층운(stratus), 난운(nimbus)으로 나누는 분류법을 발표했고, 이 라틴어 이름은 지금의 국제 구름 분류로 이어졌습니다. 또 『런던의 기후』에서 도시 중심이 교외보다 따뜻하다는 사실을 기록해, 오늘날 도시 열섬 연구의 효시가 되었습니다.",
+    "contrib": "구름 분류 체계, 도시 열섬 현상의 최초 기록",
+    "wiki": "https://en.wikipedia.org/wiki/Luke_Howard",
+    "wikiLang": "en",
+    "lab": null
+  },
+  {
+    "id": "beaufort",
+    "era": "modern18",
+    "ko": "프랜시스 보퍼트",
+    "en": "Francis Beaufort",
+    "years": "1774–1857",
+    "tags": [
+      "보퍼트 풍력 계급",
+      "해양 기상"
+    ],
+    "desc": "1805년 바다의 모습과 돛의 상태로 바람 세기를 0–12단계로 나누는 보퍼트 풍력 계급을 만들었습니다. 측정 장비가 없던 시절 누구나 같은 기준으로 바람을 기록할 수 있게 해 준 이 척도는 지금도 기상 예보와 항해에 쓰입니다.",
+    "contrib": "보퍼트 풍력 계급(0–12)",
+    "wiki": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%9E%9C%EC%8B%9C%EC%8A%A4_%EB%B3%B4%ED%8D%BC%ED%8A%B8",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "coriolis",
+    "era": "modern18",
+    "ko": "귀스타브 코리올리",
+    "en": "Gaspard-Gustave de Coriolis",
+    "years": "1792–1843",
+    "tags": [
+      "전향력",
+      "회전 좌표계"
+    ],
+    "desc": "1835년 회전하는 좌표계에서 움직이는 물체에 나타나는 겉보기 힘을 수학적으로 정리했습니다. 원래 물레방아 같은 회전 기계를 연구하며 얻은 결과였지만, 지구 위에서 바람과 해류가 북반구에서 오른쪽으로 휘는 이유를 설명하는 코리올리 힘(전향력)이 되었습니다.",
+    "contrib": "코리올리 힘(전향력) 정식화",
+    "wiki": "https://ko.wikipedia.org/wiki/%EA%B7%80%EC%8A%A4%ED%83%80%EB%B8%8C_%EC%BD%94%EB%A6%AC%EC%98%AC%EB%A6%AC",
+    "wikiLang": "ko",
+    "lab": "lab/lab_coriolis.html"
+  },
+  {
+    "id": "navier",
+    "era": "modern18",
+    "ko": "클로드 루이 나비에",
+    "en": "Claude-Louis Navier",
+    "years": "1785–1836",
+    "tags": [
+      "나비에–스토크스 방정식",
+      "점성"
+    ],
+    "desc": "1822년 오일러 방정식에 유체의 점성(끈적임)을 더한 운동방정식을 처음 제안했습니다. 이 식은 스토크스가 엄밀하게 정리하면서 나비에–스토크스 방정식이 되었고, 대기와 해양을 포함한 거의 모든 유체 흐름 모델의 기본 방정식입니다.",
+    "contrib": "점성 유체 운동방정식 제안",
+    "wiki": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%A1%9C%EB%93%9C_%EB%A3%A8%EC%9D%B4_%EB%82%98%EB%B9%84%EC%97%90",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "stokes",
+    "era": "modern18",
+    "ko": "조지 스토크스",
+    "en": "George Gabriel Stokes",
+    "years": "1819–1903",
+    "tags": [
+      "나비에–스토크스 방정식",
+      "스토크스 법칙"
+    ],
+    "desc": "1845년 점성 유체의 운동방정식을 엄밀하게 유도해 나비에–스토크스 방정식을 완성했습니다. 작은 구가 유체 속에서 받는 저항을 다룬 스토크스 법칙은 구름 방울과 에어로졸 입자가 떨어지는 속도(종단 속도)를 계산하는 데 그대로 쓰입니다.",
+    "contrib": "나비에–스토크스 방정식 완성, 스토크스 낙하 법칙",
+    "wiki": "https://en.wikipedia.org/wiki/Sir_George_Stokes,_1st_Baronet",
+    "wikiLang": "en",
+    "lab": null
+  },
+  {
+    "id": "ferrel",
+    "era": "modern18",
+    "ko": "윌리엄 페렐",
+    "en": "William Ferrel",
+    "years": "1817–1891",
+    "tags": [
+      "페렐 순환",
+      "중위도 편서풍"
+    ],
+    "desc": "1856년 지구 자전과 대기 운동을 연결한 논문에서 중위도의 편서풍과 간접 순환을 설명했습니다. 해들리 순환과 극 순환 사이에 놓인 이 중위도 순환은 페렐 순환이라 불립니다. 움직이는 공기가 북반구에서 오른쪽으로 휜다는 ‘페렐의 법칙’도 정리했습니다.",
+    "contrib": "페렐 순환, 3세포 대기 대순환 모델",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%9C%8C%EB%A6%AC%EC%97%84_%ED%8E%98%EB%A0%90",
+    "wikiLang": "ko",
+    "lab": "lab/lab_ferrel.html"
+  },
+  {
+    "id": "fitzroy",
+    "era": "modern18",
+    "ko": "로버트 피츠로이",
+    "en": "Robert FitzRoy",
+    "years": "1805–1865",
+    "tags": [
+      "일기 예보",
+      "영국 기상청"
+    ],
+    "desc": "다윈을 태운 비글호의 함장이었으며, 1854년 영국 기상청(Met Office)의 전신을 세웠습니다. 전신으로 모은 관측 자료로 폭풍 경보를 내렸고, 1861년부터 신문 『타임스』에 날씨 전망을 실었습니다. ‘forecast(예보)’라는 말을 처음 쓴 사람으로 알려져 있습니다.",
+    "contrib": "최초의 공식 일기 예보, 폭풍 경보 체계",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%B2%84%ED%8A%B8_%ED%94%BC%EC%B8%A0%EB%A1%9C%EC%9D%B4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "clausius",
+    "era": "modern18",
+    "ko": "루돌프 클라우지우스",
+    "en": "Rudolf Clausius",
+    "years": "1822–1888",
+    "tags": [
+      "열역학 제2법칙",
+      "클라우지우스–클라페이롱 식"
+    ],
+    "desc": "1850년 열역학 제2법칙을 정식화하고 1865년 ‘엔트로피’라는 개념을 만들었습니다. 그가 정리한 클라우지우스–클라페이롱 식은 기온이 1 ℃ 오를 때 포화 수증기압이 약 7% 늘어난다는 관계를 주며, 구름과 강수, 기후변화에 따른 호우 강도 증가를 이해하는 핵심 식입니다.",
+    "contrib": "열역학 제2법칙과 엔트로피, 포화 수증기압 관계식",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%A3%A8%EB%8F%8C%ED%94%84_%ED%81%B4%EB%9D%BC%EC%9A%B0%EC%A7%80%EC%9A%B0%EC%8A%A4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "helmholtz",
+    "era": "modern18",
+    "ko": "헤르만 폰 헬름홀츠",
+    "en": "Hermann von Helmholtz",
+    "years": "1821–1894",
+    "tags": [
+      "소용돌이 정리",
+      "켈빈–헬름홀츠 불안정"
+    ],
+    "desc": "1858년 소용돌이(와도)의 운동을 다룬 정리를 발표해 회전 유체 연구의 기초를 놓았습니다. 서로 다른 속도로 흐르는 두 공기층 경계에서 물결 모양 구름이 생기는 현상은 켈빈–헬름홀츠 불안정으로 설명합니다. 에너지 보존 법칙의 정립자 중 한 명이기도 합니다.",
+    "contrib": "헬름홀츠 소용돌이 정리, 전단 불안정 이론",
+    "wiki": "https://ko.wikipedia.org/wiki/%ED%97%A4%EB%A5%B4%EB%A7%8C_%ED%8F%B0_%ED%97%AC%EB%A6%84%ED%99%80%EC%B8%A0",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "tyndall",
+    "era": "modern18",
+    "ko": "존 틴들",
+    "en": "John Tyndall",
+    "years": "1820–1893",
+    "tags": [
+      "온실 기체",
+      "적외선 흡수"
+    ],
+    "desc": "1859년 실험으로 수증기와 이산화탄소가 적외선(열복사)을 강하게 흡수한다는 것을 처음 정량적으로 보여주었습니다. 이 기체들이 지구를 담요처럼 덮어 따뜻하게 한다는 온실효과의 물리적 근거입니다. 하늘이 파란 이유를 빛의 산란으로 설명하는 연구도 남겼습니다.",
+    "contrib": "온실 기체의 적외선 흡수 측정",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%A1%B4_%ED%8B%B4%EB%93%A4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "reynolds",
+    "era": "modern18",
+    "ko": "오스본 레이놀즈",
+    "en": "Osborne Reynolds",
+    "years": "1842–1912",
+    "tags": [
+      "레이놀즈 수",
+      "난류"
+    ],
+    "desc": "1883년 관 속 흐름에 잉크를 흘려 층류가 난류로 바뀌는 조건을 보여주었고, 이를 나타내는 무차원 수가 레이놀즈 수입니다. 1895년에는 흐름을 평균과 요동으로 나누는 ‘레이놀즈 분해’를 제안했습니다. 이 방법은 오늘날 에디 공분산으로 열·수증기·탄소 플럭스를 계산하는 원리 그대로입니다.",
+    "contrib": "레이놀즈 수, 레이놀즈 평균과 난류 응력",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%8A%A4%EB%B3%B8_%EB%A0%88%EC%9D%B4%EB%86%80%EC%A6%88",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "arrhenius",
+    "era": "modern18",
+    "ko": "스반테 아레니우스",
+    "en": "Svante Arrhenius",
+    "years": "1859–1927",
+    "tags": [
+      "이산화탄소",
+      "기후 민감도"
+    ],
+    "desc": "1896년 대기 중 이산화탄소 농도가 두 배가 되면 지구 평균기온이 5–6 ℃ 오른다는 계산을 발표했습니다. 화석연료 연소가 기후를 바꿀 수 있다는 생각을 처음 수치로 제시한 연구입니다. 1903년 전해질 이론으로 노벨 화학상을 받았습니다.",
+    "contrib": "CO₂ 증가에 따른 온난화 최초 계산",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%8A%A4%EB%B0%98%ED%85%8C_%EC%95%84%EB%A0%88%EB%8B%88%EC%9A%B0%EC%8A%A4",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "vbjerknes",
+    "era": "early20",
+    "ko": "빌헬름 비에르크네스",
+    "en": "Vilhelm Bjerknes",
+    "years": "1862–1951",
+    "tags": [
+      "수치 예보 구상",
+      "베르겐 학파"
+    ],
+    "desc": "1904년 논문에서 현재 대기 상태를 정확히 알고 물리 법칙으로 계산하면 미래 날씨를 예측할 수 있다고 주장했습니다. 일기 예보를 ‘초깃값 문제’로 본 이 생각이 현대 수치 예보의 출발점입니다. 노르웨이 베르겐에 기상 학파를 세워 아들 야코브, 베르예론 등을 길러냈습니다.",
+    "contrib": "초깃값 문제로서의 예보, 순환 정리, 베르겐 학파 창립",
+    "wiki": "https://en.wikipedia.org/wiki/Vilhelm_Bjerknes",
+    "wikiLang": "en",
+    "lab": "lab/lab_bjerknes.html"
+  },
+  {
+    "id": "ekman",
+    "era": "early20",
+    "ko": "반 발프리드 에크만",
+    "en": "Vagn Walfrid Ekman",
+    "years": "1874–1954",
+    "tags": [
+      "에크만 나선",
+      "경계층"
+    ],
+    "desc": "1902년 북극 탐험선 프람호에서 빙산이 바람 방향보다 오른쪽으로 흘러간다는 관찰을 설명하며, 마찰과 전향력이 균형을 이루는 에크만 나선을 유도했습니다. 해양 표층과 대기 경계층에서 바람 방향이 높이에 따라 돌아가는 현상, 연안 용승을 이해하는 기본 이론입니다.",
+    "contrib": "에크만 나선과 에크만 수송",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%B0%98_%EB%B0%9C%ED%94%84%EB%A6%AC%EB%93%9C_%EC%97%90%ED%81%AC%EB%A7%8C",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "wegener",
+    "era": "early20",
+    "ko": "알프레트 베게너",
+    "en": "Alfred Wegener",
+    "years": "1880–1930",
+    "tags": [
+      "대륙 이동설",
+      "빙정 강수 이론"
+    ],
+    "desc": "1915년 『대륙과 해양의 기원』에서 대륙이 움직인다는 대륙 이동설을 주장해 판 구조론의 씨앗을 뿌렸습니다. 원래 직업은 기상학자로, 1911년 대기 열역학 교과서를 썼고 차가운 구름 속에서 빙정이 물방울을 빼앗아 자란다는 이론(베게너–베르예론–핀다이젠 과정)을 처음 제안했습니다. 1930년 그린란드 기상 탐사 중 세상을 떠났습니다.",
+    "contrib": "대륙 이동설, 빙정 성장에 의한 강수 이론",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%95%8C%ED%94%84%EB%A0%88%ED%8A%B8_%EB%B2%A0%EA%B2%8C%EB%84%88",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "richardson",
+    "era": "early20",
+    "ko": "루이스 프라이 리처드슨",
+    "en": "Lewis Fry Richardson",
+    "years": "1881–1953",
+    "tags": [
+      "수치 예보",
+      "리처드슨 수"
+    ],
+    "desc": "제1차 세계대전 중 손으로 6시간 예보를 계산해 1922년 『수치 과정에 의한 일기 예측』을 출판했습니다. 결과는 크게 틀렸지만, 6만 4천 명의 계산원이 극장에 모여 지구를 나눠 계산하는 ‘예보 공장’을 꿈꾸었습니다. 대기 안정도를 나타내는 리처드슨 수에도 이름을 남겼습니다.",
+    "contrib": "최초의 수치 예보 시도, 리처드슨 수",
+    "wiki": "https://en.wikipedia.org/wiki/Lewis_Fry_Richardson",
+    "wikiLang": "en",
+    "lab": "lab/lab_richardson.html"
+  },
+  {
+    "id": "walker",
+    "era": "early20",
+    "ko": "길버트 워커",
+    "en": "Gilbert Walker",
+    "years": "1868–1958",
+    "tags": [
+      "남방진동",
+      "워커 순환"
+    ],
+    "desc": "인도 기상청장으로 몬순 예측을 연구하다가, 1920년대 태평양 동쪽과 서쪽의 기압이 시소처럼 반대로 움직이는 ‘남방진동’을 발견했습니다. 적도 태평양의 동서 방향 순환은 그의 이름을 따 워커 순환이라 부르며, 엘니뇨–남방진동(ENSO) 연구의 출발점입니다.",
+    "contrib": "남방진동 발견, 워커 순환",
+    "wiki": "https://en.wikipedia.org/wiki/Gilbert_Walker_(physicist)",
+    "wikiLang": "en",
+    "lab": "lab/lab_walker.html"
+  },
+  {
+    "id": "prandtl",
+    "era": "early20",
+    "ko": "루트비히 프란틀",
+    "en": "Ludwig Prandtl",
+    "years": "1875–1953",
+    "tags": [
+      "경계층 이론",
+      "혼합 거리"
+    ],
+    "desc": "1904년 물체 표면 가까이 마찰이 지배하는 얇은 층, 곧 ‘경계층’ 개념을 제시해 유체역학을 바꾸어 놓았습니다. 1925년에는 난류에 의한 운동량 수송을 설명하는 혼합 거리 이론을 내놓았습니다. 지표와 대기가 열과 운동량을 주고받는 대기 경계층 연구의 뿌리입니다.",
+    "contrib": "경계층 개념, 혼합 거리 이론, 프란틀 수",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%A3%A8%ED%8A%B8%EB%B9%84%ED%9E%88_%ED%94%84%EB%9E%80%ED%8B%80",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "jbjerknes",
+    "era": "early20",
+    "ko": "야코브 비에르크네스",
+    "en": "Jacob Bjerknes",
+    "years": "1897–1975",
+    "tags": [
+      "노르웨이 저기압 모델",
+      "ENSO"
+    ],
+    "desc": "1919년 온난전선과 한랭전선, 그리고 온대 저기압이 발생해 소멸하는 생애를 정리한 ‘노르웨이 저기압 모델’을 내놓았습니다. 1969년에는 적도 태평양의 해수면 온도와 워커 순환이 서로를 강화한다는 비에르크네스 피드백을 제시해, 엘니뇨와 남방진동을 하나의 현상(ENSO)으로 묶었습니다.",
+    "contrib": "전선과 저기압 생애 모델, 비에르크네스 피드백",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%95%BC%EC%BD%94%EB%B8%8C_%EB%B9%84%EC%97%90%EB%A5%B4%ED%81%AC%EB%84%A4%EC%8A%A4",
+    "wikiLang": "ko",
+    "lab": "lab/lab_masters.html"
+  },
+  {
+    "id": "bergeron",
+    "era": "early20",
+    "ko": "토르 베르예론",
+    "en": "Tor Bergeron",
+    "years": "1891–1977",
+    "tags": [
+      "폐색 전선",
+      "빙정 과정"
+    ],
+    "desc": "베르겐 학파의 일원으로 폐색 전선과 기단 분석 개념을 발전시켰습니다. 1933년 베게너의 생각을 발전시켜, 영하의 구름에서 빙정이 과냉각 물방울보다 빨리 자라 눈과 비가 된다는 빙정 강수 과정을 정리했습니다. 중위도 강수 대부분이 이 과정으로 시작됩니다.",
+    "contrib": "폐색 전선, 베게너–베르예론–핀다이젠 과정",
+    "wiki": "https://en.wikipedia.org/wiki/Tor_Bergeron",
+    "wikiLang": "en",
+    "lab": null
+  },
+  {
+    "id": "rossby",
+    "era": "early20",
+    "ko": "칼구스타프 로스비",
+    "en": "Carl-Gustaf Rossby",
+    "years": "1898–1957",
+    "tags": [
+      "로스비 파",
+      "제트 기류"
+    ],
+    "desc": "1928년 MIT에 미국 최초의 기상학과를 만들었고, 1939년 지구 자전의 위도 변화 때문에 생기는 행성 규모의 대기 파동(로스비 파)을 이론으로 밝혔습니다. 제트 기류와 상층 기압골의 움직임을 설명하는 핵심 이론이며, 1954년 스톡홀름에서 세계 최초의 실시간 수치 예보 운영을 이끌었습니다.",
+    "contrib": "로스비 파, 로스비 수, 현대 기상학 교육 체계",
+    "wiki": "https://en.wikipedia.org/wiki/Carl-Gustaf_Rossby",
+    "wikiLang": "en",
+    "lab": "lab/lab_rossby.html"
+  },
+  {
+    "id": "karman",
+    "era": "early20",
+    "ko": "테오도르 폰 카르만",
+    "en": "Theodore von Kármán",
+    "years": "1881–1963",
+    "tags": [
+      "카르만 소용돌이",
+      "로그 바람 분포"
+    ],
+    "desc": "1911년 기둥 뒤에서 소용돌이가 번갈아 떨어져 나가는 ‘카르만 소용돌이 열’을 이론으로 설명했습니다. 섬 뒤편 구름에서도 위성으로 그대로 보이는 현상입니다. 지표 근처 바람이 높이에 따라 로그 함수로 증가한다는 식의 ‘폰 카르만 상수(약 0.4)’에도 이름을 남겼고, NASA 제트추진연구소(JPL)를 세운 사람 중 한 명입니다.",
+    "contrib": "카르만 소용돌이 열, 폰 카르만 상수, JPL 공동 설립",
+    "wiki": "https://ko.wikipedia.org/wiki/%ED%85%8C%EC%98%A4%EB%8F%84%EB%A5%B4_%ED%8F%B0_%EC%B9%B4%EB%A5%B4%EB%A7%8C",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "kolmogorov",
+    "era": "early20",
+    "ko": "안드레이 콜모고로프",
+    "en": "Andrey Kolmogorov",
+    "years": "1903–1987",
+    "tags": [
+      "난류 스펙트럼",
+      "K41 이론"
+    ],
+    "desc": "1941년 큰 소용돌이의 에너지가 점점 작은 소용돌이로 전달되다 열로 사라진다는 난류 에너지 캐스케이드 이론을 세웠습니다. 이때 나오는 ‘−5/3 법칙’ 스펙트럼은 플럭스 관측 자료의 품질을 검사할 때 지금도 기준으로 쓰입니다. 확률론의 공리화로도 유명한 수학자입니다.",
+    "contrib": "콜모고로프 −5/3 난류 스펙트럼",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%93%9C%EB%A0%88%EC%9D%B4_%EC%BD%9C%EB%AA%A8%EA%B3%A0%EB%A1%9C%ED%94%84",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "monin",
+    "era": "early20",
+    "ko": "모닌 · 오부호프",
+    "en": "Andrei Monin · Alexander Obukhov",
+    "years": "1921–2007 · 1918–1989",
+    "tags": [
+      "상사 이론",
+      "지표층 플럭스"
+    ],
+    "desc": "오부호프는 1946년 대기 안정도를 나타내는 길이 척도(오부호프 길이)를 제안했고, 모닌과 함께 1954년 지표층의 바람·온도 분포와 난류 플럭스를 안정도로 일반화한 모닌–오부호프 상사 이론을 세웠습니다. 기상·기후 모델이 지표와 대기 사이 열과 운동량 교환을 계산하는 표준 방법입니다.",
+    "contrib": "모닌–오부호프 상사 이론, 오부호프 길이",
+    "wiki": "https://en.wikipedia.org/wiki/Monin%E2%80%93Obukhov_similarity_theory",
+    "wikiLang": "en",
+    "lab": null
+  },
+  {
+    "id": "neumann",
+    "era": "numerical",
+    "ko": "존 폰 노이만",
+    "en": "John von Neumann",
+    "years": "1903–1957",
+    "tags": [
+      "컴퓨터",
+      "수치 예보"
+    ],
+    "desc": "현대 컴퓨터 구조를 설계한 수학자로, 날씨 예측을 컴퓨터가 풀어야 할 가장 중요한 과학 문제로 보았습니다. 프린스턴 고등연구소에서 기상 프로젝트를 이끌어 1950년 ENIAC으로 세계 최초의 컴퓨터 수치 예보를 성공시켰습니다.",
+    "contrib": "ENIAC 수치 예보 프로젝트 주도",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%A1%B4_%ED%8F%B0_%EB%85%B8%EC%9D%B4%EB%A7%8C",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "charney",
+    "era": "numerical",
+    "ko": "줄 그레고리 차니",
+    "en": "Jule Gregory Charney",
+    "years": "1917–1981",
+    "tags": [
+      "경압 불안정",
+      "준지균 이론"
+    ],
+    "desc": "1947년 중위도 저기압이 생기는 원리를 경압 불안정으로 설명했고, 소리파 같은 빠른 운동을 걸러낸 준지균 방정식을 만들었습니다. 이 방정식 덕분에 1950년 ENIAC 예보가 가능했습니다. 1979년 ‘차니 보고서’에서 CO₂가 두 배일 때 기온 상승을 3 ± 1.5 ℃로 제시했습니다.",
+    "contrib": "경압 불안정 이론, 최초의 컴퓨터 예보, 차니 보고서",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%A4%84_%EA%B7%B8%EB%A0%88%EA%B3%A0%EB%A6%AC_%EC%B0%A8%EB%8B%88",
+    "wikiLang": "ko",
+    "lab": "lab/lab_charney.html"
+  },
+  {
+    "id": "lorenz",
+    "era": "numerical",
+    "ko": "에드워드 로렌츠",
+    "en": "Edward Norton Lorenz",
+    "years": "1917–2008",
+    "tags": [
+      "카오스",
+      "나비 효과"
+    ],
+    "desc": "1961년 컴퓨터 모델에 초깃값을 소수점 셋째 자리로 줄여 넣었다가 결과가 완전히 달라지는 것을 발견했습니다. 1963년 논문으로 결정론적 카오스를 밝혔고, 1972년 강연 제목 ‘브라질 나비의 날갯짓이 텍사스에 토네이도를 일으킬까?’로 나비 효과가 널리 알려졌습니다. 일기 예보의 한계와 앙상블 예보의 이론적 근거입니다.",
+    "contrib": "결정론적 카오스, 예측 가능성의 한계",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%97%90%EB%93%9C%EC%9B%8C%EB%93%9C_%EB%85%B8%ED%84%B4_%EB%A1%9C%EB%A0%8C%EC%A6%88",
+    "wikiLang": "ko",
+    "lab": "lab/lab_lorenz.html"
+  },
+  {
+    "id": "simpson",
+    "era": "numerical",
+    "ko": "조앤 심프슨",
+    "en": "Joanne Simpson",
+    "years": "1923–2010",
+    "tags": [
+      "핫 타워",
+      "열대 기상"
+    ],
+    "desc": "1949년 미국 최초로 기상학 박사 학위를 받은 여성입니다. 1958년 리엘과 함께 열대의 거대한 적란운(핫 타워)이 해들리 순환에 열을 공급하는 엔진이라는 이론을 제시했습니다. 이후 열대 강우를 우주에서 측정한 TRMM 위성 사업의 책임 과학자로 일했습니다.",
+    "contrib": "핫 타워 이론, 열대 강우 위성 관측",
+    "wiki": "https://en.wikipedia.org/wiki/Joanne_Simpson",
+    "wikiLang": "en",
+    "lab": "lab/lab_simpson.html"
+  },
+  {
+    "id": "fujita",
+    "era": "numerical",
+    "ko": "후지타 테쓰야",
+    "en": "Tetsuya Theodore Fujita",
+    "years": "1920–1998",
+    "tags": [
+      "토네이도 F 등급",
+      "다운버스트"
+    ],
+    "desc": "‘미스터 토네이도’라 불리며 피해 흔적을 항공 사진으로 분석해 1971년 토네이도 세기를 나누는 F 등급(후지타 등급)을 만들었습니다. 1975년 항공기 사고를 조사하며 짧고 강한 하강 기류인 다운버스트·마이크로버스트를 발견했고, 공항에 이를 감지하는 레이더가 설치되는 계기가 되었습니다.",
+    "contrib": "후지타 토네이도 등급, 다운버스트 발견",
+    "wiki": "https://en.wikipedia.org/wiki/Tetsuya_Fujita",
+    "wikiLang": "en",
+    "lab": "lab/lab_fujita.html"
+  },
+  {
+    "id": "suomi",
+    "era": "numerical",
+    "ko": "베르너 수오미",
+    "en": "Verner E. Suomi",
+    "years": "1915–1995",
+    "tags": [
+      "위성 기상학",
+      "지구 복사 수지"
+    ],
+    "desc": "‘위성 기상학의 아버지’로 불립니다. 1959년 인공위성 익스플로러 7호로 지구가 흡수하고 내보내는 복사 에너지를 처음 측정했고, 1966년 정지궤도 위성에서 구름의 움직임을 연속 촬영하는 카메라를 개발했습니다. 오늘날 위성 구름 영상과 구름 이동 바람 산출의 출발점입니다.",
+    "contrib": "위성 복사 수지 관측, 정지궤도 구름 영상",
+    "wiki": "https://en.wikipedia.org/wiki/Verner_E._Suomi",
+    "wikiLang": "en",
+    "lab": null
+  },
+  {
+    "id": "keeling",
+    "era": "numerical",
+    "ko": "찰스 데이비드 킬링",
+    "en": "Charles David Keeling",
+    "years": "1928–2005",
+    "tags": [
+      "킬링 곡선",
+      "CO₂ 관측"
+    ],
+    "desc": "1958년부터 하와이 마우나로아 관측소에서 대기 중 이산화탄소 농도를 정밀하게 연속 측정했습니다. 계절에 따라 오르내리면서 해마다 꾸준히 증가하는 이 기록은 ‘킬링 곡선’이라 불리며, 인간 활동이 대기 조성을 바꾸고 있다는 가장 분명한 증거가 되었습니다.",
+    "contrib": "마우나로아 CO₂ 연속 관측(킬링 곡선)",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%B0%B0%EC%8A%A4_%EB%8D%B0%EC%9D%B4%EB%B9%84%EB%93%9C_%ED%82%AC%EB%A7%81",
+    "wikiLang": "ko",
+    "lab": null
+  },
+  {
+    "id": "arakawa",
+    "era": "numerical",
+    "ko": "아라카와 아키오",
+    "en": "Akio Arakawa",
+    "years": "1927–2010",
+    "tags": [
+      "수치 모델",
+      "적운 모수화"
+    ],
+    "desc": "UCLA 대기과학과에서 대순환 모델을 개발하며, 장기 적분에서도 에너지가 보존되는 차분법(아라카와 자코비안, 1966)과 변수를 격자에 배치하는 A–E 격자 체계를 만들었습니다. 1974년 슈버트와 함께 발표한 적운 모수화 방법은 수많은 기후 모델에 쓰였습니다.",
+    "contrib": "아라카와 격자, 아라카와–슈버트 적운 모수화",
+    "wiki": "https://en.wikipedia.org/wiki/Akio_Arakawa",
+    "wikiLang": "en",
+    "lab": "lab/lab_arakawa.html"
+  },
+  {
+    "id": "manabe",
+    "era": "numerical",
+    "ko": "마나베 슈쿠로",
+    "en": "Syukuro Manabe",
+    "years": "1931–",
+    "tags": [
+      "기후 모델",
+      "온실효과"
+    ],
+    "desc": "1967년 웨더럴드와 함께 복사와 대류를 함께 고려한 모델로, CO₂가 두 배가 되면 지표 기온이 약 2 ℃ 오른다는 것을 계산했습니다. 1969년에는 대기와 해양을 결합한 기후 모델을 처음 만들었습니다. 이 공로로 2021년 노벨 물리학상을 받았습니다.",
+    "contrib": "복사–대류 모델, 대기–해양 결합 기후 모델",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%82%98%EB%B2%A0_%EC%8A%88%EC%BF%A0%EB%A1%9C",
+    "wikiLang": "ko",
+    "lab": "lab/lab_manabe.html"
+  },
+  {
+    "id": "holton",
+    "era": "numerical",
+    "ko": "제임스 홀턴",
+    "en": "James R. Holton",
+    "years": "1938–2004",
+    "tags": [
+      "역학 기상학",
+      "QBO"
+    ],
+    "desc": "전 세계 대기과학 학생이 읽는 교과서 『역학 기상학 입문(An Introduction to Dynamic Meteorology)』의 저자입니다. 1972년 린젠과 함께 적도 성층권의 바람이 약 28개월 주기로 동서로 바뀌는 준2년 주기 진동(QBO)의 원리를 파동–평균류 상호작용으로 설명했습니다.",
+    "contrib": "역학 기상학 교과서, QBO 이론",
+    "wiki": "https://en.wikipedia.org/wiki/James_R._Holton",
+    "wikiLang": "en",
+    "lab": "lab/lab_holton.html"
+  },
+  {
+    "id": "hasselmann",
+    "era": "numerical",
+    "ko": "클라우스 하셀만",
+    "en": "Klaus Hasselmann",
+    "years": "1931–",
+    "tags": [
+      "확률 기후 모델",
+      "기후변화 탐지"
+    ],
+    "desc": "1976년 빠르게 변하는 날씨가 천천히 반응하는 해양에 쌓여 느린 기후 변동을 만든다는 확률 기후 모델을 제시했습니다. 또 관측된 온난화에서 인간 활동의 ‘지문’을 찾아내는 탐지·원인 규명 방법을 개발했습니다. 2021년 마나베와 함께 노벨 물리학상을 받았습니다.",
+    "contrib": "확률 기후 모델, 기후변화 지문 탐지",
+    "wiki": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EC%8A%A4_%ED%95%98%EC%85%80%EB%A7%8C",
+    "wikiLang": "ko",
+    "lab": null
+  }
+];
+
+    const state = { era: 'all', q: '' };
+    const eraTabsEl = document.getElementById('eraTabs');
+    const containerEl = document.getElementById('peopleContainer');
+    const resultCountEl = document.getElementById('resultCount');
+    const searchEl = document.getElementById('searchInput');
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function renderTabs() {
+      const keys = [{ key: 'all', label: '전체' }, ...ERAS];
+      eraTabsEl.innerHTML = keys.map((t) => {
+        const active = state.era === t.key;
+        const cls = active ? 'bg-white text-[#0284c7] shadow-sm' : 'text-slate-600 hover:text-[#0f2942]';
+        const count = t.key === 'all' ? PEOPLE.length : PEOPLE.filter((p) => p.era === t.key).length;
+        return `<button type="button" role="tab" data-era="${t.key}" aria-selected="${active}"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${cls}">
+          <span>${escapeHTML(t.label)}</span><span class="text-[10px] opacity-60 tabular-nums">${count}</span></button>`;
+      }).join('');
+      eraTabsEl.querySelectorAll('button[data-era]').forEach((b) => b.addEventListener('click', () => {
+        state.era = b.getAttribute('data-era'); renderTabs(); render();
+      }));
+    }
+
+    function card(p, i) {
+      const tags = p.tags.map((t) => `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-50/80 text-[#0369a1] border border-sky-100">#${escapeHTML(t)}</span>`).join('');
+      const lab = p.lab ? `
+          <a href="${escapeHTML(p.lab)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#ccfbf1]/60 text-[#0f766e] border border-teal-200/80 hover:bg-[#ccfbf1] hover:border-teal-300 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            인터랙티브 랩</a>` : '';
+      return `
+        <article class="animate-card pub-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: ${Math.min(i * 25, 300)}ms">
+          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h3 class="text-lg font-extrabold text-[#0f2942] leading-snug">${escapeHTML(p.ko)}</h3>
+              <span class="text-xs font-bold text-[#0284c7] tabular-nums">${escapeHTML(p.years)}</span>
+            </div>
+            <p class="text-xs font-semibold text-slate-400">${escapeHTML(p.en)}</p>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">${tags}</div>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">${escapeHTML(p.desc)}</p>
+            <div class="mt-3 rounded-xl bg-sky-50/50 border border-sky-100/80 px-3.5 py-2.5">
+              <p class="text-[11px] font-bold text-[#0284c7] tracking-wider mb-0.5">핵심 업적</p>
+              <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">${escapeHTML(p.contrib)}</p>
+            </div>
+            <div class="mt-auto pt-4 flex flex-wrap gap-2">
+              <a href="${escapeHTML(p.wiki)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50/80 text-[#0284c7] border border-sky-200/80 hover:bg-[#e0f2fe] hover:border-sky-300 transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                위키백과${p.wikiLang === 'en' ? ' (영문)' : ''}</a>${lab}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const q = state.q.trim().toLowerCase();
+      const match = (p) => !q || [p.ko, p.en, p.desc, p.contrib, ...p.tags].join(' ').toLowerCase().includes(q);
+      const eras = state.era === 'all' ? ERAS : ERAS.filter((e) => e.key === state.era);
+      let n = 0, idx = 0;
+      containerEl.innerHTML = eras.map((er) => {
+        const list = PEOPLE.filter((p) => p.era === er.key && match(p));
+        n += list.length;
+        if (!list.length) return '';
+        return `
+          <section class="mb-10">
+            <div class="flex items-end justify-between gap-3 mb-4">
+              <div>
+                <p class="text-xs font-bold tracking-wider text-[#0284c7] uppercase">${escapeHTML(er.period)}</p>
+                <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-[#0f2942] tracking-tight">${escapeHTML(er.label)}</h2>
+                <p class="mt-1 text-xs sm:text-sm text-slate-500">${escapeHTML(er.desc)}</p>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-[#0284c7] border border-sky-100 tabular-nums shrink-0">${list.length}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${list.map((p) => card(p, idx++)).join('')}</div>
+          </section>`;
+      }).join('') || '<p class="text-center text-sm text-slate-500 py-12">검색 결과가 없습니다.</p>';
+      resultCountEl.textContent = `${n}명 표시 중`;
+    }
+
+    searchEl.addEventListener('input', () => { state.q = searchEl.value; render(); });
+    renderTabs();
+    render();
+  </script>
+</body>
+</html>
