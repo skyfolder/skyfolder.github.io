@@ -1412,8 +1412,8 @@
 
       
       const filtered = PUBLICATIONS_DATA.filter((p) => {
-        // 2004년 이전 제외
-        if (p.year < 2004) return false;
+        // 2010년 이전 제외
+        if (p.year < 2010) return false;
         
         if (state.tab !== 'all' && p.kind !== state.tab) return false;
         if (!filterObj.predicate(p)) return false;
