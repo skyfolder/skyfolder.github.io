@@ -1103,7 +1103,6 @@
         koreanTitle: null,
         authors: 'Park, C., Q. Li, D. Chen, D. Fu, and S. P. Sander'
       },
-<!-- 
       {
         id: 32,
         kind: 'conference',
@@ -1168,7 +1167,6 @@
         koreanTitle: null,
         authors: '이화운, 정우식, 이순환, 임헌호, 박창현'
       }
--->
     ];
 
     // Primary Tab Definitions
@@ -1412,7 +1410,11 @@
       const filterObj = SECONDARY_FILTERS.find((f) => f.key === state.filter) || SECONDARY_FILTERS[0];
       const q = state.search.trim().toLowerCase();
 
+      
       const filtered = PUBLICATIONS_DATA.filter((p) => {
+        // 2004년 이전 제외
+        if (p.year < 2004) return false;
+        
         if (state.tab !== 'all' && p.kind !== state.tab) return false;
         if (!filterObj.predicate(p)) return false;
 
