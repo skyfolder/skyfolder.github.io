@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수리대기과학 인터랙티브 | Skyfolder</title>
+<meta name="description" content="수리대기과학 교재의 바꿔 보기 실습: 지수와 로그, 미분, 적분, 선형근사, 경도풍, 온도풍, 온도이류를 슬라이더로 바꾸며 익힙니다.">
+<link rel="canonical" href="https://skyfolder.github.io/atmos_math.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Skyfolder">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="수리대기과학 인터랙티브">
+<meta property="og:description" content="교재의 그림을 직접 바꾸어 보는 수리대기과학 실습">
+<meta property="og:url" content="https://skyfolder.github.io/atmos_math.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--ink:#1e293b;--sub:#64748b;--line:#dbe2ea;--blue:#1d4ed8;--red:#c2410c;--bg:#f8fafc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{background:#0f172a;color:#fff;padding:26px 0 22px}
+.top a{color:#93c5fd;text-decoration:none;font-size:14px}
+.top h1{margin:6px 0 4px;font-size:28px}
+.top p{margin:0;color:#cbd5e1;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;padding:10px 0 6px;overflow-x:auto}
+.tabs button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:700;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toc{display:flex;gap:14px;overflow-x:auto;padding:0 0 9px;font-size:14px;white-space:nowrap}
+.toc a{text-decoration:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+.card h2{margin:0;font-size:20px}
+.card h2 small{color:var(--blue);margin-right:8px;font-size:16px}
+.lead{margin:4px 0 10px;color:#475569;font-size:15px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0 10px}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
+.ctl label{display:block;font-size:14px;margin:0 0 12px}
+.ctl .v{float:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--blue)}
+.ctl select{width:100%;font:inherit;font-size:14px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;margin-top:4px}
+.ctl button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:'Noto Sans KR',sans-serif;fill:#334155}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 18px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.out div{font-size:13px;color:var(--sub)}
+.out b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.say{margin:10px 0 0;font-size:15px}
+.try{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.try b{display:block}
+.try ol{margin:4px 0 0;padding-left:20px}
+.foot{color:var(--sub);font-size:13px;padding:10px 0 40px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:8px}.fig{order:-1}.card{padding:16px 14px}.top h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a href="index.html">← Skyfolder</a>
+<h1>수리대기과학 인터랙티브</h1>
+<p>교재의 ‘바꿔 보기’를 직접 해 보는 곳. 값을 바꾸면 그림과 계산이 함께 바뀝니다.</p>
+</div></div>
+<div class="bar"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div><div class="toc" id="toc"></div></div></div>
+<main class="wrap" id="main"></main>
+<div class="wrap foot">그림은 모두 식으로 계산한 개념 그림이며 실제 관측 자료가 아닙니다.</div>
+<script>
+'use strict';
+/* ---------- 상수와 도구 ---------- */
+const R=287, g=9.81, OM=7.292e-5, D2R=Math.PI/180, ln=Math.log, S60='#1d4ed8', RED='#c2410c', INK='#1e293b', GR='#94a3b8';
+const fmt=(x,n=1)=>{const s=(+x).toFixed(n);return (+s===0?(0).toFixed(n):s).replace('-','−')};
+const sci=(x,n=1)=>{if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));const m=(x/10**e).toFixed(n);const up=String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻').join('');return m.replace('-','−')+'×10'+up};
+const range=(a,b,n=160)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+const fcor=lat=>2*OM*Math.sin(lat*D2R);
+const vec=(s,d)=>[-s*Math.sin(d*D2R),-s*Math.cos(d*D2R)];   // 풍향(불어 오는 쪽) → 성분
+const DIR=['북','북북동','북동','동북동','동','동남동','남동','남남동','남','남남서','남서','서남서','서','서북서','북서','북북서'];
+const dirName=d=>DIR[Math.round(((d%360)+360)%360/22.5)%16];
+const fromDir=(u,v)=>((Math.atan2(-u,-v)/D2R)+360)%360;
+let uid=0;
+class Plot{
+  constructor(o){Object.assign(this,{x0:58,y0:14,w:300,h:250,xlog:false,ylog:false},o);this.s='';this.id='c'+(++uid);this.axes()}
+  X(x){const f=this.xlog?Math.log10:t=>t,[a,b]=this.x;return this.x0+(f(x)-f(a))/(f(b)-f(a))*this.w}
+  Y(y){const f=this.ylog?Math.log10:t=>t,[a,b]=this.y;return this.y0+this.h-(f(y)-f(a))/(f(b)-f(a))*this.h}
+  axes(){const b=this.y0+this.h;
+    this.s+=`<clipPath id="${this.id}"><rect x="${this.x0}" y="${this.y0}" width="${this.w}" height="${this.h}"/></clipPath>`;
+    (this.xt||[]).forEach(t=>{const x=this.X(t);this.s+=`<line x1="${x}" x2="${x}" y1="${this.y0}" y2="${b}" stroke="#eef2f6"/><text x="${x}" y="${b+17}" font-size="12" text-anchor="middle">${this.xf?this.xf(t):String(t).replace('-','−')}</text>`});
+    (this.yt||[]).forEach(t=>{const y=this.Y(t);this.s+=`<line x1="${this.x0}" x2="${this.x0+this.w}" y1="${y}" y2="${y}" stroke="#eef2f6"/><text x="${this.x0-7}" y="${y+4}" font-size="12" text-anchor="end">${this.yf?this.yf(t):String(t).replace('-','−')}</text>`});
+    this.s+=`<rect x="${this.x0}" y="${this.y0}" width="${this.w}" height="${this.h}" fill="none" stroke="#94a3b8"/>`;
+    if(this.xl)this.s+=`<text x="${this.x0+this.w/2}" y="${b+36}" font-size="13" text-anchor="middle">${this.xl}</text>`;
+    if(this.yl)this.s+=`<text transform="translate(${this.x0-42},${this.y0+this.h/2}) rotate(-90)" font-size="13" text-anchor="middle">${this.yl}</text>`}
+  raw(t){this.s+=`<g clip-path="url(#${this.id})">${t}</g>`;return this}
+  line(p,c=INK,w=2,d=''){const q=p.filter(a=>isFinite(a[0])&&isFinite(a[1])).map(a=>this.X(a[0]).toFixed(1)+','+Math.max(-2000,Math.min(3000,this.Y(a[1]))).toFixed(1)).join(' ');return this.raw(`<polyline points="${q}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" stroke-linejoin="round"/>`)}
+  dot(x,y,c=RED,r=5){return this.raw(`<circle cx="${this.X(x)}" cy="${this.Y(y)}" r="${r}" fill="#fff" stroke="${c}" stroke-width="2.5"/>`)}
+  rect(a,b,c,d,f,st='none'){const x=Math.min(this.X(a),this.X(b)),y=Math.min(this.Y(c),this.Y(d));return this.raw(`<rect x="${x}" y="${y}" width="${Math.abs(this.X(a)-this.X(b))}" height="${Math.abs(this.Y(c)-this.Y(d))}" fill="${f}" stroke="${st}" stroke-width=".7"/>`)}
+  text(x,y,t,c='#334155',a='start',dx=0,dy=0,z=13){this.s+=`<text x="${this.X(x)+dx}" y="${this.Y(y)+dy}" font-size="${z}" text-anchor="${a}" style="fill:${c}" font-weight="500" paint-order="stroke" stroke="#fff" stroke-width="4">${t}</text>`;return this}
+  arrow(a,b,c=INK,w=3){const x1=this.X(a[0]),y1=this.Y(a[1]),x2=this.X(b[0]),y2=this.Y(b[1]),L=Math.hypot(x2-x1,y2-y1);if(L<2)return this;const ux=(x2-x1)/L,uy=(y2-y1)/L,k=Math.min(12,L*.6);
+    return this.raw(`<line x1="${x1}" y1="${y1}" x2="${x2-ux*k*.8}" y2="${y2-uy*k*.8}" stroke="${c}" stroke-width="${w}"/><polygon points="${x2},${y2} ${x2-ux*k-uy*k*.42},${y2-uy*k+ux*k*.42} ${x2-ux*k+uy*k*.42},${y2-uy*k-ux*k*.42}" fill="${c}"/>`)}
+}
+const svg=(w,h,...p)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="계산한 그림">${p.map(q=>q.s||q).join('')}</svg>`;
+const PT=[1000,850,700,500,300,200,100];
+const r_=(k,name,min,max,step,val,show)=>({k,name,min,max,step,val,show});
+const s_=(k,name,opts,val)=>({k,name,opts,val});
+
+/* ---------- 실습 ---------- */
+const LABS=[
+{id:'1-1',ch:1,t:'지수함수와 로그',lead:'두 기압의 비율이 같으면 두께도 같다. 로그 눈금에서는 그 간격이 같아 보인다.',eq:'z=H\\ln\\frac{p_0}{p},\\qquad \\Delta z=H\\ln\\frac{p_1}{p_2}',
+ c:[r_('a','아래 기압 p₁',150,1000,10,1000,v=>v+' hPa'),r_('b','위 기압 p₂',50,1000,10,500,v=>v+' hPa'),r_('H','척도고도 H',6,9,.1,8,v=>fmt(v)+' km')],
+ f(o){const a=Math.max(o.a,o.b),b=Math.min(o.a,o.b),z=p=>o.H*ln(1000/p);
+  const P=new Plot({w:270,x:[0,1000],y:[0,25],xt:[0,250,500,750,1000],yt:[0,5,10,15,20,25],xl:'기압 (hPa)',yl:'높이 (km)'});
+  P.rect(0,1000,z(a),z(b),'#dbeafe').line(range(0,25).map(h=>[1000*Math.exp(-h/o.H),h])).dot(a,z(a),S60).dot(b,z(b));
+  const rul=(x0,t,F)=>{let s=`<text x="${x0}" y="300" font-size="13" text-anchor="middle">${t}</text><line x1="${x0}" x2="${x0}" y1="14" y2="264" stroke="#94a3b8" stroke-width="2"/><line x1="${x0}" x2="${x0}" y1="${F(a)}" y2="${F(b)}" stroke="#1d4ed8" stroke-width="7"/>`;[1000,500,250,125,62.5].forEach(p=>{s+=`<line x1="${x0-6}" x2="${x0+6}" y1="${F(p)}" y2="${F(p)}" stroke="#334155"/><text x="${x0+11}" y="${F(p)+4}" font-size="11">${p}</text>`});return s};
+  const F1=p=>14+250*p/1000,F2=p=>264-250*ln(1000/p)/ln(20);
+  return{s:svg(500,312,P,rul(385,'보통 눈금',F1),rul(452,'로그 눈금',F2)),o:[['비율 p₁/p₂',fmt(a/b,2)],['ln(p₁/p₂)',fmt(ln(a/b),3)],['두께 Δz',fmt(o.H*ln(a/b),2)+' km']],m:`${a} hPa에서 ${b} hPa까지의 두께는 두 기압의 차 ${a-b} hPa가 아니라 비율 ${fmt(a/b,2)}로 정해진다.`}},
+ q:['1000→500 hPa와 400→200 hPa의 두께를 비교한다. 로그 눈금의 파란 막대 길이는 어떠한가.','척도고도를 줄이면(공기가 차가워지면) 같은 비율의 두께가 어떻게 변하는가.']},
+
+{id:'1-2',ch:1,t:'할선에서 접선으로',lead:'두 점의 간격을 줄이면 평균 변화율이 한 값에 다가간다. 그 값이 도함수이다.',eq:'\\frac{dp}{dz}=\\lim_{\\Delta z\\to0}\\frac{p(z+\\Delta z)-p(z)}{\\Delta z}=-\\frac pH',
+ c:[r_('z','기준 높이 z',0,10,.1,3,v=>fmt(v)+' km'),r_('e','간격 Δz',-2,.9,.01,.85,v=>fmt(10**v,10**v<.1?3:2)+' km')],
+ f(o){const H=8,p=z=>1000*Math.exp(-z/H),d=10**o.e,m=(p(o.z+d)-p(o.z))/d,t=-p(o.z)/H;
+  const P=new Plot({w:400,x:[0,18],y:[0,1050],xt:[0,3,6,9,12,15,18],yt:[0,250,500,750,1000],xl:'높이 (km)',yl:'기압 (hPa)'});
+  P.line(range(0,18).map(z=>[z,p(z)])).line([[0,p(o.z)-t*o.z],[18,p(o.z)+t*(18-o.z)]],GR,2).line([[0,p(o.z)-m*o.z],[18,p(o.z)+m*(18-o.z)]],S60,2,'7 5').dot(o.z,p(o.z),S60).dot(o.z+d,p(o.z+d));
+  return{s:svg(480,312,P),o:[['할선의 기울기',fmt(m,2)+' hPa/km'],['접선의 기울기',fmt(t,2)+' hPa/km'],['차이',fmt(Math.abs(m-t),3)+' hPa/km']],m:'파란 파선이 할선, 회색 선이 접선이다.'}},
+ q:['Δz를 절반으로 줄일 때마다 차이도 거의 절반이 되는지 확인한다.','기준 높이를 올리면 기울기의 크기가 작아진다. 기압에 비례하는지 확인한다.']},
+
+{id:'1-3',ch:1,t:'직사각형을 모아 적분하기',lead:'기온이 높이에 따라 내려가는 대기에서 1/T를 더해 5 km, 10 km 위의 기압을 구한다.',eq:'\\ln\\frac{p}{p_s}=-\\frac gR\\int_0^z\\frac{dz\'}{T_s-\\Gamma z\'}=\\frac{g}{R\\Gamma}\\ln\\frac{T_s-\\Gamma z}{T_s}',
+ c:[r_('n','직사각형의 수 N',1,40,1,4,v=>v+'개'),r_('G','기온감률 Γ',0,9.8,.1,6.5,v=>fmt(v)+' K/km'),r_('Z','높이 z',1,12,.5,10,v=>fmt(v)+' km')],
+ f(o){const T=288,F=z=>1000/(T-o.G*z),w=o.Z/o.n;let sum=0;
+  const P=new Plot({w:400,x:[0,12],y:[0,6],xt:[0,2,4,6,8,10,12],yt:[0,1,2,3,4,5,6],xl:'높이 (km)',yl:'1/T (10⁻³ K⁻¹)'});
+  for(let i=0;i<o.n;i++){const v=F(i*w);sum+=v*w;P.rect(i*w,(i+1)*w,0,v,'#dbeafe','#60a5fa')}
+  P.line(range(0,12).map(z=>[z,F(z)]));
+  const ex=o.G<.001?o.Z*1000/T:ln(T/(T-o.G*o.Z))/o.G*1000,pp=I=>1000*Math.exp(-g/R*I);
+  return{s:svg(480,312,P),o:[['직사각형의 합',fmt(sum,2)],['참값',fmt(ex,2)],['합으로 구한 기압',fmt(pp(sum),1)+' hPa'],['참값의 기압',fmt(pp(ex),1)+' hPa']],m:`상대오차는 ${fmt((ex-sum)/ex*100,2)}%이다. 지표 기온은 288 K, 지표 기압은 1000 hPa로 놓았다.`}},
+ q:['N을 두 배로 늘리면 오차가 어떻게 줄어드는가.','Γ를 0으로 바꾸면 직사각형 하나로도 참값이 된다. 까닭을 말한다.','Γ를 키우면 같은 높이의 기압이 높아지는가, 낮아지는가.']},
+
+{id:'1-4',ch:1,t:'테일러 급수의 차수',lead:'항을 하나씩 더하며 근사가 잘 맞는 범위가 넓어지는 모습을 살펴본다.',eq:'f(x)=f(0)+f\'(0)x+\\frac{f\'\'(0)}{2!}x^2+\\cdots',
+ c:[s_('k','함수',[['e','e⁻ˣ'],['s','sin x'],['l','ln(1+x)'],['r','√(1+x)']],'e'),r_('n','차수',0,7,1,1,v=>v+'차'),r_('x','확인할 x',0,2.5,.01,.5,v=>fmt(v,2))],
+ f(o){const D={e:[x=>Math.exp(-x),n=>(n%2?-1:1)/[1,1,2,6,24,120,720,5040][n]],s:[Math.sin,n=>n%2?((n-1)/2%2?-1:1)/[1,1,2,6,24,120,720,5040][n]:0],l:[x=>ln(1+x),n=>n?(n%2?1:-1)/n:0],r:[x=>Math.sqrt(1+x),n=>[1,.5,-.125,.0625,-5/128,7/256,-21/1024,33/2048][n]]}[o.k];
+  const A=x=>{let s=0;for(let n=o.n;n>=0;n--)s=s*x+D[1](n);return s},y=o.k==='r'?[0,2.6]:o.k==='e'?[-1,1.5]:[-.5,2];
+  const P=new Plot({w:400,x:[0,2.5],y,xt:[0,.5,1,1.5,2,2.5],yt:o.k==='r'?[0,.5,1,1.5,2,2.5]:o.k==='e'?[-1,-.5,0,.5,1,1.5]:[-.5,0,.5,1,1.5,2],xl:'x',yl:'값'});
+  P.line(range(0,2.5).map(x=>[x,D[0](x)]),INK,2.5).line(range(0,2.5).map(x=>[x,A(x)]),S60,2,'7 5').dot(o.x,D[0](o.x),INK).dot(o.x,A(o.x),S60);
+  const e=A(o.x)-D[0](o.x);
+  return{s:svg(480,312,P),o:[['참값',fmt(D[0](o.x),4)],['근삿값',fmt(A(o.x),4)],['오차',fmt(e,4)],['상대오차',Math.abs(D[0](o.x))<1e-9?'–':fmt(Math.abs(e/D[0](o.x))*100,2)+'%']],m:o.k==='l'&&o.x>1?'ln(1+x)의 급수는 x가 1보다 크면 차수를 올려도 참값에 다가가지 않는다.':'검은 선이 참값, 파란 파선이 근사이다.'}},
+ q:['e⁻ˣ의 1차 근사가 1% 안에서 맞는 x의 최댓값을 찾는다. x=z/H이면 높이로는 몇 m인가.','x를 절반으로 줄이면 1차 근사의 오차가 약 4분의 1이 되는지 확인한다.','ln(1+x)에서 x=2로 놓고 차수를 올려 본다.']},
+
+{id:'1-5',ch:1,t:'경도풍의 두 근',lead:'이차방정식의 두 근 가운데 자연에서 부는 바람을 고르고, 근이 사라지는 한계를 찾는다.',eq:'\\frac{V^2}{R}+fV-fV_g=0,\\qquad V=-\\frac{fR}{2}\\pm\\sqrt{\\frac{f^2R^2}{4}+fRV_g}',
+ c:[s_('k','기압계',[['1','저기압 (R > 0)'],['-1','고기압 (R < 0)']],'-1'),r_('R','반지름 |R|',200,2000,50,1000,v=>v+' km'),r_('V','지균풍 V_g',1,50,.5,15,v=>fmt(v)+' m/s')],
+ f(o){const f=1e-4,Q=+o.k*o.R*1e3,D=f*f*Q*Q/4+f*Q*o.V,F=v=>(v*v/Q+f*v-f*o.V)*1e3,lo=+o.k>0;
+  const xm=lo?[-120,60]:[0,Math.max(60,f*o.R*1e3*1.15)],ys=lo?[-5,7]:[-6,4];
+  const st=lo?[-120,-90,-60,-30,0,30,60]:range(0,Math.floor(xm[1]/20)*20,Math.floor(xm[1]/20)).filter((_,i,a)=>a.length<9||i%2===0);
+  const P=new Plot({w:400,x:xm,y:ys,xt:st,yt:lo?[-4,-2,0,2,4,6]:[-6,-4,-2,0,2,4],xl:'V (m/s)',yl:'F(V) (10⁻³ m/s²)'});
+  if(lo)P.rect(-120,0,-5,7,'#f1f5f9');
+  P.line([[xm[0],0],[xm[1],0]],GR,1.5).line(range(...xm).map(v=>[v,F(v)]));let out,m;
+  const lim=f*o.R*1e3/4;
+  if(D<0){out=[['근','없음'],['지균풍의 한계 f|R|/4',fmt(lim)+' m/s']];m='곡선이 0에 닿지 않는다. 이 기압경도를 가진 고기압은 균형을 이룰 수 없다.'}
+  else{const s=Math.sqrt(D),a=-f*Q/2+s,b=-f*Q/2-s,ok=lo?a:b,no=lo?b:a;P.dot(ok,0,S60,6).dot(no,0,GR,5);
+   out=[['실제로 부는 바람',fmt(ok)+' m/s'],['버리는 근',fmt(no)+' m/s'],['V / V_g',fmt(ok/o.V,2)]];if(!lo)out.push(['한계 f|R|/4',fmt(lim)+' m/s']);
+   m=lo?'음수인 근은 속력이 될 수 없으므로 버린다. 저기압의 바람은 지균풍보다 약하다.':'V_g가 0으로 갈 때 0이 되는 근을 고른다. 고기압의 바람은 지균풍보다 강하다.'}
+  return{s:svg(480,312,P),o:out,m:m+' f는 10⁻⁴ s⁻¹로 놓았다.'}},
+ q:['고기압에서 V_g를 조금씩 키운다. 두 근이 만날 때 V는 V_g의 몇 배인가.','고기압의 반지름을 줄이면 한계가 어떻게 되는가. 고기압 중심에서 바람이 약한 까닭과 이어 본다.','저기압에서 반지름을 크게 하면 V가 V_g에 다가가는지 확인한다.']},
+
+{id:'1-6',ch:1,t:'최대 풍속을 찾아서',lead:'점을 옮기며 접선의 기울기가 양에서 음으로 바뀌는 곳을 찾는다.',eq:'V(r)=\\frac{2V_mr_mr}{r_m^2+r^2},\\qquad \\frac{dV}{dr}=2V_mr_m\\frac{r_m^2-r^2}{(r_m^2+r^2)^2}',
+ c:[r_('r','중심에서의 거리 r',0,300,1,20,v=>v+' km'),r_('m','최대풍속반경 r_m',15,120,1,50,v=>v+' km'),r_('V','최대 풍속 V_m',15,80,1,50,v=>v+' m/s')],
+ f(o){const F=r=>2*o.V*o.m*r/(o.m**2+r*r),d=2*o.V*o.m*(o.m**2-o.r**2)/(o.m**2+o.r**2)**2,v=F(o.r);
+  const P=new Plot({w:400,x:[0,300],y:[0,90],xt:[0,50,100,150,200,250,300],yt:[0,20,40,60,80],xl:'r (km)',yl:'풍속 (m/s)'});
+  P.line([[o.m,0],[o.m,90]],GR,1.5,'3 4').line(range(0,300).map(r=>[r,F(r)])).line([[o.r-45,v-45*d],[o.r+45,v+45*d]],S60,2.5).dot(o.r,v);
+  return{s:svg(480,312,P),o:[['풍속',fmt(v)+' m/s'],['기울기',fmt(d,3)+' (m/s)/km'],['V / V_m',fmt(v/o.V,2)]],m:Math.abs(o.r-o.m)<.6?'기울기가 0이다. 안쪽에서는 양, 바깥쪽에서는 음이므로 이곳이 최대이다.':d>0?'바깥으로 갈수록 바람이 강해지는 구간이다.':'바깥으로 갈수록 바람이 약해지는 구간이다.'}},
+ q:['기울기가 0이 되는 r을 찾고 r_m과 비교한다.','풍속이 최댓값의 절반인 두 거리를 찾는다. 두 거리의 곱은 얼마인가.']},
+
+{id:'1-7',ch:1,t:'로스비 수와 크기 정도',lead:'속력과 규모를 바꾸어, 코리올리 힘을 무시해도 되는 운동과 무시하면 안 되는 운동을 가른다.',eq:'Ro=\\frac{U^2/L}{fU}=\\frac{U}{fL}',
+ c:[r_('u','속력 U',-1,2,.01,1,v=>fmt(10**v,10**v<10?1:0)+' m/s'),r_('l','규모 L',-1,7,.01,6,v=>10**v<1000?fmt(10**v,10**v<10?1:0)+' m':fmt(10**v/1e3,10**v<1e4?1:0)+' km'),r_('a','위도',5,90,1,45,v=>v+'°')],
+ f(o){const U=10**o.u,L=10**o.l,f=fcor(o.a),Ro=U/(f*L),A=U*U/L,B=f*U,lg=v=>Math.log10(v);
+  const P=new Plot({w:400,x:[-1,7],y:[-1,2],xt:[0,1,2,3,4,5,6,7],yt:[-1,0,1,2],xf:t=>({0:'1 m',1:'10 m',2:'100 m',3:'1 km',4:'10 km',5:'100 km',6:'1000 km',7:'10⁴ km'})[t],yf:t=>({'-1':'0.1','0':'1','1':'10','2':'100'})[t],xl:'규모 L',yl:'속력 U (m/s)'});
+  const e=lg(f);P.raw(`<polygon points="${[[-1-0,-1],[-1,2],[2-e-1,2],[-1-e-1,-1]].map(q=>P.X(q[0])+','+P.Y(q[1])).join(' ')}" fill="#ffedd5"/><polygon points="${[[7,-1],[7,2],[2-e+1,2],[-1-e+1,-1]].map(q=>P.X(q[0])+','+P.Y(q[1])).join(' ')}" fill="#dbeafe"/>`);
+  P.line([[-1-e,-1],[2-e,2]],INK,2,'6 5');P.text(-.7,.55,'Ro > 10: 자전 무시',RED,'start',0,0,12).text(6.9,-.75,'Ro < 0.1: 지균',S60,'end',0,0,12);
+  [['욕조',-.3,-1+.15],['토네이도',2,2-.03],['태풍 눈벽',4.7,1.7],['해풍',4.7,.7],['종관 저기압',6,1]].forEach(q=>{P.raw(`<circle cx="${P.X(q[1])}" cy="${P.Y(q[2])}" r="3.5" fill="#64748b"/>`);P.text(q[1],q[2],q[0],'#475569',q[1]===6?'middle':'start',q[1]===6?0:6,q[2]>1.9?12:q[1]===6?22:-5,11)});P.dot(o.l,o.u,RED,7);
+  return{s:svg(480,312,P),o:[['로스비 수',Ro>=1000||Ro<.01?sci(Ro):fmt(Ro,Ro<10?2:0)],['관성력 U²/L',sci(A)+' m/s²'],['코리올리 힘 fU',sci(B)+' m/s²']],m:Ro>10?'코리올리 힘을 무시할 수 있다.':Ro<.1?'관성력을 무시할 수 있다. 지균 균형이 잘 맞는다.':'두 힘을 모두 남겨야 한다.'}},
+ q:['토네이도(100 m/s, 100 m)의 로스비 수를 구한다.','종관 저기압을 저위도로 옮기면 지균 균형이 어떻게 되는가.','욕조의 물이 지구 자전을 느끼려면 규모가 얼마나 커야 하는가.']},
+
+{id:'10-1',ch:10,t:'기온경도와 바람의 연직 변화',lead:'남북 기온경도가 바람을 위로 갈수록 강하게 하거나 약하게 한다. 온도풍은 두 고도의 지균풍의 차이이다.',eq:'\\frac{\\partial u_g}{\\partial\\ln p}=\\frac Rf\\left(\\frac{\\partial T}{\\partial y}\\right)_p,\\qquad u_g(p)=u_g(p_0)-\\frac Rf\\frac{\\partial T}{\\partial y}\\ln\\frac{p_0}{p}',
+ c:[s_('h','반구',[['1','북반구 (f > 0)'],['-1','남반구 (f < 0)']],'1'),r_('a','위도',20,70,1,45,v=>v+'°'),r_('T','∂T/∂y',-1.5,1.5,.05,-1,v=>fmt(v,2)+' K/100 km'),r_('u','1000 hPa 지균풍',-20,20,1,5,v=>fmt(v,0)+' m/s'),s_('x','세로축',[['1','ln p 눈금'],['0','p 눈금']],'1')],
+ f(o){const f=+o.h*fcor(o.a),G=o.T*1e-5,u=p=>o.u-R/f*G*ln(1000/p);
+  const P=new Plot({w:400,h:270,x:[-60,80],y:[1000,200],ylog:o.x==='1',xt:[-60,-40,-20,0,20,40,60,80],yt:[1000,850,700,500,300,200],xl:'동서 지균풍 u (m/s), 양수가 서풍',yl:'기압 (hPa)'});
+  P.line([[0,1000],[0,200]],GR,1.5).line([[o.u,1000],[o.u,200]],GR,1.5,'3 4').line(range(1000,200).map(p=>[u(p),p]),INK,2.5);
+  [850,700,500,300].forEach(p=>{P.arrow([0,p],[u(p),p],'#475569',2)});P.arrow([o.u,250],[u(250),250],RED,4).text((o.u+u(250))/2,250,'온도풍',RED,'middle',0,-9,12);
+  const t=u(250)-o.u;return{s:svg(480,332,P),o:[['f',sci(f,2)+' s⁻¹'],['250 hPa 지균풍',fmt(u(250))+' m/s'],['1000–250 hPa 온도풍',fmt(t)+' m/s']],m:Math.abs(t)<.05?'기온경도가 없으면(순압) 지균풍이 고도에 따라 변하지 않는다.':t>0?'위로 갈수록 서풍 성분이 커진다.':'위로 갈수록 동풍 성분이 커진다.'}},
+ q:['남반구로 바꾸고 ∂T/∂y를 양수(남쪽 극이 춥다)로 놓는다. 위로 갈수록 서풍이 강해지는가.','1000 hPa 지균풍을 −10 m/s로 놓는다. 상층의 바람과 온도풍의 크기가 같지 않다는 것을 확인한다.','세로축을 p로 바꾸면 직선이 휘어 보인다. 까닭을 말한다.']},
+
+{id:'10-2',ch:10,t:'두 바람으로 기온경도 구하기',lead:'아래층과 위층의 바람만으로 층 평균 기온이 어느 쪽으로 높아지는지 구한다.',eq:'\\mathbf V_T=\\mathbf V_{g2}-\\mathbf V_{g1},\\qquad |\\nabla\\overline T|=\\frac{f\\,|\\mathbf V_T|}{R\\ln(p_1/p_2)}',
+ c:[r_('d1','아래층 풍향',0,355,5,270,v=>v+'° '+dirName(v)+'풍'),r_('s1','아래층 풍속',0,30,1,10,v=>v+' m/s'),r_('d2','위층 풍향',0,355,5,245,v=>v+'° '+dirName(v)+'풍'),r_('s2','위층 풍속',0,30,1,27,v=>v+' m/s'),s_('p','층',[['1000,500','1000–500 hPa'],['850,500','850–500 hPa'],['850,700','850–700 hPa']],'1000,500')],
+ f(o){return tri(o,1e-4,false)},
+ q:['두 바람을 같게 놓으면 기온경도가 0이 되는지 확인한다.','풍향은 같고 풍속만 다르게 놓는다. 등온선은 바람과 어떤 관계인가.','2013년 제3문 2): 서풍 20 m/s에 북쪽을 향하는 온도풍 약 20 m/s가 더해지면 위층은 남서풍 28 m/s이다. 이 값을 넣어 경도가 1 K/100 km인지 확인한다.']},
+
+{id:'10-3',ch:10,t:'순전·반전과 온도이류',lead:'위로 갈수록 바람이 도는 방향만 살펴보면 온난이류인지 한랭이류인지 알 수 있다.',eq:'-\\overline{\\mathbf V}_g\\cdot\\nabla\\overline T=-\\frac{f}{R\\ln(p_1/p_2)}\\,\\mathbf k\\cdot(\\mathbf V_1\\times\\mathbf V_2)',
+ c:[s_('h','반구',[['1','북반구'],['-1','남반구']],'1'),r_('d1','850 hPa 풍향',0,355,5,180,v=>v+'° '+dirName(v)+'풍'),r_('s1','850 hPa 풍속',0,30,1,6,v=>v+' m/s'),r_('d2','500 hPa 풍향',0,355,5,270,v=>v+'° '+dirName(v)+'풍'),r_('s2','500 hPa 풍속',0,30,1,15,v=>v+' m/s')],
+ f(o){o.p='850,500';return tri(o,+o.h*1e-4,true)},
+ q:['500 hPa 풍향을 돌려 온도이류의 부호가 바뀌는 순간을 찾는다. 그때 두 풍향은 어떤 관계인가.','2025년 제2문: 850 hPa 120° 3 m/s, 500 hPa 210° 5 m/s로 놓고 온난이류인지 확인한다(원문은 3√3 ≈ 5.2 m/s).','남반구로 바꾸면 순전과 반전의 뜻이 어떻게 달라지는가.']},
+
+{id:'10-4',ch:10,t:'키 큰 기압계, 키 작은 기압계',lead:'중심의 기온이 주위보다 높은지 낮은지에 따라 기압계가 위로 갈수록 약해지거나 강해진다.',eq:'V_g(p_2)=V_g(p_1)+\\frac Rf\\ln\\frac{p_1}{p_2}\\,\\frac{\\partial\\overline T}{\\partial r}',
+ c:[r_('V','850 hPa 접선 바람',-20,30,1,15,v=>fmt(v,0)+' m/s'),r_('d','중심 − 주위 기온',-6,6,.5,3,v=>(v>0?'+':'')+fmt(v)+' K')],
+ f(o){const f=1e-4,G=-o.d/5e5,V=p=>o.V+R/f*ln(850/p)*G,lev=[850,700,500,350,250];
+  let a='';const x0=20,w=240,s=400,cx=x0+w/2;lev.forEach((p,i)=>{const y=262-i*52,A=-V(p)*f*4e5/g*Math.exp(.5)*(4e5/5e5)*.75;const pts=range(-1200,1200,60).map(r=>`${cx+r/1200*w/2},${(y-Math.max(-75,Math.min(48,A*.42))*Math.exp(-r*r/(2*s*s))).toFixed(1)}`).join(' ');a+=`<line x1="${x0}" x2="${x0+w}" y1="${y}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="2 4"/><polyline points="${pts}" fill="none" stroke="${INK}" stroke-width="2"/><text x="${x0+w+4}" y="${y+4}" font-size="11">${p}</text>`});
+  a+=`<text x="${cx}" y="312" font-size="13" text-anchor="middle">등압면의 높낮이 (과장)</text><text x="${cx}" y="18" font-size="13" font-weight="700" text-anchor="middle" style="fill:${o.d>0?RED:S60}">${o.d>0?'온난핵':o.d<0?'한랭핵':'기온 차 없음'}</text>`;
+  const P=new Plot({x0:345,w:180,h:262,x:[-50,60],y:[850,250],ylog:true,xt:[-40,-20,0,20,40,60],yt:lev,xl:'접선 바람 (m/s), 양수가 저기압성'});
+  P.line([[0,850],[0,250]],GR,1.5).line(range(850,250).map(p=>[V(p),p]),INK,2.5).dot(V(850),850,S60).dot(V(250),250);
+  const lo=o.V>0,up=Math.abs(V(250))>Math.abs(o.V)&&V(250)*o.V>0,z=o.V*G<0?850*Math.exp(-Math.abs(o.V/(R/f*G))):0;
+  const kind=o.V===0||o.d===0?'기온 차나 하층 바람이 0이면 키를 나눌 수 없다.':`${up?'키 큰':'키 작은'} ${lo?'저기압':'고기압'}. ${up?'위로 갈수록 강해진다.':z>250?`${fmt(z,0)} hPa에서 바람이 0이 되고 그 위에서는 ${lo?'고기압성':'저기압성'}으로 바뀐다.`:'위로 갈수록 약해지지만 250 hPa까지 남아 있다.'}`;
+  return{s:svg(540,322,a,P),o:[['850 hPa',fmt(o.V,0)+' m/s'],['500 hPa',fmt(V(500))+' m/s'],['250 hPa',fmt(V(250))+' m/s']],m:kind+' 중심에서 500 km 떨어진 곳의 지균풍이며 f는 10⁻⁴ s⁻¹로 놓았다.'}},
+ q:['저기압(양수)에서 기온 차의 부호를 바꾸어 키 큰 저기압과 키 작은 저기압을 만든다.','850 hPa 바람을 −10 m/s로 놓고 중심을 따뜻하게 한다. 북태평양 고기압처럼 위로 갈수록 강해지는가.','태풍처럼 하층 바람을 30 m/s로 키우면 온난핵이어도 저기압성 바람이 상층까지 남는지 확인한다.']},
+
+{id:'10-5',ch:10,t:'바람이 가장 강한 고도',lead:'기온경도의 부호가 바뀌는 고도에서 바람이 가장 강하다. 기온경도가 일정하면 최댓값이 없다.',eq:'\\frac{\\partial T}{\\partial y}=-\\alpha p^2+\\beta p,\\qquad p_{\\max}=\\frac\\beta\\alpha,\\qquad u_{\\max}=\\frac{R\\alpha}{2f}(p_s-p_{\\max})^2',
+ c:[r_('a','α (10⁻¹⁵ K m⁻¹ Pa⁻²)',1,6,.1,4,v=>fmt(v)),r_('b','β (10⁻¹⁰ K m⁻¹ Pa⁻¹)',0,2,.05,1,v=>fmt(v,2)),s_('k','비교',[['1','일정한 경도와 비교'],['0','비교하지 않음']],'1')],
+ f(o){const al=o.a*1e-15,be=o.b*1e-10,ps=1e5,f=1e-4,G=p=>(-al*p*p+be*p)*1e6,u=p=>R/f*(be*(p-ps)-al/2*(p*p-ps*ps)),pj=be/al,ok=pj>5e3&&pj<ps;
+  const yt=[1000,800,600,400,200],A=new Plot({w:180,h:262,x:[-60,20],y:[1000,50],xt:[-60,-40,-20,0,20],yt,xl:'∂T/∂y (K/1000 km)',yl:'기압 (hPa)'}),B=new Plot({x0:320,w:200,h:262,x:[-20,80],y:[1000,50],xt:[-20,0,20,40,60,80],yt,xl:'u (m/s)'}),q=range(50,1000);
+  A.line([[0,1000],[0,50]],GR,1.5);B.line([[0,1000],[0,50]],GR,1.5);
+  if(o.k==='1'){A.line([[-10,1000],[-10,50]],S60,2,'6 5');B.line(q.map(p=>[R/f*1e-5*ln(1000/p),p]),S60,2,'6 5')}
+  A.line(q.map(p=>[G(p*100),p]),INK,2.5);B.line(q.map(p=>[u(p*100),p]),INK,2.5);
+  if(ok){A.line([[-60,pj/100],[20,pj/100]],RED,1.2,'3 4').dot(0,pj/100);B.line([[-20,pj/100],[80,pj/100]],RED,1.2,'3 4').dot(u(pj),pj/100)}
+  return{s:svg(540,322,A,B),o:[['p_max = β/α',pj>0?fmt(pj/100,0)+' hPa':'없음'],['최대 풍속',ok?fmt(u(pj))+' m/s':'–'],['500 hPa 지균풍',fmt(u(5e4))+' m/s']],m:ok?'빨간 점선이 기온경도의 부호가 바뀌는 고도이다. 바로 그 고도에서 바람이 가장 강하다.':pj>=ps?'부호가 지표 아래에서 바뀌는 셈이어서 대류권에 최댓값이 없다.':'그림의 범위 안에서는 기온경도의 부호가 바뀌지 않아 바람이 위로 갈수록 계속 강해진다.'}},
+ q:['β를 0.8로 줄인다. 바람이 가장 강한 고도와 풍속은 어떻게 변하는가.','β를 0으로 놓으면 최댓값이 사라진다. 까닭을 기온경도의 부호로 설명한다.','파란 파선(일정한 경도)의 바람은 위로 갈수록 어떻게 되는가. 실제 대기와 무엇이 다른가.']}
+];
+/* 온도풍 삼각형 (10-2, 10-3) */
+function tri(o,f,adv){
+  const [p1,p2]=o.p.split(',').map(Number),L=ln(p1/p2),A=vec(o.s1,o.d1),B=vec(o.s2,o.d2),T=[B[0]-A[0],B[1]-A[1]],m=Math.hypot(...T),k=f/(R*L),G=[k*T[1],-k*T[0]],gm=Math.hypot(...G);
+  const M=Math.max(8,...[A,B].flat().map(Math.abs))*1.25,P=new Plot({x0:40,w:270,h:270,x:[-M,M],y:[-M,M]});
+  P.line([[-M,0],[M,0]],'#e2e8f0',1).line([[0,-M],[0,M]],'#e2e8f0',1);
+  if(m>.3){const d=[T[0]/m,T[1]/m],n=[G[0]/gm,G[1]/gm];
+    for(let i=-6;i<=6;i++){const c=[A[0]+n[0]*i*M/3.2,A[1]+n[1]*i*M/3.2];P.line([[c[0]-3*M*d[0],c[1]-3*M*d[1]],[c[0]+3*M*d[0],c[1]+3*M*d[1]]],'#94a3b8',1.2,'6 5')}
+    P.text(n[0]*M*.78,n[1]*M*.78,'고온',RED,'middle',0,4).text(-n[0]*M*.78,-n[1]*M*.78,'저온',S60,'middle',0,4);
+    P.arrow(A,B,'#ea580c',3)}
+  P.arrow([0,0],A,'#64748b',3).arrow([0,0],B,INK,4);
+  const tag=(v,s,t,c)=>{if(s>0)P.text(...v,t+' hPa',c,'middle',v[0]/s*26,-v[1]/s*15+(Math.abs(v[1])<.35*s?(v===A?18:-8):4),12)};tag(A,o.s1,p1,'#475569');tag(B,o.s2,p2,INK);
+  let l='<g font-size="13">';[['#64748b','아래층 지균풍'],[INK,'위층 지균풍'],['#ea580c','온도풍 (차이)']].forEach((q,i)=>{l+=`<line x1="330" x2="356" y1="${40+i*24}" y2="${40+i*24}" stroke="${q[0]}" stroke-width="4"/><text x="364" y="${44+i*24}">${q[1]}</text>`});l+=`<line x1="330" x2="356" y1="112" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/><text x="364" y="116">층 평균 등온선</text></g>`;
+  const cr=A[0]*B[1]-A[1]*B[0],ad=-k*cr*86400,wd=(Math.atan2(G[0],G[1])/D2R+360)%360,out=[['온도풍',fmt(m)+' m/s'],['기온경도',fmt(gm*1e5,2)+' K/100 km']];
+  let msg=m<.3?'두 바람이 거의 같아 층 평균 기온이 고르다.':`기온은 ${dirName(wd)}쪽으로 갈수록 높아진다.`;
+  if(adv){let t=((o.d2-o.d1+540)%360)-180;const still=o.s1===0||o.s2===0||Math.abs(cr)<1e-6;const turn=still?'돌지 않음':t>0?'시계방향 (순전)':'반시계방향 (반전)';
+    out.push(['온도이류',(ad>0&&!still?'+':'')+fmt(still?0:ad)+' K/일'],['위로 갈수록',turn]);msg=still?'바람이 등온선에 나란하거나 바람이 없어 온도이류가 0이다.':ad>0?'기온이 높은 쪽에서 불어 온다. 온난이류이다.':'기온이 낮은 쪽에서 불어 온다. 한랭이류이다.'}
+  return{s:svg(480,296,P,l),o:out,m:msg+(adv?` |f|는 10⁻⁴ s⁻¹로 놓았다.`:' f는 10⁻⁴ s⁻¹(북반구)로 놓았다.')}
+}
+/* ---------- 화면 만들기 ---------- */
+const CH={1:'1장 함수, 미분, 적분',10:'10장 온도풍'},main=document.getElementById('main'),tabs=document.getElementById('tabs'),toc=document.getElementById('toc');
+let cur=null;
+function card(L){
+  const e=document.createElement('section');e.className='card';e.id='g'+L.id;
+  e.innerHTML=`<h2><small>${L.id}</small>${L.t}</h2><p class="lead">${L.lead}</p><div class="eq"></div><div class="grid"><div class="ctl">${L.c.map(c=>c.opts?`<label>${c.name}<select data-k="${c.k}">${c.opts.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('')}</select></label>`:`<label><span class="v" data-v="${c.k}"></span>${c.name}<input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}"></label>`).join('')}<button type="button">처음 값으로</button></div><div class="fig"><div class="pic"></div><div class="out" aria-live="polite"></div><p class="say"></p></div></div><div class="try"><b>해 보기</b><ol>${L.q.map(q=>`<li>${q}</li>`).join('')}</ol></div>`;
+  const inp=[...e.querySelectorAll('[data-k]')],reset=()=>inp.forEach(i=>{i.value=L.c.find(c=>c.k===i.dataset.k).val});
+  const draw=()=>{const o={};inp.forEach(i=>{const c=L.c.find(c=>c.k===i.dataset.k);o[c.k]=c.opts?i.value:+i.value;if(!c.opts)e.querySelector(`[data-v="${c.k}"]`).textContent=c.show(+i.value)});const r=L.f(o);e.querySelector('.pic').innerHTML=r.s;e.querySelector('.out').innerHTML=r.o.map(q=>`<div>${q[0]}<b>${q[1]}</b></div>`).join('');e.querySelector('.say').textContent=r.m};
+  inp.forEach(i=>i.addEventListener('input',draw));e.querySelector('button').onclick=()=>{reset();draw()};
+  if(window.katex)katex.render(L.eq,e.querySelector('.eq'),{displayMode:true,throwOnError:false});else e.querySelector('.eq').textContent=L.eq;
+  reset();draw();return e}
+function show(ch){if(cur===ch)return;cur=ch;const Ls=LABS.filter(l=>l.ch===ch);main.replaceChildren(...Ls.map(card));toc.innerHTML=Ls.map(l=>`<a href="#g${l.id}">${l.id} ${l.t}</a>`).join('');[...tabs.children].forEach(b=>b.setAttribute('aria-selected',+b.dataset.c===ch))}
+function route(){const m=/^#g((\d+)-\d+)$/.exec(location.hash),L=m&&LABS.find(l=>l.id===m[1]);show(L?L.ch:(cur||1));if(L)document.getElementById('g'+L.id).scrollIntoView({behavior:'instant'})}
+Object.keys(CH).map(Number).forEach(c=>{const b=document.createElement('button');b.textContent=CH[c];b.dataset.c=c;b.setAttribute('role','tab');b.onclick=()=>{history.replaceState(null,'','#g'+c+'-1');show(c);window.scrollTo(0,0)};tabs.append(b)});
+window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route);
+</script>
+</body>
+</html>
