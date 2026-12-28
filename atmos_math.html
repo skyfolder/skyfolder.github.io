@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>수리대기과학 인터랙티브 | Skyfolder</title>
-<meta name="description" content="수리대기과학 교재의 바꿔 보기 실습: 지수와 로그, 미분, 적분, 편미분, 이류, 벡터, 발산, 와도, 지균풍, 온도풍을 슬라이더로 바꾸며 익힙니다.">
+<meta name="description" content="수리대기과학 교재의 바꿔 보기 실습: 지수와 로그, 미분, 적분, 편미분, 이류, 벡터, 발산, 와도, 지균풍, 미분방정식, 파동, 군속도, 평균, 온도풍을 슬라이더로 바꾸며 익힙니다.">
 <link rel="canonical" href="https://skyfolder.github.io/atmos_math.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Skyfolder">
@@ -72,6 +72,7 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:#334155}
 const R=287, g=9.81, OM=7.292e-5, D2R=Math.PI/180, ln=Math.log, S60='#1d4ed8', RED='#c2410c', INK='#1e293b', GR='#94a3b8';
 const fmt=(x,n=1)=>{const s=(+x).toFixed(n);return (+s===0?(0).toFixed(n):s).replace('-','−')};
 const sci=(x,n=1)=>{if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));const m=(x/10**e).toFixed(n);const up=String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻').join('');return m.replace('-','−')+'×10'+up};
+const sm=x=>x>=1?x.toFixed(1):x>=.01?x.toFixed(x>=.1?2:3):x.toFixed(4);
 const range=(a,b,n=160)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
 const fcor=lat=>2*OM*Math.sin(lat*D2R);
 const vec=(s,d)=>[-s*Math.sin(d*D2R),-s*Math.cos(d*D2R)];   // 풍향(불어 오는 쪽) → 성분
@@ -300,6 +301,157 @@ const LABS=[
   return{s:svg(530,310,a,P),o:[['둘레의 순환',fmt(C/1e6,2)+' ×10⁶ m²/s'],['와도를 더한 값',fmt(s/1e6,2)+' ×10⁶ m²/s'],['평균 와도 2V/r',fmt(2*F(o.r)/o.r*10,2)+' ×10⁻⁴ s⁻¹']],m:`두 값의 차이는 ${fmt(Math.abs(s/C-1)*100,2)}%이다. 검은 실선은 풍속, 파란 파선은 와도이다.`}},
  q:['고리의 수를 늘리면 두 값의 차이가 어떻게 되는가.','r을 키우면 순환은 커지지만 평균 와도는 작아진다. 까닭을 말한다.']},
 
+{id:'4-1',ch:4,t:'땅 위의 바람',lead:'마찰속도와 거칠기 길이를 바꾸며 높이에 따른 풍속을 살펴본다.',eq:'\\frac{du}{dz}=\\frac{u_*}{\\kappa z}\\quad\\Rightarrow\\quad u=\\frac{u_*}{\\kappa}\\ln\\frac{z}{z_0}',
+ c:[r_('u','마찰속도 u*',.1,.8,.01,.35,v=>fmt(v,2)+' m/s'),r_('r','거칠기 길이 z₀',-4,0,.05,-1.52,v=>sm(10**v)+' m'),r_('z','살펴볼 높이 z',0,2,.02,1,v=>fmt(10**v,0)+' m')],
+ f(o){const z0=10**o.r,z=10**o.z,F=h=>h>z0?o.u/.4*ln(h/z0):0,M=20,A=new Plot({w:180,h:250,x:[0,M],y:[0,100],xt:[0,5,10,15,20],yt:[0,20,40,60,80,100],xl:'풍속 (m/s)',yl:'높이 (m)'}),B=new Plot({x0:320,w:190,h:250,x:[0,M],y:[1e-4,100],ylog:true,xt:[0,5,10,15,20],yt:[1e-4,.01,1,100],yf:t=>({'0.0001':'10⁻⁴','0.01':'0.01','1':'1','100':'100'})[t],xl:'풍속 (m/s), 로그 눈금'}),q=range(ln(z0),ln(100)).map(t=>[F(Math.exp(t)*1.0000001),Math.exp(t)]);
+  A.line(q,INK,2.5).dot(F(z),z,S60);B.line(q,INK,2.5).dot(F(z),z,S60);
+  return{s:svg(530,310,A,B),o:[['10 m 풍속',fmt(F(10))+' m/s'],['살펴볼 높이의 풍속',fmt(F(z))+' m/s'],['연직 기울기 du/dz',fmt(o.u/.4/z,3)+' s⁻¹']],m:z0<.001?'잔잔한 물이나 얼음처럼 매끄러운 면이다.':z0<.1?'풀밭이나 농경지 정도의 면이다.':'숲이나 도시처럼 거친 면이다. 같은 마찰속도에서 바람이 약하다.'}},
+ q:['높이를 10 m에서 20 m로, 다시 40 m로 바꾼다. 풍속이 커지는 양을 비교한다.','로그 눈금에서 직선의 기울기를 정하는 것은 무엇인가.']},
+
+{id:'4-2',ch:4,t:'부호가 정하는 운명',lead:'계수의 부호를 바꾸며 진동이 지수함수로 변하는 순간을 찾는다.',eq:'X\'\'=-sX,\\qquad s>0:\\ \\cos\\sqrt s\\,t,\\qquad s<0:\\ \\cosh\\sqrt{|s|}\\,t',
+ c:[r_('s','계수 s',-1,2,.02,1,v=>fmt(v,2)),r_('v','처음 속도 X′(0)',-2,2,.1,0,v=>fmt(v))],
+ f(o){const w=Math.sqrt(Math.abs(o.s)),F=t=>Math.abs(o.s)<.005?1+o.v*t:o.s>0?Math.cos(w*t)+o.v/w*Math.sin(w*t):Math.cosh(w*t)+o.v/w*Math.sinh(w*t),P=new Plot({w:410,x:[0,15],y:[-6,6],xt:[0,3,6,9,12,15],yt:[-6,-4,-2,0,2,4,6],xl:'시간 t',yl:'X'});
+  P.line([[0,0],[15,0]],GR,1.5).line(range(0,15,300).map(t=>[t,F(t)]),o.s>0?S60:RED,2.6).dot(0,1,INK);
+  return{s:svg(490,312,P),o:o.s>.005?[['해의 모양','진동'],['주기 2π/√s',fmt(2*Math.PI/w,2)],['진폭',fmt(Math.hypot(1,o.v/w),2)]]:o.s<-.005?[['해의 모양','지수'],['e배가 되는 시간 1/√|s|',fmt(1/w,2)],['특성근','±'+fmt(w,2)]]:[['해의 모양','직선']],m:o.s>.005?'벗어난 방향과 반대로 힘이 작용하여 되돌아온다. 안정하다.':o.s<-.005?'벗어난 방향으로 힘이 작용하여 멀어진다. 불안정하다.':'힘이 없으므로 처음 속도 그대로 움직인다. 중립이다.'}},
+ q:['s를 4배로 하면 주기는 몇 배가 되는가.','s가 음수일 때 처음 속도를 잘 고르면 0으로 다가가는 해를 만들 수 있다. 그 값을 찾는다.']},
+
+{id:'4-3',ch:4,t:'흔드는 박자와 공명',lead:'흔드는 진동수를 바꾸며 진폭이 커지는 곳과 방향이 뒤바뀌는 곳을 찾는다.',eq:'X\'\'+\\omega^2X=F\\cos\\sigma t,\\qquad X_p=\\frac{F}{\\omega^2-\\sigma^2}\\cos\\sigma t',
+ c:[r_('r','진동수의 비 σ/ω',.1,3,.02,.6,v=>fmt(v,2))],
+ f(o){const d=1-o.r*o.r,B=Math.abs(d)<.03?null:1/d,P=new Plot({w:260,h:250,x:[0,20],y:[-5,5],xt:[0,5,10,15,20],yt:[-4,-2,0,2,4],xl:'시간 ωt',yl:'크기'}),Q=new Plot({x0:365,w:155,h:250,x:[0,3],y:[-6,6],xt:[0,1,2,3],yt:[-6,-3,0,3,6],xl:'σ/ω'}),q=range(0,20,300);
+  P.line([[0,0],[20,0]],GR,1).line(q.map(t=>[t,Math.cos(o.r*t)]),RED,2,'6 4');if(B)P.line(q.map(t=>[t,B*Math.cos(o.r*t)]),INK,2.5);
+  Q.line([[0,0],[3,0]],GR,1).line([[1,-6],[1,6]],GR,1.2,'3 4').line(range(0,.95).map(r=>[r,1/(1-r*r)]),INK,2.2).line(range(1.05,3).map(r=>[r,1/(1-r*r)]),INK,2.2);if(B)Q.dot(o.r,Math.max(-5.9,Math.min(5.9,B)),S60);
+  return{s:svg(530,310,P,Q),o:[['진폭 × ω²/F',B?fmt(B,2):'매우 크다'],['흔드는 힘과의 방향',B?(B>0?'같다':'반대이다'):'–']],m:'빨간 파선은 흔드는 힘, 검은 선은 특수해이다. '+(B===null?'공명에 가까워 특수해의 식을 쓸 수 없다. 진폭이 시간에 따라 계속 커진다.':B>0?'천천히 흔들면 힘과 같은 방향으로 움직인다.':'빨리 흔들면 힘과 반대 방향으로 움직인다.')}},
+ q:['σ/ω를 1에 가깝게 한다. 진폭은 어떻게 되는가.','σ/ω가 매우 크면 진폭은 어떤 값에 다가가는가. 까닭을 말한다.']},
+
+{id:'4-4',ch:4,t:'벽을 없앤 뒤의 수면',lead:'물의 깊이와 위도를 바꾸며 변형반경과 최종 수면을 살펴본다.',eq:'h=-h_0\\,\\mathrm{sgn}(x)\\left(1-e^{-|x|/\\lambda}\\right),\\qquad \\lambda=\\frac{\\sqrt{gH}}f,\\qquad v=-\\frac{gh_0}{f\\lambda}e^{-|x|/\\lambda}',
+ c:[r_('H','평균 깊이 H',50,8000,50,1000,v=>v+' m'),r_('a','위도',5,90,1,43,v=>v+'°'),r_('h','처음 높이 h₀',1,20,1,10,v=>v+' m')],
+ f(o){const f=fcor(o.a),L=Math.sqrt(9.8*o.H)/f/1e3,F=x=>-o.h*Math.sign(x)*(1-Math.exp(-Math.abs(x)/L)),V=x=>-9.8*o.h/(f*L*1e3)*Math.exp(-Math.abs(x)/L),v0=Math.abs(V(0)),m=v0>4?10:v0>1.5?4:1.5,xt=[-3000,-2000,-1000,0,1000,2000,3000],A=new Plot({w:440,h:130,x:[-3000,3000],y:[-22,22],xt,yt:[-20,-10,0,10,20],yl:'수면 (m)'}),B=new Plot({y0:178,w:440,h:100,x:[-3000,3000],y:[-m,m*.15],xt,yt:[-m,-m/2,0],xl:'x (km)',yl:'v (m/s)'}),q=range(-3000,3000,400);
+  A.rect(-L,L,-22,22,'#eff6ff').line([[-3000,o.h],[0,o.h],[0,-o.h],[3000,-o.h]],RED,1.8,'5 4').line(q.map(x=>[x,F(x)]),INK,2.5);B.line([[-3000,0],[3000,0]],GR,1).line(q.map(x=>[x,V(x)]),S60,2.5);
+  return{s:svg(515,325,A,B),o:[['변형반경 λ',fmt(L,0)+' km'],['가장 강한 흐름',fmt(v0,2)+' m/s'],['x=500 km의 수면',fmt(F(500),1)+' m']],m:'빨간 파선은 처음 수면, 파란 띠는 변형반경 안쪽이다. 띠 밖에서는 처음 높이가 거의 그대로 남는다.'}},
+ q:['위도를 5°로 낮춘다. 최종 수면은 어떻게 달라지는가.','깊이를 4배로 하면 변형반경과 흐름은 각각 몇 배가 되는가.','h₀를 바꾸면 변형반경도 변하는가.']},
+
+{id:'4-5',ch:4,t:'관성원과 에크만 나선',lead:'복소수 하나로 푼 두 운동을 그림으로 확인한다.',eq:'\\frac{dW}{dt}=-ifW,\\qquad K\\frac{d^2W}{dz^2}=if(W-W_g),\\qquad \\gamma=\\sqrt{\\frac f{2K}}',
+ c:[r_('a','위도',10,90,1,43,v=>v+'°N'),r_('V','풍속 V = 지균풍',2,30,1,10,v=>v+' m/s'),r_('K','확산계수 K',1,50,1,5,v=>v+' m²/s'),r_('z','높이 z',0,2000,20,100,v=>v+' m')],
+ f(o){const f=fcor(o.a),r=o.V/f/1e3,T=2*Math.PI/f/3600,g1=Math.sqrt(f/2/o.K),W=z=>{const e=Math.exp(-g1*z);return[1-e*Math.cos(g1*z),e*Math.sin(g1*z)]},m=r>400?1200:r>120?400:120,A=new Plot({x0:52,w:190,h:190,y0:40,x:[-m,m],y:[-2*m,0].map(v=>v+m*.1),xt:[-m,0,m],yt:[-1.5*m,-m,-.5*m,0],xl:'x (km)',yl:'y (km)'}),B=new Plot({x0:300,y0:40,w:220,h:130,x:[-.05,1.2],y:[-.2,.54],xt:[0,.5,1],yt:[0,.25,.5],xl:'u / u_g',yl:''}),w=W(o.z);
+  A.line(range(0,2*Math.PI,100).map(t=>[r*Math.sin(t),r*(Math.cos(t)-1)]),INK,2.5).dot(0,0,S60);[1,2.6,4.2].forEach(t=>A.arrow([r*Math.sin(t-.12),r*(Math.cos(t-.12)-1)],[r*Math.sin(t+.12),r*(Math.cos(t+.12)-1)],INK,2));
+  B.line(range(0,2*Math.PI/g1,200).map(z=>W(z)),INK,2).arrow([0,0],[1,0],'#94a3b8',3).arrow([0,0],w,S60,4);
+  const sp=o.V*Math.hypot(...w),an=o.z?Math.atan2(w[1],w[0])/D2R:45;
+  return{s:svg(535,275,A,B,'<text x="147" y="24" font-size="13" text-anchor="middle">관성진동의 길</text><text x="410" y="24" font-size="13" text-anchor="middle">에크만층의 바람</text>'),o:[['관성원의 반지름',fmt(r,0)+' km'],['관성진동의 주기',fmt(T)+' 시간'],['층의 높이 π/γ',fmt(Math.PI/g1,0)+' m'],['높이 z의 바람',fmt(sp)+' m/s, 왼쪽 '+fmt(an,0)+'°']],m:'회색 화살표는 지균풍, 파란 화살표는 높이 z의 바람이다. 각은 지균풍에서 왼쪽으로 돌아간 정도이다.'}},
+ q:['위도를 13°로 놓고 관성진동의 주기를 읽는다. 2022년 제3문의 53시간과 비교한다.','확산계수를 4배로 하면 층의 높이는 몇 배가 되는가.','바람이 지균풍과 처음으로 나란해지는 높이를 찾는다.']},
+
+{id:'4-6',ch:4,t:'갇힌 해를 찾아서',lead:'A를 조금씩 바꾸며 먼 곳에서 0으로 줄어드는 해를 찾는다.',eq:'\\frac{d^2V}{dy^2}+(A-y^2)V=0,\\qquad A=2n+1',
+ c:[s_('p','적도에서의 모양',[['e','대칭 (V=1, 기울기 0)'],['o','반대칭 (V=0, 기울기 1)']],'e'),r_('A','상수 A',0,10,.02,1.3,v=>fmt(v,2))],
+ f(o){const h=.004,N=1000,q=[[0,o.p==='e'?1:0]];let a=q[0][1],b=o.p==='e'?1-o.A*h*h/2:h;q.push([h,b]);for(let i=1;i<N;i++){const y=i*h,c=2*b-a-h*h*(o.A-y*y)*b;a=b;b=c;q.push([y+h,Math.max(-50,Math.min(50,c))])}
+  const near=(o.p==='e'?[1,5,9]:[3,7]).find(v=>Math.abs(v-o.A)<.011),P=new Plot({w:420,x:[-4,4],y:[-2,2],xt:[-4,-2,0,2,4],yt:[-2,-1,0,1,2],xl:'y',yl:'V'}),s=o.p==='e'?1:-1,r=Math.sqrt(o.A);
+  P.rect(-r,r,-2,2,'#eff6ff').line([[-4,0],[4,0]],GR,1);const cut=near?q.filter(p=>p[0]<3.1).concat([[3.2,0],[4,0]]):q;P.line(cut,near?S60:RED,2.6).line(cut.map(p=>[-p[0],s*p[1]]),near?S60:RED,2.6);
+  return{s:svg(500,312,P),o:[['A',fmt(o.A,2)],['진동하는 범위','|y| < '+fmt(r,2)],['갇힌 해인가',near?'예, n = '+(near-1)/2:'아니요']],m:(near?'먼 곳에서 0으로 줄어든다. 적도에 갇힌 해이다.':'먼 곳에서 무한히 커진다. 실제로 있을 수 없는 해이다.')+' 파란 띠 안에서는 진동하고 밖에서는 지수처럼 변한다.'}},
+ q:['대칭인 해 가운데 갇힌 해의 A를 모두 찾는다.','반대칭으로 바꾸어 갇힌 해의 A를 찾고 규칙 2n+1을 확인한다.','n이 커지면 V가 0이 되는 곳의 수는 어떻게 되는가.']},
+
+{id:'5-1',ch:5,t:'곱하면 돌아간다',lead:'두 복소수를 곱하면 크기는 곱해지고 각은 더해진다.',eq:'z_1z_2=r_1r_2\\,e^{i(\\phi_1+\\phi_2)}',
+ c:[r_('r','z₁의 크기',0,2,.05,1.5,v=>fmt(v,2)),r_('p','z₁의 각',0,355,5,30,v=>v+'°'),r_('s','z₂의 크기',0,2,.05,1,v=>fmt(v,2)),r_('q','z₂의 각',0,355,5,90,v=>v+'°')],
+ f(o){const c=(m,d)=>[m*Math.cos(d*D2R),m*Math.sin(d*D2R)],A=c(o.r,o.p),B=c(o.s,o.q),C=c(o.r*o.s,o.p+o.q),P=new Plot({x0:80,w:280,h:280,x:[-4.2,4.2],y:[-4.2,4.2],xt:[-4,-2,0,2,4],yt:[-4,-2,0,2,4],xl:'실수부',yl:'허수부'});
+  P.line(range(0,2*Math.PI,90).map(t=>[Math.cos(t),Math.sin(t)]),GR,1.2,'3 4').line([[-4.2,0],[4.2,0]],GR,1).line([[0,-4.2],[0,4.2]],GR,1).arrow([0,0],C,RED,5).arrow([0,0],A,INK,3).arrow([0,0],B,S60,3);
+  const T=(v,t,k)=>{if(Math.hypot(...v)>.3)P.text(v[0]*1.18,v[1]*1.18,t,k,'middle',0,4)};T(A,'z₁',INK);T(B,'z₂',S60);T(C,'z₁z₂',RED);const N=v=>fmt(v[0],2)+(v[1]<-.005?' − ':' + ')+fmt(Math.abs(v[1]),2)+'i';
+  return{s:svg(440,340,P),o:[['z₁',N(A)],['z₂',N(B)],['z₁z₂',N(C)],['곱의 크기와 각',fmt(o.r*o.s,2)+', '+((o.p+o.q)%360)+'°']],m:o.s===1&&o.q===90?'z₂가 i이다. z₁이 왼쪽으로 90° 돌아간다.':o.s===1&&o.q===180?'z₂가 −1이다. z₁이 반대 방향이 된다.':'점선은 크기가 1인 원이다.'}},
+ q:['z₂를 i(크기 1, 각 90°)로 놓고 z₁을 바꾸어 본다.','z₂의 각이 z₁의 각과 부호만 다르면(더해서 360°) 곱은 어떤 수가 되는가.','곱의 허수부가 0이 되는 조건을 찾는다.']},
+
+{id:'5-2',ch:5,t:'기울어진 마루',lead:'두 방향의 파장과 부호를 바꾸며 마루가 뻗은 방향을 확인한다.',eq:'\\psi=\\cos(kx+ly-\\nu t),\\qquad L=\\frac{2\\pi}{\\sqrt{k^2+l^2}},\\qquad \\left(\\frac{dy}{dx}\\right)_\\phi=-\\frac kl',
+ c:[r_('x','동서 파장',1500,8000,100,4000,v=>v+' km'),r_('y','남북 파장',1500,8000,100,4000,v=>v+' km'),s_('s','l의 부호',[['1','양 (k와 같다)'],['-1','음 (k와 다르다)'],['0','l = 0']],'1'),r_('t','시간 (주기로 나눈 값)',0,1,.02,0,v=>fmt(v,2))],
+ f(o){const k=1/o.x,l=+o.s/o.y,K=Math.hypot(k,l),n=[k/K,l/K],P=new Plot({x0:80,w:280,h:280,x:[-4000,4000],y:[-4000,4000],xt:[-4000,-2000,0,2000,4000],yt:[-4000,-2000,0,2000,4000],xl:'x (km)',yl:'y (km)'});
+  for(let m=-9;m<=9;m++)[0,.5].forEach(h=>{const c=(m+h+o.t)/K;P.line([[n[0]*c-9e3*n[1],n[1]*c+9e3*n[0]],[n[0]*c+9e3*n[1],n[1]*c-9e3*n[0]]],h?S60:INK,h?1.4:2.4,h?'6 5':'')});P.arrow([0,0],[n[0]*1900,n[1]*1900],RED,4);
+  return{s:svg(440,340,P),o:[['마루에 수직인 파장',fmt(1/K,0)+' km'],['마루가 뻗은 방향',l===0?'남북':l>0?'북서–남동':'남서–북동'],['k, l (10⁻⁶ m⁻¹)',fmt(2*Math.PI*k*1e3,2)+', '+fmt(2*Math.PI*l*1e3,2)]],m:'검은 실선이 마루, 파란 파선이 골, 빨간 화살표가 파수 벡터의 방향이다. 파수 벡터는 마루에 수직이다.'}},
+ q:['시간을 흘려 마루가 파수 벡터의 방향으로 이동하는지 확인한다.','남북 파장을 길게 하면 마루는 어느 방향에 가까워지는가.','마루에 수직인 파장은 언제나 동서 파장보다 짧거나 같다. 까닭을 말한다.']},
+
+{id:'5-3',ch:5,t:'미분할 때마다 4분의 1파장',lead:'미분하는 횟수를 늘리며 진폭과 마루의 위치가 어떻게 변하는지 확인한다.',eq:'\\frac{\\partial^n}{\\partial x^n}e^{ikx}=(ik)^ne^{ikx}=k^n\\,e^{i(kx+n\\pi/2)}',
+ c:[r_('n','미분한 횟수 n',0,4,1,1,v=>v+'번'),r_('L','파장',2000,10000,100,4000,v=>v+' km')],
+ f(o){const k=2*Math.PI/o.L,F=x=>Math.cos(k*x+o.n*Math.PI/2),P=new Plot({w:430,h:230,x:[-5000,5000],y:[-1.3,1.6],xt:[-4000,-2000,0,2000,4000],yt:[-1,0,1],xl:'x (km)',yl:'크기를 맞춘 값'}),s=-o.n*o.L/4;
+  P.line([[-5000,0],[5000,0]],GR,1).line(range(-5000,5000,300).map(x=>[x,Math.cos(k*x)]),INK,2,'6 5').line(range(-5000,5000,300).map(x=>[x,F(x)]),S60,2.8).dot(0,1,INK);if(o.n&&s>-5000)P.arrow([0,1.35],[s,1.35],RED,2.5).dot(s,1,S60);
+  return{s:svg(510,292,P),o:[['곱해진 수',['1','ik','−k²','−ik³','k⁴'][o.n]],['진폭의 배수 kⁿ',o.n?sci((k/1e3)**o.n,2)+(' m⁻'+['','¹','²','³','⁴'][o.n]):'1'],['마루의 이동','서쪽으로 '+fmt(-s||0,0)+' km']],m:'검은 파선이 처음 함수, 파란 선이 미분한 함수이다. '+['아직 미분하지 않았다.','4분의 1파장 옮겨졌다.','부호가 반대로 되었다.','4분의 3파장 옮겨졌다. 동쪽으로 4분의 1파장 옮긴 것과 같다.','처음 모양으로 돌아왔다.'][o.n]}},
+ q:['두 번 미분하면 마루가 처음 함수의 골과 만나는지 확인한다.','파장을 절반으로 줄이면 두 번 미분한 값의 진폭은 몇 배가 되는가.']},
+
+{id:'5-4',ch:5,t:'서는 물결, 가는 물결',lead:'파장과 서풍을 바꾸며 로스비파가 동쪽으로 가는지 서쪽으로 가는지 알아본다.',eq:'c=\\bar u-\\frac{\\beta}{k^2+l^2},\\qquad L_s=2\\pi\\sqrt{\\frac{\\bar u}{\\beta}}\\quad(l=0)',
+ c:[r_('u','평균 서풍 ū',-10,50,1,20,v=>v+' m/s'),r_('a','위도',0,80,1,45,v=>v+'°'),r_('L','동서 파장',1500,14000,100,4000,v=>v+' km'),s_('y','남북 파장',[['0','무한히 길다 (l = 0)'],['1','동서 파장과 같다'],['8000','8000 km']],'0')],
+ f(o){const be=2*OM*Math.cos(o.a*D2R)/6.37e6,K2=L=>{const k=2*Math.PI/L/1e3,l=o.y==='0'?0:o.y==='1'?k:2*Math.PI/8e6;return k*k+l*l},C=L=>o.u-be/K2(L),c=C(o.L),P=new Plot({w:420,x:[1500,14000],y:[-80,60],xt:[2000,4000,6000,8000,10000,12000,14000],yt:[-80,-60,-40,-20,0,20,40,60],xl:'동서 파장 (km)',yl:'위상속도 c (m/s)'});
+  P.rect(1500,14000,0,60,'#fff7ed').rect(1500,14000,-80,0,'#eff6ff').line([[1500,0],[14000,0]],INK,1).line([[1500,o.u],[14000,o.u]],GR,1.5,'4 4').line(range(1500,14000,250).map(L=>[L,C(L)]),INK,2.6).dot(o.L,Math.max(-79,c),RED,6);P.text(13800,50,'동쪽으로',RED,'end').text(1700,-70,'서쪽으로',S60);
+  let Ls=null;if(o.u>0){let a=100,b=6e4;if(C(b)<0){for(let i=0;i<50;i++){const m=(a+b)/2;C(m)>0?a=m:b=m}Ls=a}}
+  return{s:svg(500,312,P),o:[['위상속도 c',fmt(c)+' m/s'],['정체파의 파장',Ls?fmt(Ls,0)+' km':'없음'],['β',sci(be,2)+' m⁻¹ s⁻¹']],m:Math.abs(c)<.5?'거의 제자리에 서 있다. 정체 로스비파이다.':c>0?'바람의 효과가 커서 동쪽으로 이동한다.':'지구 자전의 효과가 커서 서쪽으로 이동한다.'}},
+ q:['파장 4000 km와 10000 km의 위상속도를 예제 5.4와 비교한다.','서풍을 동풍(음수)으로 바꾼다. 정체파가 있을 수 있는가.','남북 파장을 동서 파장과 같게 하면 정체파의 동서 파장은 어떻게 변하는가.']},
+
+{id:'5-5',ch:5,t:'마루와 묶음의 경주',lead:'시간을 흘려 마루와 파동 묶음이 서로 다른 속도로 이동하는 모습을 확인한다.',eq:'c=\\bar u-\\frac\\beta{k^2},\\qquad c_g=\\bar u+\\frac\\beta{k^2}\\qquad(l=0)',
+ c:[r_('t','지난 시간',0,5,.1,0,v=>fmt(v)+'일'),r_('L','파장',3000,9000,100,7000,v=>v+' km'),r_('u','평균 서풍 ū',0,30,1,20,v=>v+' m/s')],
+ f(o){const be=1.62e-11,k0=2*Math.PI/o.L/1e3,t=o.t*86400,ks=range(.4,1.6,48).map(r=>r*k0),w=ks.map(k=>Math.exp(-(((k/k0-1)/.18)**2))),S=w.reduce((a,b)=>a+b),c=o.u-be/k0/k0,cg=o.u+be/k0/k0;
+  const F=x=>{let s=0;for(let i=0;i<ks.length;i++)s+=w[i]*Math.cos(ks[i]*x-(o.u*ks[i]-be/ks[i])*t);return s/S},P=new Plot({w:440,h:230,x:[-14,26],y:[-1.2,1.5],xt:[-10,0,10,20],yt:[-1,0,1],xl:'동쪽으로의 거리 (1000 km)',yl:'ψ'});
+  P.line([[-14,0],[26,0]],GR,1).line(range(-14,26,400).map(x=>[x,F(x*1e6)]),INK,2.2);const a=c*t/1e6,b=cg*t/1e6;P.line([[a,-1.2],[a,1.5]],RED,2,'4 4').line([[b,-1.2],[b,1.5]],S60,2.5);if(a>-13)P.text(a,1.33,'마루',RED,'end',-5);if(b<24)P.text(b,1.33,'묶음',S60,'start',5);
+  return{s:svg(520,292,P),o:[['위상속도 c',fmt(c)+' m/s'],['군속도 c_g',fmt(cg)+' m/s'],['묶음이 이동한 거리',fmt(b*1e3,0)+' km']],m:'빨간 점선은 처음에 가운데 있던 마루, 파란 선은 에너지가 모인 곳이다.'+(Math.abs(c)<1.5?' 마루는 거의 서 있지만 에너지는 동쪽으로 이동한다.':'')}},
+ q:['파장 7000 km에서 시간을 흘린다. 마루와 묶음 가운데 어느 쪽이 움직이는가.','파장을 9000 km로 늘리면 마루와 묶음은 각각 어느 쪽으로 가는가.','묶음의 폭이 시간에 따라 넓어지는지 살펴본다. 이것이 분산이다.']},
+
+{id:'5-6',ch:5,t:'자전하는 물의 파동',lead:'행렬식에서 얻은 분산관계로 자전이 주기를 어떻게 바꾸는지 비교한다.',eq:'\\nu^2=f^2+gHk^2,\\qquad \\nu^2=gHk^2\\ (f=0)',
+ c:[r_('H','물의 깊이 H',1,4,.01,3,v=>fmt(10**v,0)+' m'),r_('a','위도',0,90,1,43,v=>v+'°'),r_('L','파장',2,4.3,.01,3,v=>fmt(10**v,0)+' km')],
+ f(o){const H=10**o.H,f=fcor(o.a),c=Math.sqrt(9.8*H),k=2*Math.PI/(10**o.L*1e3),n1=Math.hypot(f,c*k),n0=c*k,T=n=>2*Math.PI/n/3600,P=new Plot({w:420,x:[100,2e4],y:[.05,500],xlog:true,ylog:true,xt:[100,1000,10000],yt:[.1,1,10,100],xl:'파장 (km)',yl:'주기 (시간)'}),q=range(2,4.3).map(v=>10**v);
+  P.line(q.map(L=>[L,T(c*2*Math.PI/L/1e3)]),GR,2,'6 5').line(q.map(L=>[L,T(Math.hypot(f,c*2*Math.PI/L/1e3))]),INK,2.6);if(f>1e-6)P.line([[100,T(f)],[2e4,T(f)]],RED,1.5,'3 4').text(115,T(f),'관성진동의 주기',RED,'start',0,-6,12);P.dot(10**o.L,T(n0),GR).dot(10**o.L,T(n1),S60,6);
+  const Ld=f>1e-6?c/f/1e3:null;return{s:svg(500,312,P),o:[['자전할 때의 주기',fmt(T(n1),T(n1)<10?2:1)+' 시간'],['자전하지 않을 때',fmt(T(n0),T(n0)<10?2:1)+' 시간'],['변형반경 √(gH)/f',Ld?fmt(Ld,0)+' km':'무한대']],m:n0>5*f?'중력이 지배한다. 자전을 무시해도 된다.':n0<f?'자전이 지배한다. 주기가 관성진동의 주기에 다가간다.':'중력과 자전의 효과가 모두 중요하다.'}},
+ q:['예제 5.6의 두 경우(파장 1000 km, 10000 km)를 확인한다.','위도를 0°로 놓으면 두 곡선은 어떻게 되는가.','파장이 아무리 길어도 주기가 넘을 수 없는 값은 무엇인가.']},
+
+{id:'5-7',ch:5,t:'저절로 커지는 파동',lead:'파장과 안정도를 바꾸며 위상속도가 복소수가 되는 경계를 찾는다.',eq:'c=U_m\\pm U_T\\sqrt{\\frac{k^2-2\\lambda^2}{k^2+2\\lambda^2}},\\qquad L_c=\\frac{\\sqrt2\\,\\pi}\\lambda,\\qquad \\lambda^2=\\frac{f_0^2}{\\sigma(\\delta p)^2}',
+ c:[r_('s','정적 안정도 σ',.5,5,.1,2,v=>fmt(v)+' ×10⁻⁶ SI'),r_('U','바람의 연직 차 U_T',0,25,1,10,v=>v+' m/s'),r_('L','파장',1500,10000,100,4500,v=>v+' km')],
+ f(o){const la2=1e-8/(o.s*1e-6*2.5e9),G=L=>{const k=2*Math.PI/L/1e3,r=(2*la2-k*k)/(2*la2+k*k);return r>0?k*o.U*Math.sqrt(r)*86400:0},Lc=Math.SQRT2*Math.PI/Math.sqrt(la2)/1e3,s=G(o.L),M=o.U>12?3.2:1.2,P=new Plot({w:420,x:[1500,10000],y:[0,M],xt:[2000,4000,6000,8000,10000],yt:M>2?[0,1,2,3]:[0,.4,.8,1.2],xl:'파장 (km)',yl:'성장률 (1/일)'});
+  P.rect(1500,Math.min(1e4,Lc),0,M,'#f1f5f9').line(range(1500,1e4,300).map(L=>[L,G(L)]),INK,2.6).line([[Lc,0],[Lc,M]],RED,1.6,'4 4').text(Math.min(Lc,8500),M*.93,'L_c',RED,'start',6).dot(o.L,s,S60,6);const k=2*Math.PI/o.L/1e3,r=(k*k-2*la2)/(k*k+2*la2);
+  return{s:svg(500,312,P),o:[['임계파장 L_c',fmt(Lc,0)+' km'],s>0?['c의 허수부',fmt(o.U*Math.sqrt(-r))+' m/s']:['c − U_m','±'+fmt(o.U*Math.sqrt(Math.max(0,r)))+' m/s'],['두 배가 되는 시간',s>.005?fmt(ln(2)/s*24,0)+'시간':'커지지 않음']],m:o.U===0?'바람의 연직 차(온도풍)가 없으면 어떤 파장의 파동도 커지지 않는다.':s>0?'위상속도가 복소수이다. 파동이 지수로 커진다.':'위상속도가 실수이다. 파동은 모양을 유지하며 이동한다.'}},
+ q:['안정도를 4배로 하면 임계파장은 몇 배가 되는가.','성장률이 가장 큰 파장을 찾아 L_c와의 비를 구한다.','U_T를 두 배로 하면 L_c와 성장률은 각각 어떻게 되는가.']},
+
+{id:'5-8',ch:5,t:'두 파동의 위치 관계',lead:'복소수 진폭의 비에서 진폭과 마루의 위치를 읽는다.',eq:'\\frac BA=re^{i\\alpha}\\quad\\Rightarrow\\quad b=rA\\cos(kx+\\alpha),\\qquad x_{\\max}=-\\frac\\alpha k',
+ c:[r_('r','진폭의 비 r',0,2,.05,1,v=>fmt(v,2)),r_('a','위상차 α',-180,180,5,90,v=>v+'°')],
+ f(o){const P=new Plot({w:270,h:250,x:[-1,1],y:[-2.2,2.2],xt:[-1,-.5,0,.5,1],yt:[-2,-1,0,1,2],xl:'x / L (동쪽 →)',yl:'크기'}),q=range(-1,1,300),a=o.a*D2R,s=-o.a/360,Q=new Plot({x0:380,w:140,h:140,y0:50,x:[-2.2,2.2],y:[-2.2,2.2],xt:[-2,0,2],yt:[-2,0,2],xl:'B/A의 실수부'});
+  P.line([[-1,0],[1,0]],GR,1).line(q.map(x=>[x,Math.cos(2*Math.PI*x)]),INK,2.2).line(q.map(x=>[x,o.r*Math.cos(2*Math.PI*x+a)]),S60,2.6,'7 4').dot(0,1,INK).dot(s,o.r,S60);if(Math.abs(s)>.03)P.arrow([0,2],[s,2],RED,2.5);
+  Q.line([[-2.2,0],[2.2,0]],GR,1).line([[0,-2.2],[0,2.2]],GR,1).arrow([0,0],[o.r*Math.cos(a),o.r*Math.sin(a)],S60,3.5);
+  return{s:svg(530,310,P,Q),o:[['B/A',fmt(o.r*Math.cos(a),2)+(Math.sin(a)<-.001?' − ':' + ')+fmt(Math.abs(o.r*Math.sin(a)),2)+'i'],['b의 마루',o.a===0?'a와 같은 곳':Math.abs(o.a)===180?'a의 골':(s<0?'서쪽':'동쪽')+'으로 '+fmt(Math.abs(s),2)+' L'],['곱의 평균 / A²',fmt(o.r*Math.cos(a)/2,2)]],m:'검은 실선이 a, 파란 파선이 b이다. '+(o.a>0&&o.a<180?'α가 양이면 b의 마루가 서쪽에 있다.':o.a<0&&o.a>-180?'α가 음이면 b의 마루가 동쪽에 있다.':'')}},
+ q:['B/A가 i, −1, −i일 때 b의 마루가 어디에 있는지 확인한다.','곱의 평균이 0이 되는 위상차를 찾는다.']},
+
+{id:'6-1',ch:6,t:'무엇을 남기고 무엇을 버릴까',lead:'풍속과 규모를 정하고 운동방정식의 네 항을 비교한다.',eq:'\\frac{U^2}{L},\\qquad fU,\\qquad \\frac{U^2}{a},\\qquad fW,\\qquad Ro=\\frac U{fL}',
+ c:[r_('u','풍속 U',-1,2,.02,1,v=>fmt(10**v,10**v<10?1:0)+' m/s'),r_('l','규모 L',1,7,.02,6,v=>10**v<1000?fmt(10**v,0)+' m':fmt(10**v/1e3,10**v<1e4?1:0)+' km'),r_('a','위도',1,90,1,43,v=>v+'°')],
+ f(o){const U=10**o.u,L=10**o.l,f=fcor(o.a),Ro=U/f/L,W=Math.min(1,Ro)*U*Math.min(1e4,L)/L,I=[[U*U/L,'가속도 U²/L','#fdba74'],[f*U,'코리올리 힘 fU','#93c5fd'],[U*U/6.37e6,'지구의 둥근 모양 U²/a','#cbd5e1'],[f*W,'연직운동 fW','#cbd5e1']],mx=Math.max(I[0][0],I[1][0]),P=new Plot({x0:165,w:330,h:200,x:[1e-9,1e4],y:[0,4],xlog:true,xt:[1e-8,1e-6,1e-4,1e-2,1,100],yt:[],xf:t=>({'1e-8':'10⁻⁸','0.000001':'10⁻⁶','0.0001':'10⁻⁴','0.01':'10⁻²','1':'1','100':'100'})[t],xl:'크기 (m s⁻²), 로그 눈금'});
+  I.forEach((q,i)=>{const v=Math.max(1.01e-9,q[0]);P.rect(1e-9,v,3.25-i,3.75-i,q[2]);P.s+=`<text x="158" y="${P.Y(3.42-i)}" font-size="12" text-anchor="end">${q[1]}</text>`;P.text(v,3.4-i,q[0]>=mx*.2?'남긴다':'버린다',q[0]>=mx*.2?RED:'#64748b','start',6,0,12)});
+  return{s:svg(530,262,P),o:[['로스비 수',Ro>=1000||Ro<.01?sci(Ro):fmt(Ro,Ro<10?2:0)],['가장 큰 항',sci(mx)+' m/s²'],['시간 규모 L/U',L/U>86400?fmt(L/U/86400)+'일':L/U>3600?fmt(L/U/3600)+'시간':fmt(L/U,0)+'초']],m:'가장 큰 항의 5분의 1보다 작은 항을 버린다고 하였다. '+(Ro<.2?'기압경도력은 코리올리 힘과 균형을 이룬다. 지균 균형이다.':Ro>5?'기압경도력은 관성력과 균형을 이룬다. 코리올리 힘을 버린다.':'두 항을 모두 남긴다. 경도풍처럼 세 힘의 균형을 생각한다.')}},
+ q:['태풍의 눈벽(50 m/s, 50 km, 20°)과 토네이도(100 m/s, 100 m)를 넣어 본다.','위도를 1°로 낮추면 종관규모에서도 지균 균형이 깨지는지 확인한다.']},
+
+{id:'6-2',ch:6,t:'적도의 자',lead:'파동의 속도로 적도에 알맞은 길이와 시간의 기준을 만든다.',eq:'L=\\left(\\frac{\\sqrt{gH}}\\beta\\right)^{1/2},\\qquad \\tau=\\left(\\frac1{\\beta\\sqrt{gH}}\\right)^{1/2}',
+ c:[r_('H','유체의 깊이 H',.7,4,.01,1.96,v=>fmt(10**v,0)+' m')],
+ f(o){const be=2.29e-11,c=Math.sqrt(9.8*10**o.H),L=Math.sqrt(c/be),T=1/Math.sqrt(c*be),A=new Plot({w:220,h:240,x:[-50,50],y:[0,1.1],xt:[-40,-20,0,20,40],yt:[0,.5,1],xl:'위도 (도)',yl:'켈빈파의 바람 u/u₀'}),B=new Plot({x0:330,w:190,h:240,x:[-4,4],y:[0,1.1],xt:[-4,-2,0,2,4],yt:[0,.5,1],xl:'무차원 거리 y/L'}),d=L/1.112e5;
+  [20,90,400,4000].forEach(h=>{const l=Math.sqrt(Math.sqrt(9.8*h)/be)/1.112e5;A.line(range(-50,50).map(y=>[y,Math.exp(-((y/l)**2)/2)]),'#cbd5e1',1.4)});A.line(range(-50,50).map(y=>[y,Math.exp(-((y/d)**2)/2)]),INK,2.8);B.line(range(-4,4).map(y=>[y,Math.exp(-y*y/2)]),INK,2.8);
+  return{s:svg(530,300,A,B),o:[['파동의 속도 √(gH)',fmt(c)+' m/s'],['길이 규모 L',fmt(L/1e3,0)+' km ('+fmt(d)+'°)'],['시간 규모 τ',fmt(T/3600)+' 시간']],m:'왼쪽의 회색 선은 깊이 20, 90, 400, 4000 m의 경우이다. L로 나누면 오른쪽처럼 모두 한 곡선이 된다.'}},
+ q:['깊이를 16배로 하면 길이 규모와 시간 규모는 각각 몇 배가 되는가.','오른쪽 그림은 깊이를 바꾸어도 변하지 않는다. 까닭을 말한다.']},
+
+{id:'6-3',ch:6,t:'선형화는 언제까지 맞을까',lead:'섭동의 크기와 시간을 바꾸며 선형 해와 비선형 해를 비교한다.',eq:'\\frac{\\partial u\'}{\\partial t}+(\\bar u+u\')\\frac{\\partial u\'}{\\partial x}=0\\quad\\approx\\quad \\frac{\\partial u\'}{\\partial t}+\\bar u\\frac{\\partial u\'}{\\partial x}=0',
+ c:[r_('r','섭동의 비 u′/ū',1,50,1,15,v=>v+'%'),r_('t','시간 (평균 바람이 한 파장 가는 시간)',0,1.5,.01,.5,v=>fmt(v,2))],
+ f(o){const e=o.r/100,brk=1/(2*Math.PI*e),bad=o.t>=brk*.995,P=new Plot({w:420,h:230,x:[0,2],y:[-1.3,1.6],xt:[0,.5,1,1.5,2],yt:[-1,0,1],xl:'x / L',yl:'u′ / 진폭'});P.line([[0,0],[2,0]],GR,1);
+  if(!bad)P.line(range(-3,3,1500).map(s=>[s+(1+e*Math.sin(2*Math.PI*s))*o.t,Math.sin(2*Math.PI*s)]),INK,2.6);P.line(range(0,2,300).map(x=>[x,Math.sin(2*Math.PI*(x-o.t))]),S60,2,'7 5');
+  let m=0;if(!bad)for(let i=0;i<200;i++){const s=i/200,x=s+(1+e*Math.sin(2*Math.PI*s))*o.t;m=Math.max(m,Math.abs(Math.sin(2*Math.PI*s)-Math.sin(2*Math.PI*(x-o.t))))}
+  return{s:svg(500,292,P),o:[['가장 큰 차이',bad?'–':fmt(m*100,0)+'%'],['앞면이 수직이 되는 시간',fmt(brk,2)]],m:bad?'앞면이 수직보다 더 기울어져 해가 하나로 정해지지 않는다. 파도가 부서지는 것과 같으며, 선형 해는 이 일을 알려 주지 못한다.':m<.1?'파란 파선(선형)과 검은 선(비선형)이 거의 같다. 선형화해도 된다.':'검은 선(비선형)의 앞면이 가팔라졌다. 선형화의 오차가 커지고 있다.'}},
+ q:['섭동의 비가 2%이면 한 파장을 가는 동안 차이가 몇 %인가.','섭동의 비를 두 배로 하면 앞면이 수직이 되는 시간은 어떻게 변하는가.']},
+
+{id:'6-4',ch:6,t:'곱의 평균은 0이 아니다',lead:'두 섭동의 평균은 0이지만 곱의 평균은 0이 아닐 수 있다.',eq:'\\overline{vT}=\\bar v\\,\\overline T+\\overline{v\'T\'}',
+ c:[r_('d','기온 분포를 옮긴 경도',-45,45,1,8,v=>(v>0?'동쪽 ':v<0?'서쪽 ':'')+Math.abs(v)+'°'),r_('A','기온 섭동의 크기',0,8,.5,4,v=>fmt(v)+' K'),r_('m','평균 남북 바람 v̄',-3,3,.1,0,v=>fmt(v)+' m/s')],
+ f(o){const V=x=>9*Math.sin(4*x*D2R)+5*Math.sin(6*x*D2R+1),T=x=>o.A*(Math.sin(4*(x-o.d)*D2R)*.85+.45*Math.sin(6*(x-o.d)*D2R+1)),q=range(0,360,360);let s=0;for(let x=0;x<360;x++)s+=V(x)*T(x)/360;
+  const xt=[0,60,120,180,240,300,360],A=new Plot({w:440,h:115,x:[0,360],y:[-18,18],xt,yt:[-15,0,15],yl:'섭동'}),B=new Plot({y0:165,w:440,h:115,x:[0,360],y:[-90,130],xt,yt:[-50,0,50,100],xl:'경도 (도)',yl:'v′T′'});A.line([[0,0],[360,0]],GR,1).line(q.map(x=>[x,V(x)]),INK,2.2).line(q.map(x=>[x,T(x)]),RED,2.2,'6 4');B.line([[0,0],[360,0]],GR,1).line(q.map(x=>[x,V(x)*T(x)]),INK,1.8).line([[0,s],[360,s]],S60,3);
+  return{s:svg(515,325,A,B),o:[['에디 열속 v′T′의 평균',fmt(s)+' K m/s'],['v̄ T̄ (T̄=280 K)',fmt(o.m*280,0)+' K m/s'],['vT의 평균',fmt(o.m*280+s,0)+' K m/s']],m:'검은 선은 v′, 빨간 파선은 T′, 파란 선은 곱의 평균이다. '+(Math.abs(s)<.6?'열이 거의 전해지지 않는다.':s>0?'열이 북쪽으로 전해진다.':'열이 남쪽으로 전해진다.')}},
+ q:['평균이 가장 큰 위치와 0이 되는 위치를 찾는다.','평균 남북 바람을 바꾸면 에디 열속도 변하는가.']},
+
+{id:'6-5',ch:6,t:'기울어진 골이 나르는 것',lead:'기온골의 위치와 골의 기울기를 바꾸며 열과 운동량이 어느 쪽으로 전해지는지 구한다.',eq:'\\overline{v\'T\'}=\\frac12k\\Psi\\Theta\\sin\\alpha,\\qquad \\overline{u\'v\'}=-\\frac12kl\\,|\\Psi|^2',
+ c:[r_('a','기온의 파동이 서쪽으로 뒤처진 정도',-.5,.5,.01,.25,v=>fmt(v,2)+' L'),r_('Z','고도의 진폭',10,150,5,60,v=>v+' m'),r_('T','기온의 진폭',0,10,.5,5,v=>fmt(v)+' K'),r_('l','남북 파수의 비 l/k',-2,2,.1,-1,v=>fmt(v))],
+ f(o){const k=2*Math.PI/4e6,Ps=g*o.Z/1e-4,al=2*Math.PI*o.a,h=.5*k*Ps*o.T*Math.sin(al),m=-.5*k*k*o.l*Ps*Ps,P=new Plot({w:250,h:240,x:[-.5,1.5],y:[-1.4,1.7],xt:[-.5,0,.5,1,1.5],yt:[-1,0,1],xl:'x / L (동쪽 →)',yl:'크기를 맞춘 값'}),q=range(-.5,1.5,250),Q=new Plot({x0:360,w:160,h:160,y0:40,x:[-1,1],y:[-1,1]});
+  P.line([[-.5,0],[1.5,0]],GR,1).line(q.map(x=>[x,Math.cos(2*Math.PI*x)]),INK,2.5).line(q.map(x=>[x,Math.cos(2*Math.PI*x+al)]),RED,2.2,'6 4').line(q.map(x=>[x,-Math.sin(2*Math.PI*x)]),S60,1.8,'2 4');P.text(-.45,1.5,'실선 고도, 파선 기온, 점선 남풍','#475569','start',0,0,11);
+  const K=Math.hypot(1,o.l),n=[1/K,o.l/K];for(let i=-6;i<=6;i++){const c=i*.5/K;Q.line([[n[0]*c-3*n[1],n[1]*c+3*n[0]],[n[0]*c+3*n[1],n[1]*c-3*n[0]]],i%2?S60:INK,i%2?1.3:2.4,i%2?'5 4':'')}
+  if(Math.abs(m)>.5)Q.arrow([0,-.55*Math.sign(m)],[0,.55*Math.sign(m)],RED,5);
+  return{s:svg(530,300,P,Q,'<text x="440" y="26" font-size="12" text-anchor="middle">마루(실선)와 운동량속(화살표)</text>'),o:[['에디 열속',fmt(h)+' K m/s'],['에디 운동량속',fmt(m)+' m²/s²'],['남북 바람의 진폭',fmt(k*Ps)+' m/s']],m:(Math.abs(h)<.3?'열이 전해지지 않는다. ':h>0?'열이 북쪽으로 전해져 파동의 위치에너지가 커진다. ':'열이 남쪽으로 전해져 파동의 위치에너지가 작아진다. ')+(Math.abs(m)<.5?'마루가 남북으로 곧아 운동량이 전해지지 않는다.':m>0?'마루가 남서–북동으로 기울어 서풍 운동량이 북쪽으로 전해진다.':'마루가 북서–남동으로 기울어 서풍 운동량이 남쪽으로 전해진다.')}},
+ q:['열속이 가장 큰 위치를 찾는다. 기온골은 기압골의 어느 쪽에 있는가.','l/k의 부호를 바꾸면 운동량속의 방향은 어떻게 되는가.','고도의 진폭을 두 배로 하면 열속과 운동량속은 각각 몇 배가 되는가.']},
+
+{id:'6-6',ch:6,t:'소용돌이가 섞는 정도',lead:'마찰속도와 높이에서 바람의 기울기, 혼합길이, 확산계수를 구한다.',eq:'\\ell=\\kappa z,\\qquad \\frac{\\partial\\bar u}{\\partial z}=\\frac{u_*}{\\kappa z},\\qquad K=\\ell^2\\left|\\frac{\\partial\\bar u}{\\partial z}\\right|=\\kappa u_*z',
+ c:[r_('u','마찰속도 u*',.05,.8,.01,.3,v=>fmt(v,2)+' m/s'),r_('z','높이 z',1,50,1,10,v=>v+' m')],
+ f(o){const k=.4,G=z=>o.u/k/z,K=z=>k*o.u*z,A=new Plot({w:190,h:250,x:[0,.5],y:[0,50],xt:[0,.1,.2,.3,.4,.5],yt:[0,10,20,30,40,50],xl:'바람의 기울기 (s⁻¹)',yl:'높이 (m)'}),B=new Plot({x0:320,w:190,h:250,x:[0,16],y:[0,50],xt:[0,4,8,12,16],yt:[0,10,20,30,40,50],xl:'확산계수 K (m²/s)'}),q=range(.5,50,200);
+  A.line(q.map(z=>[G(z),z]),INK,2.6);if(G(o.z)<=.5)A.dot(G(o.z),o.z,S60);B.line(q.map(z=>[K(z),z]),INK,2.6).dot(K(o.z),o.z,S60);
+  return{s:svg(530,310,A,B),o:[['운동량속 u′w′',fmt(-o.u*o.u,3)+' m²/s²'],['바람의 기울기',fmt(G(o.z),3)+' s⁻¹'],['혼합길이',fmt(k*o.z)+' m'],['확산계수 K',fmt(K(o.z),2)+' m²/s'],['지표 응력 (ρ=1.2)',fmt(1.2*o.u*o.u,3)+' N/m²']],m:'높이가 커지면 소용돌이가 커져 잘 섞이므로 작은 기울기로도 같은 운동량을 나른다. 기울기와 K의 곱은 어느 높이에서나 u*²이다.'}},
+ q:['높이를 바꾸며 기울기와 K의 곱이 일정한지 확인한다.','마찰속도를 두 배로 하면 지표 응력은 몇 배가 되는가.']},
+
 {id:'10-1',ch:10,t:'기온경도와 바람의 연직 변화',lead:'남북 기온경도가 바람을 위로 갈수록 강하게 하거나 약하게 한다. 온도풍은 두 고도의 지균풍의 차이이다.',eq:'\\frac{\\partial u_g}{\\partial\\ln p}=\\frac Rf\\left(\\frac{\\partial T}{\\partial y}\\right)_p,\\qquad u_g(p)=u_g(p_0)-\\frac Rf\\frac{\\partial T}{\\partial y}\\ln\\frac{p_0}{p}',
  c:[s_('h','반구',[['1','북반구 (f > 0)'],['-1','남반구 (f < 0)']],'1'),r_('a','위도',20,70,1,45,v=>v+'°'),r_('T','∂T/∂y',-1.5,1.5,.05,-1,v=>fmt(v,2)+' K/100 km'),r_('u','1000 hPa 지균풍',-20,20,1,5,v=>fmt(v,0)+' m/s'),s_('x','세로축',[['1','ln p 눈금'],['0','p 눈금']],'1')],
  f(o){const f=+o.h*fcor(o.a),G=o.T*1e-5,u=p=>o.u-R/f*G*ln(1000/p);
@@ -361,7 +513,7 @@ function tri(o,f,adv){
   return{s:svg(480,296,P,l),o:out,m:msg+(adv?` |f|는 10⁻⁴ s⁻¹로 놓았다.`:' f는 10⁻⁴ s⁻¹(북반구)로 놓았다.')}
 }
 /* ---------- 화면 만들기 ---------- */
-const CH={1:'1장 함수, 미분, 적분',2:'2장 편미분과 전미분',3:'3장 벡터와 델 연산',10:'10장 온도풍'},main=document.getElementById('main'),tabs=document.getElementById('tabs'),toc=document.getElementById('toc');
+const CH={1:'1장 함수, 미분, 적분',2:'2장 편미분과 전미분',3:'3장 벡터와 델 연산',4:'4장 상미분방정식',5:'5장 복소수와 파동',6:'6장 규모, 섭동, 평균',10:'10장 온도풍'},main=document.getElementById('main'),tabs=document.getElementById('tabs'),toc=document.getElementById('toc');
 let cur=null;
 function card(L){
   const e=document.createElement('section');e.className='card';e.id='g'+L.id;
