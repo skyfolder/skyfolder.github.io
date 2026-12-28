@@ -27,10 +27,12 @@ a{color:var(--blue)}
 .top h1{margin:6px 0 4px;font-size:28px}
 .top p{margin:0;color:#cbd5e1;font-size:15px}
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:8px;padding:10px 0 6px;overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 8px;padding:10px 0 6px}
+@media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto}}
 .tabs button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:700;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.toc{display:flex;gap:14px;overflow-x:auto;padding:0 0 9px;font-size:14px;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:2px 14px;padding:5px 0 9px;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.toc{flex-wrap:nowrap;overflow-x:auto;padding-top:0}}
 .toc a{text-decoration:none}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
 .card h2{margin:0;font-size:20px}
@@ -452,6 +454,143 @@ const LABS=[
   return{s:svg(530,310,A,B),o:[['운동량속 u′w′',fmt(-o.u*o.u,3)+' m²/s²'],['바람의 기울기',fmt(G(o.z),3)+' s⁻¹'],['혼합길이',fmt(k*o.z)+' m'],['확산계수 K',fmt(K(o.z),2)+' m²/s'],['지표 응력 (ρ=1.2)',fmt(1.2*o.u*o.u,3)+' N/m²']],m:'높이가 커지면 소용돌이가 커져 잘 섞이므로 작은 기울기로도 같은 운동량을 나른다. 기울기와 K의 곱은 어느 높이에서나 u*²이다.'}},
  q:['높이를 바꾸며 기울기와 K의 곱이 일정한지 확인한다.','마찰속도를 두 배로 하면 지표 응력은 몇 배가 되는가.']},
 
+{id:'7-1',ch:7,t:'공기의 밀도와 기압이 낮아지는 빠르기',lead:'기온과 기압을 정하면 밀도가 정해지고, 밀도가 정해지면 위로 갈 때 낮아지는 기압을 알 수 있다.',eq:'\\rho=\\frac p{RT},\\qquad \\frac{\\partial p}{\\partial z}=-\\rho g',
+ c:[r_('T','기온',210,310,1,288,v=>v+' K ('+fmt(v-273.15,0)+' °C)'),r_('p','기압',100,1030,10,1000,v=>v+' hPa')],
+ f(o){const rho=o.p*100/R/o.T,P=new Plot({w:400,h:250,x:[210,310],y:[0,1.8],xt:[220,240,260,280,300],yt:[0,.5,1,1.5],xl:'기온 (K)',yl:'밀도 (kg m⁻³)'});
+  [1000,700,500,300].forEach(p=>{P.line(range(210,310).map(T=>[T,p*100/R/T]),GR,1.5)});P.line(range(210,310).map(T=>[T,o.p*100/R/T]),INK,2.8).dot(o.T,rho);[1000,700,500,300].forEach(p=>P.text(213,p*100/R/213,p+' hPa','#64748b','start',0,24,12));
+  return{s:svg(480,308,P),o:[['밀도',fmt(rho,3)+' kg/m³'],['100 m 올라갈 때',fmt(-rho*g,1)+' hPa'],['1 hPa 낮아지는 높이',fmt(100/rho/g,1)+' m']],m:`교실(200 m³)에 든 공기의 질량은 약 ${fmt(rho*200,0)} kg이다. 기압이 같으면 기온이 낮을수록 밀도가 크다.`}},
+ q:['1000 hPa에서 기온을 288 K에서 258 K로 낮춘다. 100 m를 올라갈 때 낮아지는 기압은 어떻게 변하는가.','300 hPa의 상층(220 K)에서 1 hPa가 낮아지려면 몇 m를 올라가야 하는가.']},
+
+{id:'7-2',ch:7,t:'층의 두께와 기온감률',lead:'지표의 기온과 감률을 바꾸어 두 등압면 사이의 두께를 구한다.',eq:'\\Delta z=\\frac{T_1}\\Gamma\\left[1-\\left(\\frac{p_2}{p_1}\\right)^{R\\Gamma/g}\\right]\\approx\\frac{R\\overline T}g\\ln\\frac{p_1}{p_2}',
+ c:[r_('T','바닥의 기온',240,310,1,288,v=>v+' K'),r_('G','감률 Γ',-5,9.5,.5,6.5,v=>fmt(v)+' K/km'),s_('p','층',[['1000,850','1000–850 hPa'],['1000,700','1000–700 hPa'],['1000,500','1000–500 hPa'],['850,500','850–500 hPa']],'1000,700')],
+ f(o){const [a,b]=o.p.split(',').map(Number),G=o.G/1000,L=ln(a/b),H=t=>Math.abs(G)<1e-6?R*o.T/g*ln(a/t):o.T/G*(1-(t/a)**(R*G/g)),dz=H(b),T2=o.T-G*dz,hy=R*(o.T+T2)/2/g*L,iso=R*o.T/g*L,Z=6.5,A=new Plot({w:190,h:260,x:[220,330],y:[0,Z],xt:[240,280,320],yt:[0,2,4,6],xl:'기온 (K)',yl:'바닥에서의 높이 (km)'}),B=new Plot({x0:320,w:190,h:260,x:[1000,450],y:[0,Z],xt:[1000,800,600],yt:[0,2,4,6],xl:'기압 (hPa)'}),q=range(b,a);
+  A.rect(220,330,0,dz/1e3,'#f1f5f9');B.rect(1000,450,0,dz/1e3,'#f1f5f9');A.line(q.map(p=>[o.T-G*H(p),H(p)/1e3]),INK,2.6).line([[o.T,0],[o.T,iso/1e3]],S60,1.8,'6 5');B.line(q.map(p=>[p,H(p)/1e3]),INK,2.6).line(q.map(p=>[p,R*o.T/g*ln(a/p)/1e3]),S60,1.8,'6 5').dot(b,dz/1e3);
+  return{s:svg(520,320,A,B),o:[['층의 두께',fmt(dz,0)+' m'],['평균 기온으로 어림',fmt(hy,0)+' m'],['등온층이면',fmt(iso,0)+' m'],['꼭대기의 기온',fmt(T2)+' K']],m:'파란 파선은 기온이 바닥과 같게 일정한 층이다. '+(o.G>0?'위로 갈수록 기온이 내려가면 층이 얇아진다.':o.G<0?'역전층에서는 층이 두꺼워진다.':'감률이 0이면 두 층이 같다.')}},
+ q:['예제 7.2의 값을 넣어 두께가 2910 m쯤 되는지 확인한다.','감률을 9.5로 키워도 평균 기온으로 어림한 값이 잘 맞는가. 층이 두꺼울 때와 얇을 때를 비교한다.']},
+
+{id:'7-3',ch:7,t:'두 기둥의 기압 차와 상층의 바람',lead:'지표 기압이 같은 두 지점의 기온만 바꾸어 상층의 지균풍을 만든다.',eq:'p=p_se^{-gz/RT},\\qquad u_g=-\\frac1{\\rho f}\\frac{p_N-p_S}{\\Delta y}',
+ c:[r_('S','남쪽 기온',240,300,1,280,v=>v+' K'),r_('N','북쪽 기온',240,300,1,260,v=>v+' K'),r_('z','높이',0,16,.5,5,v=>fmt(v)+' km'),r_('a','위도',20,70,1,45,v=>v+'°N')],
+ f(o){const pr=(T,z)=>1000*Math.exp(-g*z*1e3/R/T),u=z=>{const a=pr(o.S,z),b=pr(o.N,z),r=(a+b)*50/R/((o.S+o.N)/2);return (a-b)*100/1e6/r/fcor(o.a)},A=new Plot({w:190,h:260,x:[-45,45],y:[0,16],xt:[-40,-20,0,20,40],yt:[0,4,8,12,16],xl:'p(남) − p(북) (hPa)',yl:'높이 (km)'}),B=new Plot({x0:320,w:190,h:260,x:[-120,120],y:[0,16],xt:[-100,-50,0,50,100],yt:[0,4,8,12,16],xl:'지균풍 u (m/s)'}),q=range(0,16),a=pr(o.S,o.z),b=pr(o.N,o.z);
+  A.line([[0,0],[0,16]],GR,1.2).line(q.map(z=>[pr(o.S,z)-pr(o.N,z),z]),INK,2.6).dot(a-b,o.z);B.line([[0,0],[0,16]],GR,1.2).line(q.map(z=>[u(z),z]),INK,2.6).dot(u(o.z),o.z);
+  return{s:svg(520,320,A,B),o:[['남쪽 기압',fmt(a,0)+' hPa'],['북쪽 기압',fmt(b,0)+' hPa'],['지균풍',fmt(Math.abs(u(o.z)))+' m/s '+(Math.abs(u(o.z))<.05?'':u(o.z)>0?'서풍':'동풍')]],m:'두 지점의 거리는 1000 km, 지표 기압은 모두 1000 hPa이다. '+(o.S===o.N?'기온이 같으면 기압 차도 바람도 없다.':'기압 차는 8 km 부근에서 가장 크지만, 밀도가 작아지므로 바람은 위로 갈수록 계속 강해진다.')}},
+ q:['예제 7.3의 값을 넣어 약 35 m/s의 서풍이 나오는지 확인한다.','북쪽의 기온을 남쪽보다 높게 하면 바람의 방향은 어떻게 되는가.']},
+
+{id:'7-4',ch:7,t:'연직운동이 바꾸는 기온',lead:'상승하거나 하강하는 공기가 한 장소의 기온을 하루에 몇 K 바꾸는지 구한다.',eq:'S_p\\,\\omega,\\qquad S_p=\\frac{\\Gamma_d-\\Gamma}{\\rho g}',
+ c:[r_('G','기온감률 Γ',-3,9.7,.1,6.5,v=>fmt(v)+' K/km'),r_('w','연직 기압 속도 ω',-.5,.5,.01,-.1,v=>fmt(v,2)+' Pa/s'),r_('p','기압',300,900,50,500,v=>v+' hPa')],
+ f(o){const T=288*(o.p/1000)**.19,rho=o.p*100/R/T,Sp=(g/1004-o.G/1000)/rho/g,d=Sp*o.w*86400,P=new Plot({w:400,h:250,x:[-.5,.5],y:[-60,60],xt:[-.4,-.2,0,.2,.4],yt:[-60,-30,0,30,60],xl:'ω (Pa/s)  왼쪽은 상승, 오른쪽은 하강',yl:'기온 변화 (K/일)'});
+  P.line([[-.5,0],[.5,0]],GR,1.2).line([[0,-60],[0,60]],GR,1.2);[0,6.5].forEach(G=>{const s=(g/1004-G/1000)/rho/g*86400;P.line([[-.5,-.5*s],[.5,.5*s]],'#cbd5e1',1.6,'5 5')});P.line([[-.5,-.5*Sp*86400],[.5,.5*Sp*86400]],INK,2.6).dot(o.w,d);
+  return{s:svg(480,308,P),o:[['S_p',sci(Sp)+' K/Pa'],['기온 변화',(d>0?'+':'')+fmt(d)+' K/일'],['연직속도 w',fmt(-o.w/rho/g*100,1)+' cm/s']],m:Math.abs(d)<.05?'연직운동이 기온을 거의 바꾸지 않는다.':d<0?'상승하는 공기는 부피가 커지며 기온이 내려간다.':'하강하는 공기는 눌려 기온이 올라간다.'}},
+ q:['예제 7.4의 값을 넣어 하루에 약 −4 K가 되는지 확인한다.','감률을 9.7 가까이 키우면 직선의 기울기가 0에 가까워진다. 까닭을 말한다.']},
+
+{id:'7-5',ch:7,t:'이류와 단열 변화의 상쇄',lead:'온도이류와 연직운동을 바꾸어 기온이 변하지 않는 조합을 찾는다.',eq:'\\frac{\\partial T}{\\partial t}=-\\mathbf V\\cdot\\nabla T+S_p\\,\\omega+Q',
+ c:[r_('a','온도이류',-15,15,.5,9,v=>(v>0?'+':'')+fmt(v)+' K/일'),r_('w','연직속도 w',-4,4,.1,1.5,v=>fmt(v)+' cm/s'),r_('q','비단열 가열 Q',-3,15,.5,-1,v=>(v>0?'+':'')+fmt(v)+' K/일')],
+ f(o){const rg=8.7,Sp=5e-4,ad=-o.w/100*rg*Sp*86400,s=o.a+ad+o.q,P=new Plot({w:400,h:250,x:[0,4],y:[-20,32],xt:[],yt:[-20,-10,0,10,20,30],yl:'K/일'}),I=[[o.a,'이류','#fdba74'],[ad,'단열 변화','#93c5fd'],[o.q,'비단열','#cbd5e1'],[s,'기온 변화',INK]];
+  P.line([[0,0],[4,0]],GR,1.4);I.forEach((q,i)=>{P.rect(i+.2,i+.8,0,Math.max(-20,Math.min(32,q[0])),q[2]);P.text(i+.5,Math.max(-17,Math.min(30,q[0])),(q[0]>0?'+':'')+fmt(q[0]),INK,'middle',0,q[0]>=0?-6:16,12);P.s+=`<text x="${P.X(i+.5)}" y="282" font-size="13" text-anchor="middle">${q[1]}</text>`});
+  const w0=(o.a+o.q)/(rg*Sp*864);return{s:svg(480,292,P),o:[['단열 변화',fmt(ad)+' K/일'],['기온 변화',(s>0?'+':'')+fmt(s)+' K/일'],['상쇄되는 w',fmt(w0)+' cm/s']],m:'700 hPa(ρg = 8.7 Pa/m, S_p = 5×10⁻⁴ K/Pa)에서 계산하였다. '+(Math.abs(s)<.5?'세 항이 거의 상쇄되어 기온이 변하지 않는다.':o.a>0&&o.w>0?'온난이류를 상승이 줄이고 있다.':'')}},
+ q:['온난이류 +9 K/일에서 기온이 변하지 않게 하는 연직속도를 찾는다.','비가 많이 내려 Q가 +12 K/일이면, 한랭이류가 없어도 공기가 올라가야 하는 까닭을 확인한다.']},
+
+{id:'8-1',ch:8,t:'기온은 변하고 온위는 변하지 않는다',lead:'공기를 단열로 옮기며 기온과 온위를 비교한다.',eq:'\\theta=T\\left(\\frac{p_0}p\\right)^{R/c_p}',
+ c:[r_('T','처음 기온',230,310,1,283,v=>v+' K'),r_('a','처음 기압',300,1000,10,850,v=>v+' hPa'),r_('b','옮긴 기압',300,1000,10,1000,v=>v+' hPa')],
+ f(o){const K=.286,th=o.T*(1000/o.a)**K,T2=th*(o.b/1000)**K,P=new Plot({w:400,h:270,x:[180,350],y:[1000,300],xt:[200,240,280,320],yt:[1000,800,600,400],xl:'기온 (K)',yl:'기압 (hPa)'}),q=range(300,1000);
+  [260,280,300,320,340].forEach(t=>P.line(q.map(p=>[t*(p/1000)**K,p]),'#cbd5e1',1.3));P.line(q.map(p=>[th*(p/1000)**K,p]),S60,2,'6 5').line(range(o.a,o.b,40).map(p=>[th*(p/1000)**K,p]),INK,3.4).dot(o.T,o.a,INK).dot(T2,o.b);
+  return{s:svg(480,328,P),o:[['온위',fmt(th)+' K'],['옮긴 뒤 기온',fmt(T2)+' K ('+fmt(T2-273.15)+' °C)'],['기온 변화',(T2>o.T?'+':'')+fmt(T2-o.T)+' K']],m:'회색 곡선은 온위가 260~340 K인 건조단열선이다. 공기는 자기 온위의 곡선을 따라서만 움직인다.'}},
+ q:['예제 8.1의 값을 넣어 296.5 K가 되는지 확인한다.','300 hPa에서 229 K(−44 °C)인 공기를 단열로 1000 hPa까지 옮기면 몇 °C가 되는가.']},
+
+{id:'8-2',ch:8,t:'안정한가 불안정한가',lead:'환경감률을 바꾸어 밀어 올린 공기와 주위의 기온을 비교한다.',eq:'T_{\\text{덩이}}-T_{\\text{주위}}=(\\Gamma-\\Gamma_d)\\,\\delta z',
+ c:[r_('G','환경감률 Γ',-5,15,.1,6.5,v=>fmt(v)+' K/km'),r_('d','밀어 올린 높이',-1,1,.05,.6,v=>fmt(v,2)+' km')],
+ f(o){const Gd=9.77,Tp=280-Gd*o.d,Te=280-o.G*o.d,D=Tp-Te,P=new Plot({w:400,h:270,x:[262,298],y:[-1,1],xt:[265,275,285,295],yt:[-1,-.5,0,.5,1],xl:'기온 (K)',yl:'처음 위치에서의 높이 (km)'});
+  P.line([[262,0],[298,0]],GR,1.2).line([[280+o.G,-1],[280-o.G,1]],INK,3).line([[280+Gd,-1],[280-Gd,1]],S60,2,'6 5');if(Math.abs(D)>.03)P.arrow([Tp,o.d],[Tp,o.d+Math.max(-.35,Math.min(.35,D*.12))],RED,4);P.dot(Te,o.d,INK).dot(Tp,o.d);
+  const st=Math.abs(o.G-Gd)<.06?'중립':o.G<Gd?'안정':'불안정';return{s:svg(480,328,P),o:[['공기덩이 − 주위',(D>0?'+':'')+fmt(D)+' K'],['∂θ/∂z 의 부호',st==='중립'?'0':o.G<Gd?'양':'음'],['정적 안정도',st]],m:'굵은 선은 주위의 기온, 파란 파선은 공기덩이가 지나가는 건조단열선이다. 화살표는 공기덩이가 받는 힘의 방향이다. '+(st==='안정'?'제자리로 돌아온다.':st==='불안정'?'제자리에서 멀어진다.':'옮긴 자리에 머무른다.')}},
+ q:['환경감률을 천천히 키우며 화살표의 방향이 바뀌는 값을 찾는다.','공기를 아래로 밀어 내려도 안정과 불안정의 판정이 같은지 확인한다.']},
+
+{id:'8-3',ch:8,t:'공기의 용수철',lead:'환경감률이 부력진동의 주기를 정한다. 감률이 건조단열감률을 넘으면 진동이 사라진다.',eq:'\\frac{D^2}{Dt^2}\\delta z=-N^2\\delta z,\\qquad N^2=\\frac gT(\\Gamma_d-\\Gamma)',
+ c:[r_('G','환경감률 Γ',-5,12,.1,6.5,v=>fmt(v)+' K/km'),r_('z','처음 높이',50,300,10,200,v=>v+' m')],
+ f(o){const N2=g/260*(9.77-o.G)/1000,N=Math.sqrt(Math.abs(N2)),y=t=>o.z*(N2>1e-7?Math.cos(N*t):N2<-1e-7?Math.cosh(N*t):1),P=new Plot({w:400,h:250,x:[0,30],y:[-400,800],xt:[0,5,10,15,20,25,30],yt:[-400,0,400,800],xl:'시간 (분)',yl:'제자리에서의 높이 (m)'});
+  P.line([[0,0],[30,0]],GR,1.2).line(range(0,30,400).map(m=>[m,y(m*60)]),INK,2.6).dot(0,o.z);const T=2*Math.PI/N/60;
+  return{s:svg(480,308,P),o:[['N²',sci(N2)+' s⁻²'],['주기',N2>1e-7?fmt(T)+'분':'없음'],['정적 안정도',N2>1e-7?'안정':N2<-1e-7?'불안정':'중립']],m:N2>1e-7?`바람이 20 m/s이면 산 뒤에 약 ${fmt(T*60*20/1000,0)} km 간격의 물결구름이 생긴다.`:'되돌리는 힘이 없으므로 진동하지 않는다.'}},
+ q:['등온층(Γ = 0)과 역전층에서 주기는 몇 분인가.','처음 높이를 두 배로 하면 주기가 변하는지 확인한다.']},
+
+{id:'8-4',ch:8,t:'층을 통째로 들어 올리기',lead:'두께 100 hPa인 층을 단열로 올리고 내리며 감률의 변화를 살펴본다.',eq:'\\Gamma_d-\\Gamma=\\text{일정}\\times p',
+ c:[r_('G','처음 감률',-10,9.5,.5,-2,v=>fmt(v)+' K/km'),r_('a','처음 기압',450,950,10,950,v=>v+' hPa'),r_('b','옮긴 기압',250,950,10,450,v=>v+' hPa')],
+ f(o){const Gd=9.77,G=p=>Gd-(Gd-o.G)*p/o.a,Gb=G(o.b),P=new Plot({w:400,h:260,x:[-14,12],y:[1000,200],xt:[-10,-5,0,5,10],yt:[1000,800,600,400,200],xl:'감률 (K/km)',yl:'층의 가운데 기압 (hPa)'});
+  P.line([[0,1000],[0,200]],GR,1.2).line([[Gd,1000],[Gd,200]],S60,1.8,'6 5').text(Gd,960,'Γd',S60,'end',-6).line(range(200,1000).map(p=>[G(p),p]),'#cbd5e1',2).line([[o.G,o.a],[Gb,o.b]],INK,3.4).dot(o.G,o.a,INK).dot(Gb,o.b);
+  return{s:svg(480,318,P),o:[['새 감률',fmt(Gb)+' K/km'],['Γd − Γ 의 비',fmt(o.b/o.a,2)+'배'],['층의 상태',Gb<0?'역전층':Gb<Gd-.05?'안정':'중립']],m:o.b<o.a?'올라가면 층이 두꺼워져 감률이 건조단열감률에 가까워진다. 안정도가 작아진다.':o.b>o.a?'내려오면 층이 얇아져 더 안정해진다.':'같은 자리이다.'}},
+ q:['예제 8.4의 (가)와 (나)를 확인한다.','500 hPa, 감률 7 K/km인 층을 900 hPa로 내린다. 역전층이 되는가. 감률이 3 K/km이면 어떠한가.']},
+
+{id:'8-5',ch:8,t:'습윤단열감률은 기온에 따라 다르다',lead:'포화된 공기의 기온과 기압을 바꾸어 습윤단열감률과 상당온위를 구한다.',eq:'\\Gamma_s=\\Gamma_d\\,\\frac{1+L_cq_s/RT}{1+aL_cq_s/c_p},\\qquad \\theta_e\\approx\\theta\\,e^{L_cq_s/c_pT}',
+ c:[r_('T','기온',-50,35,1,15,v=>v+' °C'),r_('p','기압',300,1000,50,1000,v=>v+' hPa')],
+ f(o){const Lc=2.5e6,cp=1004,es=T=>611*Math.exp(17.67*(T-273.15)/(T-29.65)),qs=(T,p)=>.622*es(T)/(p*100-.378*es(T)),Gs=(T,p)=>{const q=qs(T,p);return 9.77*(1+Lc*q/R/T)/(1+Lc*Lc*q/461/T/T/cp)},T=o.T+273.15,q=qs(T,o.p),th=T*(1000/o.p)**.286,P=new Plot({w:400,h:250,x:[-50,35],y:[0,11],xt:[-40,-20,0,20],yt:[0,2,4,6,8,10],xl:'기온 (°C)',yl:'감률 (K/km)'});
+  P.line([[-50,9.77],[35,9.77]],S60,1.8,'6 5').text(-48,9.77,'건조단열감률',S60,'start',0,-6);[1000,500].forEach(p=>P.line(range(-50,35).map(t=>[t,Gs(t+273.15,p)]),'#cbd5e1',1.6));P.line(range(-50,35).map(t=>[t,Gs(t+273.15,o.p)]),INK,2.8).dot(o.T,Gs(T,o.p));
+  return{s:svg(480,308,P),o:[['포화혼합비',fmt(q*1000,1)+' g/kg'],['습윤단열감률',fmt(Gs(T,o.p))+' K/km'],['온위',fmt(th)+' K'],['상당온위',fmt(th*Math.exp(Lc*q/cp/T))+' K']],m:'회색 선은 1000 hPa(위)와 500 hPa(아래)의 값이다. 덥고 습한 공기일수록 응결열이 많아 기온이 천천히 내려간다.'}},
+ q:['15 °C, 1000 hPa에서 예제 8.5의 (다)를 확인한다.','−40 °C에서 습윤단열감률이 건조단열감률에 가까워지는 까닭을 포화혼합비로 설명한다.']},
+
+{id:'8-6',ch:8,t:'자유대류고도 찾기',lead:'땅 가까이 공기의 상당온위를 바꾸어 구름이 스스로 자라는 높이의 범위를 찾는다.',eq:'\\theta_e(\\text{공기덩이})=\\theta_e^{*}(\\text{주위})',
+ c:[r_('e','땅 가까이의 상당온위',330,365,.5,350,v=>fmt(v)+' K')],
+ f(o){const p=[1000,900,800,700,600,500,400,300,250,200],s=[382,366,352,344,340,339,341,346,351,362],S=q=>{for(let i=0;i<9;i++)if(q<=p[i]&&q>=p[i+1])return s[i]+(s[i+1]-s[i])*(p[i]-q)/(p[i]-p[i+1]);return s[9]},Q=range(200,1000,800),P=new Plot({w:400,h:280,x:[325,385],y:[1000,200],xt:[330,340,350,360,370,380],yt:[1000,800,600,400,200],xl:'상당온위 (K)',yl:'기압 (hPa)'});
+  const inn=Q.filter(q=>S(q)<o.e),ok=inn.length>0,lfc=ok?Math.max(...inn):0,el=ok?Math.min(...inn):0;let A=0;if(ok){inn.forEach(q=>P.line([[S(q),q],[o.e,q]],'#fed7aa',1.2));inn.forEach(q=>{A+=(o.e-S(q))/2.9*R/q})}
+  P.line(Q.map(q=>[S(q),q]),INK,2.8).text(366,900,'θe* (주위)',INK,'start',14,-8).line([[o.e,1000],[o.e,200]],RED,2.2,'6 5');if(ok)P.dot(o.e,lfc).text(o.e,lfc,'자유대류고도',RED,'end',-10,4).dot(o.e,el).text(o.e,el,'평형고도',RED,'end',-10,-6);
+  return{s:svg(480,338,P),o:[['자유대류고도',ok?fmt(lfc,0)+' hPa':'없음'],['평형고도',ok?fmt(el,0)+' hPa':'없음'],['CAPE (어림)',ok?fmt(A,0)+' J/kg':'0']],m:ok?`색칠한 부분에서 공기덩이가 주위보다 기온이 높다. 상승류는 이론상 ${fmt(Math.sqrt(2*A),0)} m/s까지 강해질 수 있다.`:'상당온위가 모든 높이의 θe*보다 작아 스스로 올라가는 곳이 없다.'}},
+ q:['예제 8.6의 350 K와 338 K를 넣어 답을 확인한다.','상당온위를 2 K씩 높이면 자유대류고도와 구름 꼭대기는 각각 어떻게 변하는가.']},
+
+{id:'9-1',ch:9,t:'코리올리 힘의 방향과 크기',lead:'위도와 바람을 바꾸어 코리올리 힘을 구한다.',eq:'\\mathbf C=-f\\,\\mathbf k\\times\\mathbf V=(fv,\\,-fu),\\qquad f=2\\Omega\\sin\\varphi',
+ c:[r_('a','위도',-90,90,1,45,v=>(v<0?fmt(-v,0)+'°S':v+'°N')),r_('s','풍속',0,60,1,30,v=>v+' m/s'),r_('d','풍향',0,355,5,270,v=>v+'° ('+dirName(v)+'풍)')],
+ f(o){const f=fcor(o.a),[u,v]=vec(o.s,o.d),C=[f*v,-f*u],k=1.2e4,A=new Plot({x0:20,w:260,h:260,x:[-70,70],y:[-70,70]}),B=new Plot({x0:350,w:170,h:225,x:[-90,90],y:[-1.6,1.6],xt:[-90,0,90],yt:[-1,0,1],xl:'위도 (도)',yl:'f (10⁻⁴ s⁻¹)'});
+  A.line([[-70,0],[70,0]],'#e2e8f0',1).line([[0,-70],[0,70]],'#e2e8f0',1).arrow([0,0],[u,v],INK,4.5).arrow([0,0],[C[0]*k,C[1]*k],RED,4.5).text(0,66,'북','#64748b','middle',0,6).text(66,0,'동','#64748b','middle',0,-6);B.line([[-90,0],[90,0]],GR,1).line(range(-90,90).map(x=>[x,fcor(x)*1e4]),INK,2.5).dot(o.a,f*1e4);
+  const m=Math.abs(f)*o.s;return{s:svg(530,290,A,B),o:[['f',sci(f,2)+' s⁻¹'],['코리올리 힘',sci(m)+' m/s²'],['1시간 동안 휘는 거리',fmt(.5*m*3600**2/1000)+' km']],m:'검은 화살표는 바람, 주황 화살표는 코리올리 힘이다. '+(Math.abs(o.a)<1||o.s===0?'힘이 0이다.':o.a>0?'북반구에서는 바람의 오른쪽으로 작용한다.':'남반구에서는 바람의 왼쪽으로 작용한다.')}},
+ q:['풍향을 돌려도 두 화살표가 언제나 수직인지 확인한다.','적도에서 코리올리 힘은 얼마인가. 남반구로 가면 방향이 어떻게 바뀌는가.']},
+
+{id:'9-2',ch:9,t:'등고선 간격으로 바람 구하기',lead:'60 m 간격의 등고선 사이의 거리와 위도로 지균풍을 구한다.',eq:'V_g=\\frac gf\\,\\frac{60\\ \\mathrm m}{\\Delta n}',
+ c:[r_('n','등고선 간격',50,600,10,200,v=>v+' km'),r_('a','위도',10,80,1,40,v=>v+'°N')],
+ f(o){const f=fcor(o.a),V=n=>g*60/(n*1e3)/f,A=new Plot({x0:20,w:210,h:250,x:[0,1000],y:[0,1200]}),B=new Plot({x0:310,w:210,h:235,x:[50,600],y:[0,120],xt:[100,300,500],yt:[0,40,80,120],xl:'등고선 간격 (km)',yl:'지균풍 (m/s)'}),v=V(o.n);
+  for(let i=0;i*o.n<=1200;i++)A.line([[0,i*o.n],[1000,i*o.n]],S60,1.4);A.arrow([200,600],[200+Math.min(780,v*11),600],INK,5).text(500,1160,'낮은 쪽','#64748b','middle',0,4).text(500,60,'높은 쪽','#64748b','middle',0,4);
+  [20,40,60].forEach(l=>B.line(range(50,600).map(n=>[n,g*60/(n*1e3)/fcor(l)]),'#cbd5e1',1.4));B.line(range(50,600).map(n=>[n,V(n)]),INK,2.6).dot(o.n,Math.min(120,v));
+  return{s:svg(530,296,A,B),o:[['지균풍',fmt(v)+' m/s'],['등압면의 기울기',fmt(60/o.n,2)+' m/km'],['로스비 수 (1000 km)',fmt(v/f/1e6,2)]],m:(v>90?'이렇게 강한 지균풍은 실제로 보기 어렵다. 저위도에서는 지균풍을 쓰지 않는다.':'왼쪽은 1000 km 너비의 일기도이다. 간격이 좁을수록, 위도가 낮을수록 바람이 강하다.')}},
+ q:['예제 9.2의 값(40°N, 200 km)을 넣고, 위도를 20°로 바꾸어 비교한다.','30 m/s의 바람이 부는 등고선 간격을 30°N과 60°N에서 각각 찾는다.']},
+
+{id:'9-3',ch:9,t:'가속도와 비지균풍',lead:'공기의 가속도를 정하면 비지균풍의 크기와 방향이 정해진다.',eq:'\\mathbf V_a=\\frac1f\\,\\mathbf k\\times\\frac{D\\mathbf V}{Dt}',
+ c:[r_('x','동쪽 가속도',-10,10,.5,6,v=>fmt(v)+'×10⁻⁴ m/s²'),r_('y','북쪽 가속도',-10,10,.5,0,v=>fmt(v)+'×10⁻⁴ m/s²'),r_('u','실제 바람 (서풍)',0,60,1,30,v=>v+' m/s'),r_('a','위도',20,80,1,43,v=>v+'°N')],
+ f(o){const f=fcor(o.a),a=[o.x*1e-4,o.y*1e-4],Va=[-a[1]/f,a[0]/f],Vg=[o.u-Va[0],-Va[1]],P=new Plot({x0:30,w:360,h:260,x:[-25,85],y:[-40,40]});
+  P.text(0,36,'북','#64748b','middle',0,0,12).text(82,0,'동','#64748b','middle',0,-6,12).line([[-25,0],[85,0]],'#e2e8f0',1).line([[0,-40],[0,40]],'#e2e8f0',1).arrow([0,0],Vg,'#64748b',4).arrow(Vg,[o.u,0],RED,5).arrow([0,0],[o.u,0],INK,4);if(o.x||o.y)P.arrow([55,28],[55+o.x*2,28+o.y*1.1],S60,3.5).text(55,36,'가속도',S60,'middle',0,0,12);
+  const m=Math.hypot(...Va);let l='<g font-size="13">';[[INK,'실제 바람'],['#64748b','지균풍'],[RED,'비지균풍']].forEach((q,i)=>{l+=`<line x1="402" x2="426" y1="${40+i*24}" y2="${40+i*24}" stroke="${q[0]}" stroke-width="4"/><text x="432" y="${44+i*24}">${q[1]}</text>`});l+='</g>';
+  return{s:svg(520,290,P,l),o:[['비지균풍',fmt(m)+' m/s'],['지균풍',fmt(Math.hypot(...Vg))+' m/s'],['비지균풍의 방향',m<.05?'–':dirName(Math.atan2(Va[0],Va[1])/D2R)+'쪽']],m:m<.05?'가속도가 없으면 실제 바람은 지균풍과 같다.':'비지균풍은 가속도를 왼쪽으로 90° 돌린 방향이다. '+(o.x>0?'빨라지는 서풍은 북쪽(지위가 낮은 쪽)으로 등고선을 가로지른다.':o.x<0?'느려지는 서풍은 남쪽(지위가 높은 쪽)으로 등고선을 가로지른다.':'')}},
+ q:['예제 9.3의 가속도 6×10⁻⁴를 넣는다. 비지균풍은 몇 m/s인가.','2012년 제1문(동쪽으로 10×10⁻⁴, f ≈ 10⁻⁴)을 넣어 답을 확인한다.']},
+
+{id:'9-4',ch:9,t:'해가 진 뒤의 바람',lead:'마찰이 사라진 바람은 지균풍을 중심으로 시계 방향으로 돈다.',eq:'W-W_g=(W_0-W_g)\\,e^{-ift}',
+ c:[r_('a','위도',10,80,1,40,v=>v+'°N'),r_('g','지균풍 (서풍)',4,20,1,12,v=>v+' m/s'),r_('u','저녁의 u',0,15,.5,8,v=>fmt(v)+' m/s'),r_('v','저녁의 v',0,8,.5,3,v=>fmt(v)+' m/s'),r_('t','지난 시간',0,24,.5,7.5,v=>fmt(v)+' 시간')],
+ f(o){const f=fcor(o.a),x=o.u-o.g,y=o.v,W=h=>{const q=f*h*3600,c=Math.cos(q),s=Math.sin(q);return[o.g+x*c+y*s,y*c-x*s]},A=new Plot({x0:50,w:240,h:240,x:[-6,34],y:[-20,20],xt:[0,10,20,30],yt:[-20,-10,0,10,20],xl:'u (m/s)'}),B=new Plot({x0:345,w:175,h:240,x:[0,24],y:[0,35],xt:[0,6,12,18,24],yt:[0,10,20,30],xl:'지난 시간 (시간)',yl:'풍속 (m/s)'}),w=W(o.t),r=Math.hypot(x,y),T=2*Math.PI/f/3600;
+  A.line(range(0,T).map(W),'#cbd5e1',2).arrow([0,0],[o.g,0],'#64748b',3.5).arrow([0,0],[o.u,o.v],GR,2.5).arrow([0,0],w,INK,4).dot(...w);B.line([[0,o.g],[24,o.g]],S60,1.6,'6 5').line(range(0,24).map(h=>[h,Math.hypot(...W(h))]),INK,2.6).dot(o.t,Math.hypot(...w));
+  let ang=Math.atan2(y,x);if(ang<0)ang+=2*Math.PI;const tm=ang/f/3600;return{s:svg(530,300,A,B),o:[['관성주기',fmt(T)+'시간'],['지금 풍속',fmt(Math.hypot(...w))+' m/s'],['최대 풍속',fmt(o.g+r)+' m/s'],['최대가 되는 때',r<.05?'–':fmt(tm)+'시간 뒤']],m:'회색 화살표는 저녁의 바람과 지균풍, 파란 파선은 지균풍의 속력이다. 저녁에 약하던 바람이 한밤중에 지균풍보다 강해진다.'}},
+ q:['예제 9.4의 값을 확인한다. 풍속은 몇 시간 뒤에 가장 강한가.','위도 30°에서는 관성주기가 24시간이다. 해가 뜨기 전에 최대가 되는가.']},
+
+{id:'9-5',ch:9,t:'굽은 길의 바람',lead:'곡률 반지름과 기압경도를 바꾸어 경도풍과 지균풍을 비교한다.',eq:'\\frac{V^2}R+fV=fV_g,\\qquad \\frac{V_g}V=1+\\frac V{fR}',
+ c:[s_('k','기압계',[['1','저기압'],['-1','고기압']],'1'),r_('R','곡률 반지름 |R|',100,3000,50,600,v=>v+' km'),r_('g','지균풍 (기압경도)',2,60,1,30,v=>v+' m/s')],
+ f(o){const f=1e-4,Rr=o.k*o.R*1e3,q=(f*Rr/2)**2+f*Rr*o.g,ok=q>=0,V=ok?-f*Rr/2+(o.k>0?1:-1)*Math.sqrt(q):NaN,P=new Plot({w:380,h:240,x:[0,3],y:[-7,7],xt:[],yt:[-6,-3,0,3,6],yl:'힘 (10⁻³ m/s²), 위쪽이 중심 쪽'});
+  if(ok){const e=V*V/Math.abs(Rr)*1e3,c=f*V*1e3,p=f*o.g*1e3,s=+o.k;[[p*s,'기압경도력','#fdba74'],[-c*s,'코리올리 힘','#93c5fd'],[-e,'원심력','#cbd5e1']].forEach((r,i)=>{P.rect(i+.2,i+.8,0,r[0],r[2]);P.text(i+.5,r[0],r[1],INK,'middle',0,r[0]>=0?-6:16,12)})}P.line([[0,0],[3,0]],INK,1.4);
+  return{s:svg(460,270,P),o:[['경도풍 V',ok?fmt(V)+' m/s':'없음'],['지균풍 V_g',fmt(o.g,0)+' m/s'],['로스비 수',ok?fmt(V/f/Math.abs(Rr),2):'–']],m:!ok?'근호 안이 음이다. 이렇게 큰 기압경도를 가진 고기압은 있을 수 없다.':o.k>0?'원심력이 코리올리 힘을 도와 기압경도력을 막는다. 바람이 지균풍보다 약해도 된다.':'원심력이 기압경도력과 같은 쪽으로 작용한다. 코리올리 힘이 커야 하므로 바람이 지균풍보다 강하다.'}},
+ q:['예제 9.5의 값을 넣고, 같은 값에서 고기압으로 바꾸어 본다.','반지름을 3000 km로 키우면 경도풍과 지균풍의 차이는 몇 %인가.']},
+
+{id:'9-6',ch:9,t:'고기압이 넘을 수 없는 선',lead:'기압경도를 키우며 저기압과 고기압의 해를 비교한다.',eq:'V=-\\frac{fR}2\\pm\\left(\\frac{f^2R^2}4+fRV_g\\right)^{1/2},\\qquad V_{g}\\le\\frac{f|R|}4',
+ c:[r_('g','지균풍 (기압경도)',0,60,.5,20,v=>fmt(v)+' m/s'),r_('R','곡률 반지름 |R|',200,2500,50,1000,v=>v+' km'),r_('a','위도',20,80,1,43,v=>v+'°N')],
+ f(o){const f=fcor(o.a),F=f*o.R*1e3,lim=F/4,lo=x=>-F/2+Math.sqrt(F*F/4+F*x),hi=x=>F/2-Math.sqrt(F*F/4-F*x),h2=x=>F/2+Math.sqrt(F*F/4-F*x),P=new Plot({w:400,h:270,x:[0,60],y:[0,120],xt:[0,20,40,60],yt:[0,40,80,120],xl:'지균풍 V_g (m/s)',yl:'경도풍 V (m/s)'}),m=Math.min(60,lim),ok=o.g<=lim;
+  P.line([[0,0],[60,60]],'#cbd5e1',1.6).line(range(0,60).map(x=>[x,lo(x)]),S60,2.6).line(range(0,m).map(x=>[x,hi(x)]),RED,2.8).line(range(0,m).map(x=>[x,h2(x)]),RED,1.8,'3 5').line([[lim,0],[lim,120]],GR,1.4,'6 5').dot(o.g,lo(o.g),S60);if(ok)P.dot(o.g,hi(o.g));P.text(58,lo(58),'저기압',S60,'end',0,22).text(m*.82,hi(m*.82),'고기압',RED,'end',-6,-14);
+  return{s:svg(480,328,P),o:[['저기압의 바람',fmt(lo(o.g))+' m/s'],['고기압의 바람',ok?fmt(hi(o.g))+' m/s':'없음'],['고기압의 한계 V_g',fmt(lim)+' m/s'],['그때의 바람',fmt(F/2)+' m/s']],m:ok?'주황 점선은 비정상 고기압의 해로, 큰 규모의 대기에서는 관측되지 않는다.':'고기압의 한계를 넘었다. 이 기압경도에서는 저기압만 있을 수 있다.'}},
+ q:['한계에 이른 고기압의 바람이 지균풍의 두 배인지 확인한다.','반지름을 200 km로 줄이면 고기압의 한계는 얼마인가. 고기압 중심 부근이 평평한 까닭과 연결한다.']},
+
+{id:'9-7',ch:9,t:'토네이도의 중심기압',lead:'최대 풍속과 반지름을 바꾸어 기압이 얼마나 낮아지는지 구한다.',eq:'\\frac{V^2}r=\\frac1\\rho\\frac{\\partial p}{\\partial r},\\qquad p_c=p\\,e^{-V^2/2RT}',
+ c:[r_('V','최대 풍속',20,140,1,90,v=>v+' m/s'),r_('r','최대풍속반경',20,500,10,100,v=>v+' m'),r_('T','기온',270,310,1,288,v=>v+' K')],
+ f(o){const X=1000,N=600,V=r=>r<o.r?o.V*r/o.r:o.V*o.r/r,rt=R*o.T,p=[];let s=0;const dr=X/N;for(let i=N;i>=0;i--){const r=i*dr;p[i]=[r,990*Math.exp(-s)];if(i)s+=V(r)**2/rt/r*dr}
+  const A=new Plot({w:185,h:240,x:[0,X],y:[0,150],xt:[0,500,1000],yt:[0,50,100,150],xl:'중심에서의 거리 (m)',yl:'풍속 (m/s)'}),B=new Plot({x0:325,w:185,h:240,x:[0,X],y:[760,1000],xt:[0,500,1000],yt:[800,900,1000],xl:'중심에서의 거리 (m)',yl:'기압 (hPa)'}),pm=p[Math.round(o.r/dr)][1];A.line(range(0,X,400).map(r=>[r,V(r)]),INK,2.6).dot(o.r,o.V);B.line(p,INK,2.6).dot(0,p[0][1]).dot(o.r,pm,INK);
+  return{s:svg(535,300,A,B),o:[['중심기압',fmt(p[0][1],0)+' hPa'],['최대풍속반경의 기압',fmt(pm,0)+' hPa'],['안쪽의 기압 차',fmt(pm-p[0][1],0)+' hPa'],['로스비 수',sci(o.V/1e-4/o.r)]],m:'1 km 떨어진 곳의 기압을 990 hPa로 놓았다. 안쪽의 기압 차는 반지름과 관계없이 풍속만으로 정해진다.'}},
+ q:['반지름을 바꾸어도 안쪽의 기압 차가 거의 변하지 않는지 확인한다.','풍속을 두 배로 하면 기압 차는 몇 배가 되는가.']},
+
+{id:'9-8',ch:9,t:'이동하는 저기압의 두 바람',lead:'저기압의 이동 속력을 키우며 북쪽과 남쪽의 유적과 경도풍을 비교한다.',eq:'R_t=\\frac{R_s}{1-C\\cos\\gamma/V}',
+ c:[r_('C','이동 속력 C',0,30,.5,8,v=>fmt(v)+' m/s'),r_('V','접선 풍속 V',8,40,1,20,v=>v+' m/s'),r_('R','저기압의 반지름',200,1200,50,500,v=>v+' km'),r_('g','지균풍',8,50,1,25,v=>v+' m/s')],
+ f(o){const f=1e-4,kt=s=>(1+s*o.C/o.V)/(o.R*1e3),gw=s=>{const k=kt(s);if(Math.abs(k)<1e-10)return o.g;const q=f*f+4*k*f*o.g;return q<0?NaN:(-f+Math.sqrt(q))/(2*k)},M=Math.max(900,o.R*1.3),A=new Plot({x0:20,w:290,h:290,x:[-M,M],y:[-M,M]}),B=new Plot({x0:380,w:140,h:240,x:[0,2],y:[0,60],xt:[],yt:[0,20,40,60],yl:'경도풍 (m/s)'});
+  A.line(range(0,2*Math.PI).map(t=>[o.R*Math.cos(t),o.R*Math.sin(t)]),GR,1.6,'5 5');[[1,o.R],[-1,-o.R]].forEach(([s,y0])=>{const k=kt(s)*1e3,D=Math.min(900,o.V*8*3.6);A.line(range(-D,D,80).map(d=>Math.abs(k)<1e-7?[-s*d,y0]:[-s*Math.sin(k*d)/k,y0-s*(1-Math.cos(k*d))/k]),s>0?S60:RED,3.6).dot(0,y0,s>0?S60:RED)});A.text(0,0,'L',INK,'middle',0,8,22);if(o.C)A.arrow([M*.09,0],[M*(.09+o.C*.012),0],'#64748b',4);
+  const n=gw(1),d=gw(-1);[[n,'북쪽','#93c5fd'],[d,'남쪽','#fdba74']].forEach((q,i)=>{if(isFinite(q[0])){B.rect(i+.2,i+.8,0,Math.min(60,q[0]),q[2]);B.text(i+.5,Math.min(56,q[0]),fmt(q[0]),INK,'middle',0,-6,12)}B.s+=`<text x="${B.X(i+.5)}" y="272" font-size="13" text-anchor="middle">${q[1]}</text>`});B.line([[0,o.g],[2,o.g]],INK,1.4,'6 5');
+  const RT=s=>{const k=kt(s)*1e3;return Math.abs(k)<1e-6?'∞ (곧은 길)':fmt(1/k,0)+' km'};return{s:svg(530,310,A,B),o:[['북쪽 R_t',RT(1)],['남쪽 R_t',RT(-1)],['북쪽 바람',fmt(n)+' m/s'],['남쪽 바람',isFinite(d)?fmt(d)+' m/s':'없음']],m:'굵은 선은 앞뒤 8시간 동안 공기가 지나간 길이고 파선은 유선이다. '+(o.C>o.V?'저기압이 바람보다 빨라 남쪽의 공기는 오른쪽으로 휜 길을 간다.':'남쪽의 길이 더 완만하고 바람이 더 강하다.')}},
+ q:['예제 9.8의 값을 확인한다.','2023년 제2문(반지름 600 km, C = 20, V = 10, 지균풍 10)을 넣어 답을 확인한다.']},
+
 {id:'10-1',ch:10,t:'기온경도와 바람의 연직 변화',lead:'남북 기온경도가 바람을 위로 갈수록 강하게 하거나 약하게 한다. 온도풍은 두 고도의 지균풍의 차이이다.',eq:'\\frac{\\partial u_g}{\\partial\\ln p}=\\frac Rf\\left(\\frac{\\partial T}{\\partial y}\\right)_p,\\qquad u_g(p)=u_g(p_0)-\\frac Rf\\frac{\\partial T}{\\partial y}\\ln\\frac{p_0}{p}',
  c:[s_('h','반구',[['1','북반구 (f > 0)'],['-1','남반구 (f < 0)']],'1'),r_('a','위도',20,70,1,45,v=>v+'°'),r_('T','∂T/∂y',-1.5,1.5,.05,-1,v=>fmt(v,2)+' K/100 km'),r_('u','1000 hPa 지균풍',-20,20,1,5,v=>fmt(v,0)+' m/s'),s_('x','세로축',[['1','ln p 눈금'],['0','p 눈금']],'1')],
  f(o){const f=+o.h*fcor(o.a),G=o.T*1e-5,u=p=>o.u-R/f*G*ln(1000/p);
@@ -492,7 +631,57 @@ const LABS=[
   A.line(q.map(p=>[G(p*100),p]),INK,2.5);B.line(q.map(p=>[u(p*100),p]),INK,2.5);
   if(ok){A.line([[-60,pj/100],[20,pj/100]],RED,1.2,'3 4').dot(0,pj/100);B.line([[-20,pj/100],[80,pj/100]],RED,1.2,'3 4').dot(u(pj),pj/100)}
   return{s:svg(540,322,A,B),o:[['p_max = β/α',pj>0?fmt(pj/100,0)+' hPa':'없음'],['최대 풍속',ok?fmt(u(pj))+' m/s':'–'],['500 hPa 지균풍',fmt(u(5e4))+' m/s']],m:ok?'빨간 점선이 기온경도의 부호가 바뀌는 고도이다. 바로 그 고도에서 바람이 가장 강하다.':pj>=ps?'부호가 지표 아래에서 바뀌는 셈이어서 대류권에 최댓값이 없다.':'그림의 범위 안에서는 기온경도의 부호가 바뀌지 않아 바람이 위로 갈수록 계속 강해진다.'}},
- q:['β를 0.8로 줄인다. 바람이 가장 강한 고도와 풍속은 어떻게 변하는가.','β를 0으로 놓으면 최댓값이 사라진다. 까닭을 기온경도의 부호로 설명한다.','파란 파선(일정한 경도)의 바람은 위로 갈수록 어떻게 되는가. 실제 대기와 무엇이 다른가.']}
+ q:['β를 0.8로 줄인다. 바람이 가장 강한 고도와 풍속은 어떻게 변하는가.','β를 0으로 놓으면 최댓값이 사라진다. 까닭을 기온경도의 부호로 설명한다.','파란 파선(일정한 경도)의 바람은 위로 갈수록 어떻게 되는가. 실제 대기와 무엇이 다른가.']},
+
+{id:'11-1',ch:11,t:'발산의 오차와 연직속도',lead:'층마다의 발산을 아래에서부터 더하여 연직 기압 속도를 구하고, 작은 오차의 영향을 살펴본다.',eq:'\\omega(p)=\\omega(p_s)+\\int_p^{p_s}D\\,dp\'',
+ c:[r_('a','하층의 발산',-3,3,.1,-1,v=>fmt(v)+'×10⁻⁵ s⁻¹'),r_('b','상층의 발산',-3,3,.1,1,v=>fmt(v)+'×10⁻⁵ s⁻¹'),r_('e','바람 관측의 오차',0,1,.05,.2,v=>'±'+fmt(v,2)+'×10⁻⁵ s⁻¹')],
+ f(o){const D=p=>(p>500?o.a:o.b),W=(p,e=0)=>p>=500?(1000-p)*(o.a+e)*1e-3:500e-3*(o.a+e)+(500-p)*(o.b+e)*1e-3,A=new Plot({w:180,h:260,x:[-4,4],y:[1000,0],xt:[-3,0,3],yt:[1000,750,500,250,0],xl:'발산 (10⁻⁵ s⁻¹)',yl:'기압 (hPa)'}),B=new Plot({x0:320,w:200,h:260,x:[-2.5,2.5],y:[1000,0],xt:[-2,-1,0,1,2],yt:[1000,750,500,250,0],xl:'ω (Pa/s)  왼쪽이 상승'}),q=range(0,1000);
+  A.rect(0,o.a,1000,500,'#93c5fd').rect(0,o.b,500,0,'#fdba74').line([[0,1000],[0,0]],GR,1.2);B.raw(`<polygon points="${q.map(p=>B.X(W(p,o.e))+','+B.Y(p)).concat(q.slice().reverse().map(p=>B.X(W(p,-o.e))+','+B.Y(p))).join(' ')}" fill="#e2e8f0"/>`).line([[0,1000],[0,0]],GR,1.2).line(q.map(p=>[W(p),p]),INK,2.6).dot(W(500),500).dot(W(0),0,INK);
+  const w5=W(500);return{s:svg(530,320,A,B),o:[['500 hPa의 ω',fmt(w5,2)+' Pa/s'],['500 hPa의 w',fmt(-w5/6.7*100,1)+' cm/s'],['꼭대기의 ω',fmt(W(0),2)+' Pa/s'],['꼭대기의 오차','±'+fmt(o.e,2)+' Pa/s']],m:Math.abs(W(0))<.05?'두 층이 상쇄되어 꼭대기에서 ω가 0이 된다. 실제 대기는 이 조건을 만족해야 한다.':'꼭대기의 ω가 0이 아니다. 지표기압이 변하지 않는다면 발산의 관측에 오차가 있다는 뜻이다.'}},
+ q:['하층의 수렴 −1에 대하여 꼭대기의 ω를 0으로 만드는 상층의 발산을 찾는다.','오차를 0.2에서 0.5로 키우면 500 hPa의 연직속도는 몇 % 불확실해지는가.']},
+
+{id:'11-2',ch:11,t:'저기압이 발달하는 조건',lead:'상층의 발산과 하층의 수렴 가운데 어느 쪽이 큰지에 따라 지표기압이 변한다.',eq:'\\frac{\\partial p_s}{\\partial t}\\approx-\\left(\\overline D_1\\Delta p_1+\\overline D_2\\Delta p_2\\right)',
+ c:[r_('a','하층(400 hPa 두께)의 수렴',0,10,.1,5,v=>fmt(v)+'×10⁻⁶ s⁻¹'),r_('b','상층(400 hPa 두께)의 발산',0,10,.1,5.5,v=>fmt(v)+'×10⁻⁶ s⁻¹')],
+ f(o){const T=(o.a-o.b)*1e-6*4e4*86400/100,P=new Plot({w:400,h:250,x:[0,24],y:[960,1040],xt:[0,6,12,18,24],yt:[960,980,1000,1020,1040],xl:'시간',yl:'지표기압 (hPa)'});
+  P.line([[0,1000],[24,1000]],GR,1.2,'5 5').line([[0,1000],[24,1000+T]],INK,3).dot(24,Math.max(960,Math.min(1040,1000+T)));
+  return{s:svg(480,308,P),o:[['하층으로 들어온 공기',fmt(o.a*1e-6*4e4*864,0)+' hPa/일'],['상층에서 나간 공기',fmt(o.b*1e-6*4e4*864,0)+' hPa/일'],['지표기압의 변화',(T>0?'+':'')+fmt(T)+' hPa/일']],m:Math.abs(T)<1?'들어온 공기와 나간 공기가 거의 같다. 지표기압이 변하지 않는다.':T<0?'상층에서 나간 공기가 더 많아 저기압이 발달한다.':'하층에서 들어온 공기가 더 많아 저기압이 메워진다.'}},
+ q:['하루에 20 hPa 낮아지는 급격한 발달을 만들려면 상층의 발산이 하층의 수렴보다 몇 % 커야 하는가.','하층의 수렴이 더 강해지면 저기압은 발달하는가, 약해지는가. 상층을 그대로 두고 확인한다.']},
+
+{id:'11-3',ch:11,t:'해풍은 얼마나 빨라질까',lead:'순환정리로 해풍의 풍속을 어림한다.',eq:'\\frac{D\\overline V}{Dt}=\\frac{R\\ln(p_0/p_1)}{2(h+L)}\\left(\\overline T_2-\\overline T_1\\right)',
+ c:[r_('T','육지 − 바다 기온 차',-10,15,.5,10,v=>(v>0?'+':'')+fmt(v)+' K'),r_('L','수평 규모 L',5,100,1,20,v=>v+' km'),r_('p','층의 두께',20,150,5,50,v=>v+' hPa')],
+ f(o){const p0=975,p1=p0-o.p,h=R*290/g*ln(p0/p1),c=R*ln(p0/p1)*o.T,a=c/2/(h+o.L*1e3),u=t=>a*t*3600,P=new Plot({w:400,h:250,x:[0,3],y:[-25,40],xt:[0,1,2,3],yt:[-20,0,20,40],xl:'지난 시간 (시간)',yl:'평균 풍속 (m/s)'}),t0=2;
+  P.line([[0,0],[3,0]],GR,1.2).line(range(0,3).map(t=>[t,u(t)]),'#94a3b8',2,'6 5').line(range(0,3).map(t=>[t,a*3600*t0/3*(1-Math.exp(-t*3/t0))]),INK,2.6).dot(1,u(1));
+  return{s:svg(480,308,P),o:[['순환의 변화율',fmt(c,0)+' m²/s²'],['가속도',sci(a)+' m/s²'],['1시간 뒤 (마찰 없음)',fmt(u(1))+' m/s'],['층의 높이',fmt(h,0)+' m']],m:(o.T===0?'기온 차가 없으면 순환이 생기지 않는다.':o.T>0?'낮의 해풍이다.':'육지의 기온이 낮은 밤에는 방향이 반대인 육풍이 분다.')+' 회색 파선은 마찰이 없을 때, 검은 선은 마찰을 넣어 본 예이다.'}},
+ q:['2020년 제1문의 값(10 K, 20 km, 50 hPa)을 넣어 약 13 m/s가 나오는지 확인한다.','수평 규모를 두 배로 하면 1시간 뒤의 풍속은 몇 배가 되는가.']},
+
+{id:'11-4',ch:11,t:'저기압은 자라고 고기압은 멈춘다',lead:'수렴과 발산의 크기가 같을 때 와도가 어떻게 변하는지 비교한다.',eq:'\\zeta+f=(\\zeta_0+f)\\,e^{-Dt}',
+ c:[r_('D','수렴·발산의 크기',0,3,.1,1,v=>fmt(v)+'×10⁻⁵ s⁻¹'),r_('t','지난 시간',0,72,1,24,v=>v+'시간'),r_('z','처음 상대와도 ζ₀/f',-.8,1,.05,0,v=>fmt(v,2))],
+ f(o){const D=o.D*1e-5,F=(s,h)=>(o.z+1)*Math.exp(s*D*h*3600)-1,P=new Plot({w:400,h:260,x:[0,72],y:[-2,8],xt:[0,24,48,72],yt:[-1,0,2,4,6,8],xl:'시간',yl:'상대와도 ζ/f'}),q=range(0,72),a=F(1,o.t),b=F(-1,o.t);
+  P.line([[0,0],[72,0]],GR,1.2).line([[0,-1],[72,-1]],RED,1.4,'3 5').text(70,-1,'ζ = −f',RED,'end',0,16).line(q.map(h=>[h,F(1,h)]),S60,2.8).line(q.map(h=>[h,F(-1,h)]),RED,2.8).dot(o.t,Math.min(8,a),S60).dot(o.t,b);
+  return{s:svg(480,318,P),o:[['수렴할 때 ζ/f',fmt(a,2)],['발산할 때 ζ/f',fmt(b,2)],['크기의 비',Math.abs(b)<.01?'–':fmt(Math.abs(a/b),1)+'배']],m:'파란 선은 공기가 모일 때(저기압), 주황 선은 퍼질 때(고기압)이다. 고기압의 와도는 −f에 다가갈 뿐 넘지 못한다.'}},
+ q:['예제 11.4의 값(하루)을 확인하고, 이틀과 사흘 뒤를 비교한다.','처음에 고기압성 와도(−0.8)를 가진 공기가 모이면 저기압이 되는 데 얼마나 걸리는가.']},
+
+{id:'11-5',ch:11,t:'산이 만드는 물결',lead:'위치소용돌이도가 보존되는 공기 기둥이 산맥을 넘는 길을 계산한다.',eq:'\\frac{\\zeta+f}h=\\text{일정}',
+ c:[r_('h','산맥의 높이',0,4,.1,2,v=>fmt(v)+' km'),r_('U','풍속',8,40,1,20,v=>v+' m/s'),r_('a','위도',30,60,1,45,v=>v+'°N')],
+ f(o){const f0=fcor(o.a),be=2*OM*Math.cos(o.a*D2R)/6.37e6,H=10,dx=8e3;let x=-1.5e6,y=0,th=0;const Q=[];for(let k=0;k<1400;k++){const h=H-o.h*Math.exp(-((x/4e5)**2)),z=f0*h/H-f0-be*y;th+=z/o.U*dx;x+=Math.cos(th)*dx;y+=Math.sin(th)*dx;Q.push([x/1e3,y/1e3,z]);if(x>9e6||Math.abs(y)>4e6)break}
+  const M=Math.max(600,Math.min(2500,Math.max(...Q.map(q=>Math.abs(q[1])))*1.25)),st=M>1500?1000:500,P=new Plot({w:440,h:220,x:[-1500,9000],y:[-M,M],xt:[0,2000,4000,6000,8000],yt:[-st,0,st],xl:'동서 거리 (km)',yl:'남북 (km)'});
+  P.rect(-450,450,-M,M,'#e2e8f0').line([[-1500,0],[9000,0]],GR,1.2,'5 5').line(Q,INK,2.8);const L=2*Math.PI*Math.sqrt(o.U/be)/1e6;
+  return{s:svg(515,278,P),o:[['산 위의 ζ/f (같은 위도)',fmt(-o.h/H,2)],['정체 로스비파의 파장',fmt(L*1e3,0)+' km'],['가장 남쪽',fmt(Math.min(...Q.map(q=>q[1])),0)+' km']],m:o.h===0?'산이 없으면 바람은 곧게 분다.':'회색 띠가 산맥이다. 산 위에서 고기압성으로 휜 공기는 산을 지난 다음 남북으로 오르내린다. 물결의 길이는 산의 높이가 아니라 풍속과 위도로 정해진다.'}},
+ q:['산의 높이를 바꿀 때와 풍속을 바꿀 때, 물결의 폭과 길이 가운데 무엇이 변하는가.','산 바로 동쪽에 언제나 기압골이 생기는지 확인한다.']},
+
+{id:'11-6',ch:11,t:'대류권 공기인가 성층권 공기인가',lead:'절대와도, 온위의 연직경도, 밀도로 위치소용돌이도를 구한다.',eq:'P\\approx\\frac{\\zeta_a}\\rho\\frac{\\partial\\theta}{\\partial z}',
+ c:[r_('z','절대와도 ζₐ',0,4,.1,2.8,v=>fmt(v)+'×10⁻⁴ s⁻¹'),r_('t','∂θ/∂z',0,25,.5,7,v=>fmt(v)+' K/km'),r_('r','밀도',.2,1.2,.01,.65,v=>fmt(v,2)+' kg/m³')],
+ f(o){const pv=o.z*1e-4/o.r*o.t*1e-3*1e6,P=new Plot({w:400,h:230,x:[0,25],y:[0,12],xt:[0,5,10,15,20,25],yt:[0,2,4,6,8,10,12],xl:'∂θ/∂z (K/km)',yl:'P (PVU)'});
+  P.rect(0,25,0,1.5,'#dbeafe').rect(0,25,1.5,2,'#fef3c7').rect(0,25,2,12,'#fff7ed').text(24,.7,'대류권',S60,'end',0,4).text(24,11,'성층권',RED,'end',0,4).line([[0,2],[25,2]],GR,1.4,'6 5').line([[0,0],[25,o.z*.1/o.r*25]],INK,2.6).dot(o.t,Math.min(12,pv));
+  return{s:svg(480,288,P),o:[['위치소용돌이도',fmt(pv,2)+' PVU'],['판단',pv<1.5?'대류권':pv<=2?'대류권계면 부근':'성층권']],m:'역학적 대류권계면을 1.5~2 PVU로 놓았다. '+(pv>2?'이 공기가 대류권 중층에서 발견되면 최근에 성층권에서 내려온 것이다.':'')}},
+ q:['2025년 제1문의 값을 넣어 3.0 PVU를 확인한다.','온위경도가 절반으로 줄어도 위치소용돌이도가 보존되려면 절대와도는 얼마여야 하는가.']},
+
+{id:'11-7',ch:11,t:'상층 아노말리가 땅에 미치는 영향',lead:'아노말리의 크기와 대기의 안정도로 영향이 미치는 깊이를 구한다.',eq:'H\\sim\\frac{fL}N',
+ c:[r_('L','수평 크기 L',100,2000,50,800,v=>v+' km'),r_('N','부력진동수 N',.4,2,.05,1,v=>fmt(v,2)+'×10⁻² s⁻¹'),r_('a','위도',15,75,1,43,v=>v+'°N'),s_('s','아노말리',[['1','양 (저기압성)'],['-1','음 (고기압성)']],'1')],
+ f(o){const f=fcor(o.a),H=f*o.L*1e3/(o.N*1e-2)/1e3,z0=9,G=z=>Math.exp(-Math.abs(z-z0)/H),P=new Plot({w:400,h:270,x:[-1.2,1.2],y:[0,14],xt:[],yt:[0,3,6,9,12],yl:'높이 (km)'}),c=o.s==='1'?S60:RED;
+  P.raw(`<ellipse cx="${P.X(0)}" cy="${P.Y(z0)}" rx="${40+o.L/2000*95}" ry="24" fill="${o.s==='1'?'#bfdbfe':'#fed7aa'}"/>`).text(0,z0,o.s==='1'?'PV +':'PV −',c,'middle',0,5,14).line(range(0,14).map(z=>[G(z),z]),c,3).line(range(0,14).map(z=>[-G(z),z]),c,3).line([[0,0],[0,14]],GR,1,'4 5').dot(G(0),0,c);
+  return{s:svg(480,296,P),o:[['영향이 미치는 깊이',fmt(H)+' km'],['땅의 회전',fmt(G(0)*100,0)+'% (상층의)'],['회전 방향',o.s==='1'?'저기압성':'고기압성']],m:'곡선의 폭은 회전의 세기이다. 아노말리(9 km)에서 멀어질수록 약해진다. '+(H>=9?'땅까지 충분히 미친다.':H>=5?'땅에 약하게 미친다.':'영향이 상층에 그친다.')}},
+ q:['예제 11.7의 두 경우를 확인한다.','저위도로 가면 같은 아노말리의 영향이 얕아지는 까닭을 말한다.']}
 ];
 /* 온도풍 삼각형 (10-2, 10-3) */
 function tri(o,f,adv){
@@ -513,7 +702,7 @@ function tri(o,f,adv){
   return{s:svg(480,296,P,l),o:out,m:msg+(adv?` |f|는 10⁻⁴ s⁻¹로 놓았다.`:' f는 10⁻⁴ s⁻¹(북반구)로 놓았다.')}
 }
 /* ---------- 화면 만들기 ---------- */
-const CH={1:'1장 함수, 미분, 적분',2:'2장 편미분과 전미분',3:'3장 벡터와 델 연산',4:'4장 상미분방정식',5:'5장 복소수와 파동',6:'6장 규모, 섭동, 평균',10:'10장 온도풍'},main=document.getElementById('main'),tabs=document.getElementById('tabs'),toc=document.getElementById('toc');
+const CH={1:'1장 함수, 미분, 적분',2:'2장 편미분과 전미분',3:'3장 벡터와 델 연산',4:'4장 상미분방정식',5:'5장 복소수와 파동',6:'6장 규모, 섭동, 평균',7:'7장 대기의 연직 구조',8:'8장 안정도와 대류',9:'9장 균형 바람',10:'10장 온도풍',11:'11장 순환과 와도'},main=document.getElementById('main'),tabs=document.getElementById('tabs'),toc=document.getElementById('toc');
 let cur=null;
 function card(L){
   const e=document.createElement('section');e.className='card';e.id='g'+L.id;
@@ -523,10 +712,11 @@ function card(L){
   inp.forEach(i=>i.addEventListener('input',draw));e.querySelector('button').onclick=()=>{reset();draw()};
   if(window.katex)katex.render(L.eq,e.querySelector('.eq'),{displayMode:true,throwOnError:false});else e.querySelector('.eq').textContent=L.eq;
   reset();draw();return e}
-function show(ch){if(cur===ch)return;cur=ch;const Ls=LABS.filter(l=>l.ch===ch);main.replaceChildren(...Ls.map(card));toc.innerHTML=Ls.map(l=>`<a href="#g${l.id}">${l.id} ${l.t}</a>`).join('');[...tabs.children].forEach(b=>b.setAttribute('aria-selected',+b.dataset.c===ch))}
-function route(){const m=/^#g((\d+)-\d+)$/.exec(location.hash),L=m&&LABS.find(l=>l.id===m[1]);show(L?L.ch:(cur||1));if(L)document.getElementById('g'+L.id).scrollIntoView({behavior:'instant'})}
-Object.keys(CH).map(Number).forEach(c=>{const b=document.createElement('button');b.textContent=CH[c];b.dataset.c=c;b.setAttribute('role','tab');b.onclick=()=>{history.replaceState(null,'','#g'+c+'-1');show(c);window.scrollTo(0,0)};tabs.append(b)});
-window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route);
+function show(ch){if(cur===ch)return;cur=ch;const Ls=LABS.filter(l=>l.ch===ch);main.replaceChildren(...Ls.map(card));toc.innerHTML=Ls.map(l=>`<a href="#g${l.id}">${l.id} ${l.t}</a>`).join('');[...tabs.children].forEach(b=>{const on=+b.dataset.c===ch;b.setAttribute('aria-selected',on);if(on)tabs.scrollLeft=b.offsetLeft-tabs.offsetLeft-20})}
+function fit(){const b=tabs.closest('.bar'),up=innerWidth>760?tabs.offsetHeight:0;b.style.top=-up+'px';document.documentElement.style.scrollPaddingTop=b.offsetHeight-up+14+'px'}
+function route(){const m=/^#g((\d+)-\d+)$/.exec(location.hash),L=m&&LABS.find(l=>l.id===m[1]);show(L?L.ch:(cur||1));fit();if(L)document.getElementById('g'+L.id).scrollIntoView({behavior:'instant'})}
+Object.keys(CH).map(Number).forEach(c=>{const b=document.createElement('button');b.textContent=CH[c];b.dataset.c=c;b.setAttribute('role','tab');b.onclick=()=>{history.replaceState(null,'','#g'+c+'-1');show(c);fit();window.scrollTo(0,0)};tabs.append(b)});
+window.addEventListener('hashchange',route);window.addEventListener('resize',fit);window.addEventListener('DOMContentLoaded',route);
 </script>
 </body>
 </html>
